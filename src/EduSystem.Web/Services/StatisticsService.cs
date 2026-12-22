@@ -53,41 +53,43 @@ public class StatisticsService(IDbContextFactory<ApplicationDbContext> dbFactory
             .Select(s => s.Level)
             .SingleOrDefaultAsync();
 
-        var sessions = await db.TestSessions
-            .AsNoTracking()
-            .Include(s => s.Chapter)
-            .Include(s => s.Answers).ThenInclude(a => a.Question!.Lesson)
-            .Where(s => s.UserId == userId && s.FinishedAt != null && s.Chapter!.Course!.Slug == courseSlug)
+        var finished = db.TestSessions
+            .Where(s => s.UserId == userId && s.FinishedAt != null && s.Chapter!.Course!.Slug == courseSlug);
+        var tests = await finished
             .OrderByDescending(s => s.FinishedAt)
-            .AsSplitQuery()
+            .Select(s => new TestSummary(
+                s.Chapter!.Title,
+                s.FinishedAt!.Value,
+                s.Answers.Count(a => a.IsCorrect),
+                s.Answers.Count,
+                s.Answers.Average(a => a.Seconds),
+                AdaptiveEngine.ToPercent(s.LevelBefore),
+                AdaptiveEngine.ToPercent(s.LevelAfter)))
             .ToListAsync();
 
-        return new UserStatistics(
-            AdaptiveEngine.ToPercent(level),
-            sessions.ConvertAll(Summarize),
-            sessions
-                .SelectMany(s => s.Answers.Select(a => (s.Chapter, Answer: a)))
-                .GroupBy(x => x.Answer.Question!.LessonId)
-                .Select(g => SummarizeTopic(g.OrderByDescending(x => x.Answer.Id).Take(AnswersPerTopic).ToList()))
-                .OrderByDescending(t => t.Share)
-                .ToList());
-    }
+        var answers = await finished
+            .SelectMany(s => s.Answers)
+            .OrderByDescending(a => a.Id)
+            .Select(a => new { a.Question!.LessonId, a.IsCorrect })
+            .ToListAsync();
+        var lessons = await db.Lessons
+            .Where(l => l.Chapter!.Course!.Slug == courseSlug)
+            .Select(l => new { l.Id, l.Title, l.Slug, ChapterTitle = l.Chapter!.Title, ChapterSlug = l.Chapter.Slug })
+            .ToDictionaryAsync(l => l.Id);
 
-    private static TestSummary Summarize(TestSession session) => new(
-        session.Chapter!.Title,
-        session.FinishedAt!.Value,
-        session.Answers.Count(a => a.IsCorrect),
-        session.Answers.Count,
-        session.Answers.Average(a => a.Seconds),
-        AdaptiveEngine.ToPercent(session.LevelBefore),
-        AdaptiveEngine.ToPercent(session.LevelAfter));
+        var topics = answers
+            .GroupBy(a => a.LessonId, a => a.IsCorrect)
+            .Select(g => SummarizeTopic(g.Key, g.Take(AnswersPerTopic).ToList()))
+            .OrderByDescending(t => t.Share)
+            .ToList();
+        return new UserStatistics(AdaptiveEngine.ToPercent(level), tests, topics);
 
-    private static TopicSummary SummarizeTopic(List<(Chapter? Chapter, Answer Answer)> answers)
-    {
-        var chapter = answers[0].Chapter!;
-        var lesson = answers[0].Answer.Question!.Lesson!;
-        return new TopicSummary(
-            lesson.Title, chapter.Title, chapter.Slug, lesson.Slug,
-            answers.Count(x => x.Answer.IsCorrect), answers.Count);
+        TopicSummary SummarizeTopic(int lessonId, List<bool> results)
+        {
+            var lesson = lessons[lessonId];
+            return new TopicSummary(
+                lesson.Title, lesson.ChapterTitle, lesson.ChapterSlug, lesson.Slug,
+                results.Count(isCorrect => isCorrect), results.Count);
+        }
     }
 }
