@@ -130,6 +130,32 @@
     "license": "CC BY 4.0"
   },
   {
+    "key": "microsoft-arrays",
+    "kind": "Content",
+    "name": "Microsoft Learn: Arrays",
+    "usedFor": "Facts about arrays in the Arrays and methods chapter.",
+    "author": "MICROSOFT",
+    "title": "The array reference type",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays",
+    "license": "CC BY 4.0"
+  },
+  {
+    "key": "microsoft-methods",
+    "kind": "Content",
+    "name": "Microsoft Learn: Overview of methods",
+    "usedFor": "Facts about methods, parameters and return values in the Arrays and methods chapter.",
+    "author": "MICROSOFT",
+    "title": "Overview of methods",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/methods",
+    "license": "CC BY 4.0"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
