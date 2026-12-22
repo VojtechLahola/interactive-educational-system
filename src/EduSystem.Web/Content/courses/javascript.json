@@ -2289,6 +2289,529 @@
           "expectedSeconds": 55
         }
       ]
+    },
+    {
+      "slug": "classes",
+      "title": "Classes",
+      "summary": "Objects, constructors, inheritance",
+      "lessons": [
+        {
+          "slug": "classes-and-objects",
+          "title": "Classes and objects",
+          "source": "mdn-using-classes",
+          "quote": "After a class has been declared, you can create instances of it using the new operator.",
+          "points": [
+            "An instance is an object made from the class. Every object has its own data.",
+            "A field, such as count = 0, gives every object a property.",
+            "A method is a function in the class. Inside it, this is the object that you called it on.",
+            "Unlike a function, a class cannot be used above its declaration."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Counter {",
+            "  count = 0;",
+            "",
+            "  add() {",
+            "    this.count++;",
+            "  }",
+            "}",
+            "",
+            "const first = new Counter();",
+            "const second = new Counter();",
+            "first.add();",
+            "console.log(first.count);",
+            "console.log(second.count);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Declare the class. No object exists yet."
+            },
+            {
+              "line": 9,
+              "variables": "first.count = 0",
+              "output": "",
+              "note": "Create an object. Its count starts at 0."
+            },
+            {
+              "line": 10,
+              "variables": "first.count = 0\nsecond.count = 0",
+              "output": "",
+              "note": "Create another one with its own count."
+            },
+            {
+              "line": 11,
+              "variables": "first.count = 0\nsecond.count = 0",
+              "output": "",
+              "note": "Call add on the first object."
+            },
+            {
+              "line": 5,
+              "variables": "this.count = 1",
+              "output": "",
+              "note": "this is the first object, so only its count changes."
+            },
+            {
+              "line": 12,
+              "variables": "first.count = 1\nsecond.count = 0",
+              "output": "1",
+              "note": "Print the count of the first object."
+            },
+            {
+              "line": 13,
+              "variables": "first.count = 1\nsecond.count = 0",
+              "output": "1\n0",
+              "note": "The second object did not change."
+            }
+          ]
+        },
+        {
+          "slug": "constructors",
+          "title": "Constructors",
+          "source": "mdn-constructor",
+          "quote": "The constructor method is a special method of a class for creating and initializing an object instance of that class.",
+          "points": [
+            "The values that you write after new Book go to the parameters of the constructor.",
+            "this.title = title saves the value in the new object.",
+            "A class can have only one constructor.",
+            "If you do not write any, an ordinary class gets an empty one."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Book {",
+            "  constructor(title, pages) {",
+            "    this.title = title;",
+            "    this.pages = pages;",
+            "  }",
+            "}",
+            "",
+            "const book = new Book(\"Notes\", 120);",
+            "console.log(`${book.title}, ${book.pages} pages`);"
+          ],
+          "steps": [
+            {
+              "line": 8,
+              "variables": "",
+              "output": "",
+              "note": "new calls the constructor with two values."
+            },
+            {
+              "line": 2,
+              "variables": "title = \"Notes\"\npages = 120",
+              "output": "",
+              "note": "The values go to the parameters."
+            },
+            {
+              "line": 3,
+              "variables": "this.title = \"Notes\"",
+              "output": "",
+              "note": "Save the title in the new object."
+            },
+            {
+              "line": 4,
+              "variables": "this.title = \"Notes\"\nthis.pages = 120",
+              "output": "",
+              "note": "Save the number of pages."
+            },
+            {
+              "line": 8,
+              "variables": "book.title = \"Notes\"\nbook.pages = 120",
+              "output": "",
+              "note": "The object is ready. Store it in book."
+            },
+            {
+              "line": 9,
+              "variables": "book.title = \"Notes\"\nbook.pages = 120",
+              "output": "Notes, 120 pages",
+              "note": "Print its properties."
+            }
+          ]
+        },
+        {
+          "slug": "private-fields",
+          "title": "Private fields and getters",
+          "source": "mdn-using-classes",
+          "quote": "A private field is an identifier prefixed with # (the hash symbol).",
+          "points": [
+            "Only code inside the class can use a private field. Using it outside is a syntax error.",
+            "You must declare the field in the class body.",
+            "A method with get before its name is read like a property, without parentheses.",
+            "With get but no set, other code can read the value but not change it."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Player {",
+            "  #points = 0;",
+            "",
+            "  get points() {",
+            "    return this.#points;",
+            "  }",
+            "",
+            "  addPoint() {",
+            "    this.#points++;",
+            "  }",
+            "}",
+            "",
+            "const player = new Player();",
+            "player.addPoint();",
+            "console.log(player.points);"
+          ],
+          "steps": [
+            {
+              "line": 13,
+              "variables": "player.points = 0",
+              "output": "",
+              "note": "Create a player with no points."
+            },
+            {
+              "line": 14,
+              "variables": "player.points = 0",
+              "output": "",
+              "note": "Code outside cannot change #points, so call a method."
+            },
+            {
+              "line": 9,
+              "variables": "this.#points = 1",
+              "output": "",
+              "note": "This code is inside the class, so it can use the private field."
+            },
+            {
+              "line": 15,
+              "variables": "player.points = 1",
+              "output": "",
+              "note": "Read points. There are no parentheses, but the getter runs."
+            },
+            {
+              "line": 5,
+              "variables": "this.#points = 1",
+              "output": "",
+              "note": "The getter returns the private value."
+            },
+            {
+              "line": 15,
+              "variables": "player.points = 1",
+              "output": "1",
+              "note": "Print it."
+            }
+          ]
+        },
+        {
+          "slug": "references",
+          "title": "References",
+          "source": "mdn-objects",
+          "quote": "In JavaScript, objects are a reference type. Two distinct objects are never equal, even if they have the same properties.",
+          "points": [
+            "Assigning an object to another variable does not copy the object. Both variables refer to the same one.",
+            "A change through one variable is visible through the other.",
+            "=== is true only when both sides refer to the same object."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const first = { size: 1 };",
+            "const alias = first;",
+            "const other = { size: 1 };",
+            "alias.size = 5;",
+            "console.log(first.size);",
+            "console.log(first === alias);",
+            "console.log(first === other);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "first.size = 1",
+              "output": "",
+              "note": "Braces with names and values create an object without a class."
+            },
+            {
+              "line": 2,
+              "variables": "first.size = 1\nalias.size = 1",
+              "output": "",
+              "note": "Copy the reference. There is still only one object."
+            },
+            {
+              "line": 3,
+              "variables": "first.size = 1\nalias.size = 1\nother.size = 1",
+              "output": "",
+              "note": "This is a second object with the same content."
+            },
+            {
+              "line": 4,
+              "variables": "first.size = 5\nalias.size = 5\nother.size = 1",
+              "output": "",
+              "note": "Change the object through alias."
+            },
+            {
+              "line": 5,
+              "variables": "first.size = 5\nalias.size = 5\nother.size = 1",
+              "output": "5",
+              "note": "first refers to the same object, so it shows 5 too."
+            },
+            {
+              "line": 6,
+              "variables": "first.size = 5\nalias.size = 5\nother.size = 1",
+              "output": "5\ntrue",
+              "note": "Both variables refer to the same object."
+            },
+            {
+              "line": 7,
+              "variables": "first.size = 5\nalias.size = 5\nother.size = 1",
+              "output": "5\ntrue\nfalse",
+              "note": "These are two different objects."
+            }
+          ]
+        },
+        {
+          "slug": "inheritance",
+          "title": "Inheritance",
+          "source": "mdn-using-classes",
+          "quote": "A derived class inherits all methods from its parent.",
+          "points": [
+            "class Dog extends Animal means that Dog is derived from Animal, its parent.",
+            "The derived class can have its own version of a method. This is called overriding.",
+            "super.speak() calls the version of the parent. In a constructor, call super() before you use this.",
+            "A class can extend only one class."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Animal {",
+            "  eat() { console.log(\"eats\"); }",
+            "  speak() { console.log(\"...\"); }",
+            "}",
+            "",
+            "class Dog extends Animal {",
+            "  speak() { console.log(\"woof\"); }",
+            "}",
+            "",
+            "const dog = new Dog();",
+            "dog.eat();",
+            "dog.speak();"
+          ],
+          "steps": [
+            {
+              "line": 10,
+              "variables": "",
+              "output": "",
+              "note": "Create a dog."
+            },
+            {
+              "line": 11,
+              "variables": "",
+              "output": "",
+              "note": "Dog has no eat of its own, so look in Animal."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "eats",
+              "note": "Run the inherited method."
+            },
+            {
+              "line": 12,
+              "variables": "",
+              "output": "eats",
+              "note": "Now call speak."
+            },
+            {
+              "line": 7,
+              "variables": "",
+              "output": "eats\nwoof",
+              "note": "Dog overrides speak, so its own version runs."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "javascript-classes-new",
+          "lesson": "classes-and-objects",
+          "text": "Which keyword creates an object of a class?",
+          "options": [
+            "class",
+            "this",
+            "new",
+            "extends"
+          ],
+          "correctIndex": 2,
+          "explanation": "new creates an instance of the class.",
+          "difficulty": -1.7,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "javascript-classes-constructor-name",
+          "lesson": "constructors",
+          "text": "What is the name of the method that sets up a new object?",
+          "options": [
+            "constructor",
+            "The same as the class",
+            "new",
+            "init"
+          ],
+          "correctIndex": 0,
+          "explanation": "In JavaScript, this method is always called constructor.",
+          "difficulty": -1.2,
+          "expectedSeconds": 15
+        },
+        {
+          "key": "javascript-classes-own-data",
+          "lesson": "classes-and-objects",
+          "text": "What does this code print?",
+          "code": "class Box {\n  size = 1;\n}\n\nconst a = new Box();\nconst b = new Box();\na.size = 3;\nconsole.log(b.size);",
+          "options": [
+            "3",
+            "0",
+            "4",
+            "1"
+          ],
+          "correctIndex": 3,
+          "explanation": "a and b are two objects. Changing a does not change b.",
+          "difficulty": -0.8,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-classes-extends",
+          "lesson": "inheritance",
+          "text": "What does class Dog extends Animal mean?",
+          "options": [
+            "Animal inherits from Dog",
+            "Dog inherits from Animal",
+            "Dog and Animal are the same class",
+            "Dog is an object of Animal"
+          ],
+          "correctIndex": 1,
+          "explanation": "The class after extends is the parent.",
+          "difficulty": -0.5,
+          "expectedSeconds": 16
+        },
+        {
+          "key": "javascript-classes-private-mark",
+          "lesson": "private-fields",
+          "text": "How do you make a field private?",
+          "options": [
+            "Write private before it",
+            "Write its name in capital letters",
+            "Start its name with #",
+            "Put it in parentheses"
+          ],
+          "correctIndex": 2,
+          "explanation": "A name that starts with # can be used only inside the class.",
+          "difficulty": -0.1,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "javascript-classes-constructor-runs",
+          "lesson": "constructors",
+          "text": "How many times does this code print X?",
+          "code": "class Item {\n  constructor() {\n    console.log(\"X\");\n  }\n}\n\nconst a = new Item();\nconst b = new Item();",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanation": "The constructor runs once for each new object.",
+          "difficulty": 0.2,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-classes-inherited-method",
+          "lesson": "inheritance",
+          "text": "What does this code print?",
+          "code": "class Vehicle {\n  start() { console.log(\"go\"); }\n}\n\nclass Car extends Vehicle {\n}\n\nconst car = new Car();\ncar.start();",
+          "options": [
+            "Nothing",
+            "car",
+            "It shows an error",
+            "go"
+          ],
+          "correctIndex": 3,
+          "explanation": "Car inherits start from Vehicle.",
+          "difficulty": 0.5,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "javascript-classes-same-object",
+          "lesson": "references",
+          "text": "What does this code print?",
+          "code": "const a = { size: 1 };\nconst b = a;\nb.size = 7;\nconsole.log(a.size);",
+          "options": [
+            "1",
+            "7",
+            "undefined",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "b = a copies the reference, so both variables refer to the same object.",
+          "difficulty": 0.8,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "javascript-classes-equality",
+          "lesson": "references",
+          "text": "What does this code print?",
+          "code": "const a = { size: 1 };\nconst b = { size: 1 };\nconsole.log(a === b);",
+          "options": [
+            "true",
+            "1",
+            "false",
+            "It shows an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "These are two different objects, even though their content is the same.",
+          "difficulty": 1,
+          "expectedSeconds": 34
+        },
+        {
+          "key": "javascript-classes-missing-argument",
+          "lesson": "constructors",
+          "text": "What does this code print?",
+          "code": "class Book {\n  constructor(title) {\n    this.title = title;\n  }\n}\n\nconst book = new Book();\nconsole.log(book.title);",
+          "options": [
+            "undefined",
+            "title",
+            "An empty line",
+            "It shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "A missing value is not an error. The parameter title is undefined, and so is the property.",
+          "difficulty": 1.3,
+          "expectedSeconds": 38
+        },
+        {
+          "key": "javascript-classes-before-declaration",
+          "lesson": "classes-and-objects",
+          "text": "What happens with this code?",
+          "code": "const box = new Box();\nconsole.log(box.size);\n\nclass Box {\n  size = 1;\n}",
+          "options": [
+            "It prints 1",
+            "It prints undefined",
+            "It prints nothing",
+            "It shows an error"
+          ],
+          "correctIndex": 3,
+          "explanation": "A class cannot be used above its declaration, so the first line stops the program with an error.",
+          "difficulty": 1.5,
+          "expectedSeconds": 38
+        },
+        {
+          "key": "javascript-classes-super-method",
+          "lesson": "inheritance",
+          "text": "Which letters does this code print?",
+          "code": "class Animal {\n  speak() { console.log(\"A\"); }\n}\n\nclass Cat extends Animal {\n  speak() {\n    super.speak();\n    console.log(\"C\");\n  }\n}\n\nconst cat = new Cat();\ncat.speak();",
+          "options": [
+            "C",
+            "A, C",
+            "A",
+            "C, A"
+          ],
+          "correctIndex": 1,
+          "explanation": "super.speak() runs the version of the parent first. Then Cat prints C.",
+          "difficulty": 1.8,
+          "expectedSeconds": 48
+        }
+      ]
     }
   ]
 }

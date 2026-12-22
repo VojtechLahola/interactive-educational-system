@@ -598,6 +598,45 @@
     "license": "CC BY-SA 2.5"
   },
   {
+    "key": "mdn-using-classes",
+    "kind": "Content",
+    "name": "MDN Web Docs: Using classes",
+    "usedFor": "Short quotes and reworded facts about classes, private fields and inheritance in the Classes chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Using classes",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-constructor",
+    "kind": "Content",
+    "name": "MDN Web Docs: constructor",
+    "usedFor": "Short quotes and reworded facts about constructors in the Classes chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "constructor",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-objects",
+    "kind": "Content",
+    "name": "MDN Web Docs: Working with objects",
+    "usedFor": "Short quotes and reworded facts about references in the Classes chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Working with objects",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+    "license": "CC BY-SA 2.5"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
