@@ -1,0 +1,25 @@
+svg {
+    display: block;
+    width: 100%;
+    font-size: 14px;
+}
+
+svg ::deep text {
+    fill: var(--ink);
+}
+
+svg ::deep .name {
+    font-weight: 600;
+}
+
+.track {
+    fill: var(--ground);
+}
+
+.expected {
+    fill: var(--chart);
+}
+
+.real {
+    fill: var(--chart-weak);
+}

@@ -1,0 +1,85 @@
+@page "/teacher/questions/{Key}"
+@inject TeacherService TeacherData
+@inject NavigationManager Navigation
+
+@if (report is not null)
+{
+    var question = report.Question;
+    <PageTitle>Question results</PageTitle>
+
+    <main class="page">
+        <div class="stack">
+            <div><a href="teacher?course=@question.Chapter!.Course!.Slug#questions">Back to the questions</a></div>
+            <p class="muted">@question.Chapter.Course.Name, @question.Chapter.Title</p>
+            <h1>@question.Text</h1>
+            <div><VerdictMark Verdict="@(report.Result?.Verdict ?? Verdict.AsExpected)" /></div>
+        </div>
+        @if (question.Code is not null)
+        {
+            <pre tabindex="0"><code>@question.Code</code></pre>
+        }
+        @if (report.Result is { } result)
+        {
+            <div class="tiles">
+                <StatTile Label="Answers" Value="@report.Answers.ToString()" />
+                <StatTile Label="Correct" Value="@Percent(result.Averages.Correct)" />
+                <StatTile Label="Expected by the algorithm" Value="@Percent(result.Averages.Expected)" />
+                <StatTile Label="@($"Average time, {question.ExpectedSeconds} s expected")" Value="@($"{result.Averages.Seconds:0} s")" />
+            </div>
+        }
+        <section class="card stack">
+            <h2>Options</h2>
+            @if (report.Result is null)
+            {
+                <p>
+                    The results are hidden until @TeacherService.MinimumStudents students have answered,
+                    so that nobody can be recognised.
+                </p>
+            }
+            <ul>
+                @for (var i = 0; i < question.Options.Count; i++)
+                {
+                    <li>
+                        <div class="option">
+                            <span>
+                                @question.Options[i]
+                                @if (i == question.CorrectIndex)
+                                {
+                                    <strong class="correct">Correct answer</strong>
+                                }
+                            </span>
+                            @if (report.Result is not null)
+                            {
+                                <span class="count">@Percent(Share(i)), @Count(report.Result.Chosen[i])</span>
+                            }
+                        </div>
+                        @if (report.Result is not null)
+                        {
+                            <div class="bar" aria-hidden="true"><div class="@(i == question.CorrectIndex ? null : "weak")" style="width: @Percent(Share(i))"></div></div>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    </main>
+}
+
+@code {
+    private QuestionReport? report;
+
+    [Parameter] public string Key { get; set; } = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        report = await TeacherData.GetQuestionAsync(Key);
+        if (report is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+
+    private double Share(int option) => (double)report!.Result!.Chosen[option] / report.Answers;
+
+    private static string Count(int chosen) => chosen == 1 ? "1 answer" : $"{chosen} answers";
+    private static string Percent(double share) => $"{share * 100:0}%";
+}

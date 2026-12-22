@@ -1,0 +1,67 @@
+@using EduSystem.Web.Services
+
+<div class="scroll" tabindex="0" role="region" aria-label="Questions">
+    <table class="card flush">
+        <thead>
+            <tr>
+                @SortHeader(QuestionOrder.Question, "Question")
+                @SortHeader(QuestionOrder.Chapter, "Chapter")
+                @SortHeader(QuestionOrder.Answers, "Answers")
+                @SortHeader(QuestionOrder.Correct, "Correct")
+                @SortHeader(QuestionOrder.Expected, "Expected")
+                @SortHeader(QuestionOrder.Time, "Average time")
+                <th scope="col">Most chosen wrong option</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Questions)
+            {
+                <tr>
+                    <th scope="row">
+                        <a href="teacher/questions/@item.Question.Key">@item.Question.Text</a>
+                        @if (item.Question.Code is not null)
+                        {
+                            <code>@item.Question.Code.ReplaceLineEndings(" ")</code>
+                        }
+                        <VerdictMark Verdict="@(item.Result?.Verdict ?? Verdict.AsExpected)" />
+                    </th>
+                    <td class="words">@item.Question.Chapter!.Title</td>
+                    <td>@item.Answers</td>
+                    @if (item.Result is { } result)
+                    {
+                        <td>@((result.Averages.Correct * 100).ToString("0"))%</td>
+                        <td>@((result.Averages.Expected * 100).ToString("0"))%</td>
+                        <td class="time">@result.Averages.Seconds.ToString("0") s <span class="muted">of @item.Question.ExpectedSeconds s</span></td>
+                        <td class="words">@(result.TopWrongOption is { } wrong ? item.Question.Options[wrong] : "No wrong answers")</td>
+                    }
+                    else
+                    {
+                        <td colspan="4" class="words muted">Hidden until @TeacherService.MinimumStudents students have answered</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public List<QuestionReport> Questions { get; set; } = [];
+    [Parameter, EditorRequired] public QuestionOrder Order { get; set; }
+    [Parameter, EditorRequired] public bool IsDescending { get; set; }
+    [Parameter, EditorRequired] public string CourseSlug { get; set; } = "";
+
+    private RenderFragment SortHeader(QuestionOrder order, string title) => @<th scope="col" aria-sort="@Sorting(order)">
+        <a href="@SortUrl(order)">@title<span class="arrow" aria-hidden="true">@Arrow(order)</span></a>
+    </th>;
+
+    private string? Sorting(QuestionOrder order) =>
+        order != Order ? null : IsDescending ? "descending" : "ascending";
+
+    private string Arrow(QuestionOrder order) => order != Order ? "" : IsDescending ? "↓" : "↑";
+
+    private string SortUrl(QuestionOrder order)
+    {
+        var direction = order == Order && !IsDescending ? "down" : "up";
+        return $"teacher?course={CourseSlug}&sort={order.ToString().ToLowerInvariant()}&direction={direction}#questions";
+    }
+}

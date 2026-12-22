@@ -1,0 +1,28 @@
+@using EduSystem.Web.Services
+
+<table>
+    <caption class="visually-hidden">Expected and real share of correct answers</caption>
+    <thead>
+        <tr>
+            <th scope="col">Chance</th>
+            <th scope="col">Expected</th>
+            <th scope="col">Real</th>
+            <th scope="col">Answers</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var group in Groups)
+        {
+            <tr>
+                <th scope="row">@group.From to @group.To%</th>
+                <td>@((group.Expected * 100).ToString("0"))%</td>
+                <td>@((group.Correct * 100).ToString("0"))%</td>
+                <td>@group.Answers</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter, EditorRequired] public List<ChanceGroup> Groups { get; set; } = [];
+}

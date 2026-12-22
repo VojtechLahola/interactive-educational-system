@@ -1,0 +1,53 @@
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+pre {
+    padding: 22px 26px;
+    border-radius: 24px;
+    background: var(--code-ground);
+    color: var(--code-ink);
+    font: 400 16px/1.6 var(--code);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+}
+
+pre code {
+    font: inherit;
+}
+
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.option {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.option span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.option .count {
+    flex: none;
+    font-weight: 600;
+}
+
+.correct {
+    margin-left: 8px;
+    color: var(--green-ink);
+}

@@ -1,0 +1,42 @@
+@using System.Globalization
+@using EduSystem.Web.Services
+
+<svg height="@(Groups.Count * GroupHeight)" role="img" aria-label="@Description">
+    @for (var i = 0; i < Groups.Count; i++)
+    {
+        var group = Groups[i];
+        var top = i * GroupHeight;
+        @Label("0", top + 16, $"Chance {group.From} to {group.To}%", "name")
+        @Bar(top + 26, group.Expected, "expected")
+        @Bar(top + 48, group.Correct, "real")
+    }
+</svg>
+
+@code {
+    private const int GroupHeight = 84;
+    private const double FullWidth = 60;
+
+    [Parameter, EditorRequired] public List<ChanceGroup> Groups { get; set; } = [];
+
+    private string Description => "Expected and real share of correct answers. " + string.Join(" ", Groups.Select(g =>
+        $"Chance {g.From} to {g.To}%: expected {g.Expected * 100:0}%, real {g.Correct * 100:0}%."));
+
+    private static RenderFragment Bar(int y, double share, string name) => @<g>
+        <rect class="track" x="0" y="@y" width="@Width(1)" height="16" rx="5" />
+        <rect class="@name" x="0" y="@y" width="@Width(share)" height="16" rx="5" />
+        @Label(Width(1.05), y + 13, $"{share * 100:0}% {name}")
+    </g>;
+
+    private static string Width(double share) => (share * FullWidth).ToString("0.#", CultureInfo.InvariantCulture) + "%";
+
+    // Razor treats <text> as its own tag, so SVG text has to be built by hand.
+    private static RenderFragment Label(string x, int y, string text, string? css = null) => builder =>
+    {
+        builder.OpenElement(0, "text");
+        builder.AddAttribute(1, "x", x);
+        builder.AddAttribute(2, "y", y);
+        builder.AddAttribute(3, "class", css);
+        builder.AddContent(4, text);
+        builder.CloseElement();
+    };
+}

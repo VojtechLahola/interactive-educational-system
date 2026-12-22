@@ -1,0 +1,112 @@
+@page "/teacher"
+@inject CourseService Courses
+@inject TeacherService TeacherData
+
+<PageTitle>Teacher</PageTitle>
+
+<main class="page">
+    <div class="row spread">
+        <h1>How the questions work</h1>
+        <CourseSwitch Courses="courses" Selected="course" Page="teacher" />
+    </div>
+    @if (answered.Count > 0)
+    {
+        <div class="tiles">
+            <StatTile Label="Students with an answer" Value="@report.Students.ToString()" />
+            <StatTile Label="Tests taken" Value="@report.FinishedTests.ToString()" />
+            <StatTile Label="Correct answers" Value="@Percent(report.Averages?.Correct)" />
+            <StatTile Label="Expected by the algorithm" Value="@Percent(report.Averages?.Expected)" />
+        </div>
+        <p class="muted">
+            Only sums are shown here, never single students. Results stay hidden until
+            @TeacherService.MinimumStudents students have answered, so that nobody can be recognised.
+        </p>
+
+        <section class="card stack">
+            <h2>Expected and real results</h2>
+            <p>
+                Before every question the algorithm estimates the chance of a correct answer. When it is right,
+                the two bars of a group are about the same length.
+            </p>
+            @if (report.Groups.Count > 0)
+            {
+                <div class="groups">
+                    <ChanceChart Groups="report.Groups" />
+                    <ChanceTable Groups="report.Groups" />
+                </div>
+            }
+            else
+            {
+                <p>There are not enough answers to compare yet.</p>
+            }
+            <p class="small muted">
+                A group needs at least @TeacherService.MinimumGroupAnswers answers
+                from @TeacherService.MinimumStudents students. Smaller groups are left out.
+            </p>
+        </section>
+
+        <section class="stack" id="questions">
+            <h2>Questions</h2>
+            <p>
+                A question is marked as harder or easier than expected after @TeacherService.MinimumVerdictAnswers answers,
+                when the real share differs by at least @((TeacherService.VerdictDifference * 100).ToString("0")) points.
+                @Unanswered
+            </p>
+            <QuestionTable Questions="TeacherService.Sort(answered, Order, IsDescending)" Order="Order"
+                           IsDescending="IsDescending" CourseSlug="@course.Slug" />
+        </section>
+    }
+    else
+    {
+        <section class="card stack">
+            <h2>No answers yet</h2>
+            <p>The results of the @course.Name questions will appear here after the first tests.</p>
+        </section>
+    }
+
+    <section class="card stack">
+        <h2>Data for the thesis</h2>
+        <p>
+            One row for every test answer in all courses. Students have a random number that is new in each export.
+            There are no names or emails, but somebody who knows when a student took a test could still recognise
+            them in a small group, so share the file with care.
+        </p>
+        <div><a class="button soft" href="teacher/export.csv" download>Download CSV</a></div>
+    </section>
+</main>
+
+@code {
+    private List<Course> courses = [];
+    private Course course = default!;
+    private TeacherReport report = default!;
+    private List<QuestionReport> answered = [];
+
+    [SupplyParameterFromQuery(Name = "course")]
+    private string? CourseSlug { get; set; }
+
+    [SupplyParameterFromQuery(Name = "sort")]
+    private string? SortBy { get; set; }
+
+    [SupplyParameterFromQuery(Name = "direction")]
+    private string? Direction { get; set; }
+
+    private QuestionOrder Order => Enum.TryParse<QuestionOrder>(SortBy, ignoreCase: true, out var order) ? order : QuestionOrder.Chapter;
+    private bool IsDescending => Direction == "down";
+
+    private string Unanswered => (report.Questions.Count - answered.Count) switch
+    {
+        0 => "",
+        1 => "1 question has no answers yet.",
+        var count => $"{count} questions have no answers yet."
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        courses = (await Courses.GetCoursesAsync()).FindAll(c => c.IsAvailable);
+        course = courses.Find(c => c.Slug == CourseSlug) ?? courses[0];
+        report = await TeacherData.GetReportAsync(course.Slug);
+        answered = report.Questions.FindAll(q => q.Answers > 0);
+    }
+
+    private static string Percent(double? share) => share is null ? "Hidden" : $"{share * 100:0}%";
+}

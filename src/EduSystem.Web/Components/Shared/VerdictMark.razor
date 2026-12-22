@@ -1,0 +1,10 @@
+@using EduSystem.Web.Services
+
+@if (Verdict != Verdict.AsExpected)
+{
+    <span class="mark">@(Verdict == Verdict.Harder ? "Harder than expected" : "Easier than expected")</span>
+}
+
+@code {
+    [Parameter, EditorRequired] public Verdict Verdict { get; set; }
+}
