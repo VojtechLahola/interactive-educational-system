@@ -1,0 +1,20 @@
+<section class="stack editor" data-code-editor>
+    <h2>Try it yourself</h2>
+    <p id="code-hint">Change the code and run it. Ctrl+Enter runs it too. It runs only in your browser and is not saved.</p>
+    <div class="card flush">
+        <label for="code-input">Your code</label>
+        <textarea id="code-input" rows="@Math.Max(Lines.Count + 1, 5)" wrap="off" spellcheck="false" autocapitalize="off"
+                  autocomplete="off" aria-describedby="code-hint">@string.Join('\n', Lines)</textarea>
+        <div class="controls">
+            <button class="button" type="button" data-run>Run</button>
+            <button class="button soft" type="button" data-reset>Reset</button>
+            <span class="muted running">Running</span>
+        </div>
+        <h3 id="code-output-title">Output</h3>
+        <div class="output" role="log" aria-labelledby="code-output-title" tabindex="0" data-output></div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public List<string> Lines { get; set; } = [];
+}

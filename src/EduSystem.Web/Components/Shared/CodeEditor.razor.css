@@ -1,0 +1,63 @@
+label, h3 {
+    display: block;
+    padding: 14px 24px 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 18px 24px;
+    border: 0;
+    background: var(--code-ground);
+    color: var(--code-ink);
+    font: 400 16px/1.7 var(--code);
+    font-variant-ligatures: none;
+    tab-size: 4;
+    white-space: pre;
+    overflow: auto;
+    resize: vertical;
+}
+
+textarea:focus-visible, .output:focus-visible {
+    outline-offset: -5px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.running {
+    visibility: hidden;
+}
+
+.editor[aria-busy='true'] .running {
+    visibility: visible;
+    transition: visibility 0s 300ms;
+}
+
+.output {
+    height: 180px;
+    padding: 0 24px 20px;
+    font: 400 16px/1.6 var(--code);
+    font-variant-ligatures: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+.output ::deep .error {
+    color: var(--red-ink);
+}
+
+.output ::deep .note {
+    color: var(--muted);
+    font-family: Onest, system-ui, sans-serif;
+}
