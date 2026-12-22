@@ -364,6 +364,58 @@
     "license": "CC BY-SA 2.5"
   },
   {
+    "key": "mdn-data-structures",
+    "kind": "Content",
+    "name": "MDN Web Docs: Data types",
+    "usedFor": "Short quotes and reworded facts about data types in the Variables and types chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "JavaScript data types and data structures",
+    "publication": "MDN Web Docs",
+    "year": 2025,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-expressions",
+    "kind": "Content",
+    "name": "MDN Web Docs: Expressions and operators",
+    "usedFor": "Short quotes and reworded facts about calculations in the Variables and types chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Expressions and operators",
+    "publication": "MDN Web Docs",
+    "year": 2025,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-template-literals",
+    "kind": "Content",
+    "name": "MDN Web Docs: Template literals",
+    "usedFor": "Short quotes and reworded facts about putting values into text in the Variables and types chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Template literals (Template strings)",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-number",
+    "kind": "Content",
+    "name": "MDN Web Docs: Number",
+    "usedFor": "Short quotes and reworded facts about converting text to numbers in the Variables and types chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Number",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
+    "license": "CC BY-SA 2.5"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",

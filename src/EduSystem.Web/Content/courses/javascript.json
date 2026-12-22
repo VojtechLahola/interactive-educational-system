@@ -336,6 +336,485 @@
           "expectedSeconds": 40
         }
       ]
+    },
+    {
+      "slug": "variables",
+      "title": "Variables and types",
+      "summary": "Variables, data types, conversion",
+      "lessons": [
+        {
+          "slug": "variables",
+          "title": "Variables",
+          "source": "mdn-grammar",
+          "quote": "You use variables as symbolic names for values in your application.",
+          "points": [
+            "let declares a variable. You can assign a new value to it later.",
+            "const declares a variable that cannot be assigned again. You must give it a value at once.",
+            "A variable without a first value is undefined.",
+            "A name can contain letters, digits, _ and $, but it cannot start with a digit."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "let apples = 3;",
+            "apples = 5;",
+            "const pears = 2;",
+            "let fruit;",
+            "fruit = apples + pears;",
+            "console.log(fruit);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "apples = 3",
+              "output": "",
+              "note": "Declare apples and store 3 in it."
+            },
+            {
+              "line": 2,
+              "variables": "apples = 5",
+              "output": "",
+              "note": "Store a new value. The old one is gone."
+            },
+            {
+              "line": 3,
+              "variables": "apples = 5\npears = 2",
+              "output": "",
+              "note": "The number of pears will not change, so use const."
+            },
+            {
+              "line": 4,
+              "variables": "apples = 5\npears = 2\nfruit = undefined",
+              "output": "",
+              "note": "fruit has no value yet."
+            },
+            {
+              "line": 5,
+              "variables": "apples = 5\npears = 2\nfruit = 7",
+              "output": "",
+              "note": "5 + 2 is 7. Store it in fruit."
+            },
+            {
+              "line": 6,
+              "variables": "apples = 5\npears = 2\nfruit = 7",
+              "output": "7",
+              "note": "Print the value of fruit."
+            }
+          ]
+        },
+        {
+          "slug": "data-types",
+          "title": "Data types",
+          "source": "mdn-data-structures",
+          "quote": "JavaScript is a dynamic language with dynamic types.",
+          "points": [
+            "A variable has no fixed type. You can store a number in it and later a text.",
+            "number is one type for whole numbers and for numbers with a decimal point.",
+            "string is text. boolean has only two values, true and false.",
+            "typeof tells you the type of a value."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "let value = 42;",
+            "console.log(typeof value);",
+            "value = \"Ema\";",
+            "console.log(typeof value);",
+            "value = true;",
+            "console.log(typeof value);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "value = 42",
+              "output": "",
+              "note": "Store a number."
+            },
+            {
+              "line": 2,
+              "variables": "value = 42",
+              "output": "number",
+              "note": "typeof returns the name of the type."
+            },
+            {
+              "line": 3,
+              "variables": "value = \"Ema\"",
+              "output": "number",
+              "note": "The same variable can now hold text."
+            },
+            {
+              "line": 4,
+              "variables": "value = \"Ema\"",
+              "output": "number\nstring",
+              "note": "Its type is string."
+            },
+            {
+              "line": 5,
+              "variables": "value = true",
+              "output": "number\nstring",
+              "note": "Store true, without quotes."
+            },
+            {
+              "line": 6,
+              "variables": "value = true",
+              "output": "number\nstring\nboolean",
+              "note": "Now the type is boolean."
+            }
+          ]
+        },
+        {
+          "slug": "calculations",
+          "title": "Calculations",
+          "source": "mdn-expressions",
+          "quote": "An arithmetic operator takes numerical values (either literals or variables) as their operands and returns a single numerical value.",
+          "points": [
+            "+ adds, - subtracts, * multiplies and / divides. The result of 1 / 2 is 0.5.",
+            "% returns the remainder after a division.",
+            "* and / are calculated before + and -. Parentheses change the order.",
+            "++ adds one to a variable."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const a = 7;",
+            "const b = 2;",
+            "console.log(a / b);",
+            "console.log(a % b);",
+            "console.log(a + b * 10);",
+            "console.log((a + b) * 10);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "a = 7",
+              "output": "",
+              "note": "a is 7."
+            },
+            {
+              "line": 2,
+              "variables": "a = 7\nb = 2",
+              "output": "",
+              "note": "b is 2."
+            },
+            {
+              "line": 3,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5",
+              "note": "Division keeps the decimal part."
+            },
+            {
+              "line": 4,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5\n1",
+              "note": "2 fits into 7 three times and 1 remains."
+            },
+            {
+              "line": 5,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5\n1\n27",
+              "note": "b * 10 comes first, then 7 + 20."
+            },
+            {
+              "line": 6,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5\n1\n27\n90",
+              "note": "The parentheses come first, then 9 * 10."
+            }
+          ]
+        },
+        {
+          "slug": "values-in-text",
+          "title": "Values in text",
+          "source": "mdn-template-literals",
+          "quote": "Template literals are enclosed by backtick (`) characters instead of double or single quotes.",
+          "points": [
+            "Put a variable or a calculation between ${ and }. This is called a placeholder.",
+            "The value of the placeholder becomes part of the text.",
+            "A template literal can continue on the next line. The line break is then part of the text."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const name = \"Ema\";",
+            "const points = 8;",
+            "console.log(`${name} has ${points} points.`);",
+            "console.log(`Two more make ${points + 2}.`);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "name = \"Ema\"",
+              "output": "",
+              "note": "Store the name."
+            },
+            {
+              "line": 2,
+              "variables": "name = \"Ema\"\npoints = 8",
+              "output": "",
+              "note": "Store the points."
+            },
+            {
+              "line": 3,
+              "variables": "name = \"Ema\"\npoints = 8",
+              "output": "Ema has 8 points.",
+              "note": "The values replace ${name} and ${points}."
+            },
+            {
+              "line": 4,
+              "variables": "name = \"Ema\"\npoints = 8",
+              "output": "Ema has 8 points.\nTwo more make 10.",
+              "note": "8 + 2 is calculated first, then its result is put into the text."
+            }
+          ]
+        },
+        {
+          "slug": "text-to-numbers",
+          "title": "Text to numbers",
+          "source": "mdn-number",
+          "quote": "When used as a function, Number(value) converts a string or other value to the Number type. If the value can't be converted, it returns NaN.",
+          "points": [
+            "Number does not stop the program when the text is not a number. You get NaN instead.",
+            "Spaces before and after the number are ignored.",
+            "An empty text is converted to 0, not to NaN."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const text = \"20\";",
+            "console.log(text + 1);",
+            "const age = Number(text);",
+            "console.log(age + 1);",
+            "const other = Number(\"abc\");",
+            "console.log(other);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "text = \"20\"",
+              "output": "",
+              "note": "This is text, not a number."
+            },
+            {
+              "line": 2,
+              "variables": "text = \"20\"",
+              "output": "201",
+              "note": "With text, + joins the two values."
+            },
+            {
+              "line": 3,
+              "variables": "text = \"20\"\nage = 20",
+              "output": "201",
+              "note": "Number turns the text into the number 20."
+            },
+            {
+              "line": 4,
+              "variables": "text = \"20\"\nage = 20",
+              "output": "201\n21",
+              "note": "Now + adds the numbers."
+            },
+            {
+              "line": 5,
+              "variables": "text = \"20\"\nage = 20\nother = NaN",
+              "output": "201\n21",
+              "note": "abc is not a number, so the result is NaN."
+            },
+            {
+              "line": 6,
+              "variables": "text = \"20\"\nage = 20\nother = NaN",
+              "output": "201\n21\nNaN",
+              "note": "The program continues without an error."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "javascript-variables-const-keyword",
+          "lesson": "variables",
+          "text": "Which keyword declares a variable that cannot be assigned again?",
+          "options": [
+            "let",
+            "var",
+            "const",
+            "fixed"
+          ],
+          "correctIndex": 2,
+          "explanation": "A const variable keeps its first value.",
+          "difficulty": -1.7,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "javascript-variables-reassign",
+          "lesson": "variables",
+          "text": "What does this code print?",
+          "code": "let x = 1;\nx = 4;\nconsole.log(x);",
+          "options": [
+            "4",
+            "1",
+            "5",
+            "14"
+          ],
+          "correctIndex": 0,
+          "explanation": "The second line replaces 1 with 4.",
+          "difficulty": -1.3,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "javascript-variables-typeof-text",
+          "lesson": "data-types",
+          "text": "What does this code print?",
+          "code": "console.log(typeof \"5\");",
+          "options": [
+            "number",
+            "string",
+            "text",
+            "5"
+          ],
+          "correctIndex": 1,
+          "explanation": "The quotes make it text, and the type of text is string.",
+          "difficulty": -0.8,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "javascript-variables-precedence",
+          "lesson": "calculations",
+          "text": "What does this code print?",
+          "code": "console.log(2 + 3 * 4);",
+          "options": [
+            "20",
+            "24",
+            "9",
+            "14"
+          ],
+          "correctIndex": 3,
+          "explanation": "Multiplication comes before addition, so it is 2 + 12.",
+          "difficulty": -0.5,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-variables-division",
+          "lesson": "calculations",
+          "text": "What does this code print?",
+          "code": "console.log(9 / 2);",
+          "options": [
+            "4",
+            "5",
+            "4.5",
+            "1"
+          ],
+          "correctIndex": 2,
+          "explanation": "Division keeps the decimal part, even with whole numbers.",
+          "difficulty": -0.2,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-variables-no-value",
+          "lesson": "variables",
+          "text": "What does this code print?",
+          "code": "let x;\nconsole.log(x);",
+          "options": [
+            "undefined",
+            "0",
+            "null",
+            "It shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "x is declared, but it has no value yet, so it is undefined.",
+          "difficulty": 0.1,
+          "expectedSeconds": 22
+        },
+        {
+          "key": "javascript-variables-plain-quotes",
+          "lesson": "values-in-text",
+          "text": "What does this code print?",
+          "code": "const age = 20;\nconsole.log(\"Age: ${age}\");",
+          "options": [
+            "Age: 20",
+            "Age: ${age}",
+            "Age: age",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "Placeholders work only between backticks. In double quotes, they are ordinary text.",
+          "difficulty": 0.4,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-variables-const-change",
+          "lesson": "variables",
+          "text": "What happens with this code?",
+          "code": "const max = 10;\nmax = 20;\nconsole.log(max);",
+          "options": [
+            "It prints 10",
+            "It prints 20",
+            "It prints undefined",
+            "It shows an error"
+          ],
+          "correctIndex": 3,
+          "explanation": "A const variable cannot be assigned again, so the second line stops the program with an error.",
+          "difficulty": 0.7,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-variables-text-plus-number",
+          "lesson": "text-to-numbers",
+          "text": "What does this code print?",
+          "code": "console.log(\"5\" + 2);",
+          "options": [
+            "7",
+            "5 2",
+            "52",
+            "It shows an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "\"5\" is text, so + joins the values instead of adding them.",
+          "difficulty": 0.9,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-variables-not-a-number",
+          "lesson": "text-to-numbers",
+          "text": "What does this code print?",
+          "code": "console.log(Number(\"12a\"));",
+          "options": [
+            "NaN",
+            "12",
+            "0",
+            "It shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "The whole text must be a number. 12a is not, so Number returns NaN.",
+          "difficulty": 1.2,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "javascript-variables-change-type",
+          "lesson": "data-types",
+          "text": "What does this code print?",
+          "code": "let x = 5;\nx = \"five\";\nconsole.log(typeof x);",
+          "options": [
+            "number",
+            "five",
+            "It shows an error",
+            "string"
+          ],
+          "correctIndex": 3,
+          "explanation": "A variable can get a value of another type. x now holds text.",
+          "difficulty": 1.5,
+          "expectedSeconds": 32
+        },
+        {
+          "key": "javascript-variables-text-and-number",
+          "lesson": "text-to-numbers",
+          "text": "What does this code print?",
+          "code": "const a = \"2\";\nconst b = Number(a);\nconsole.log(`${a + a} ${b + b}`);",
+          "options": [
+            "4 4",
+            "22 4",
+            "4 22",
+            "22 22"
+          ],
+          "correctIndex": 1,
+          "explanation": "a is text, so + joins it into 22. b is a number, so + adds it up to 4.",
+          "difficulty": 1.8,
+          "expectedSeconds": 40
+        }
+      ]
     }
   ]
 }
