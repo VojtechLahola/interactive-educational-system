@@ -1,0 +1,12 @@
+@using System.Globalization
+@using EduSystem.Core.Model
+
+@* A reference in the style of ISO 690. *@
+<span class="citation">@Source.Author. @Source.Title. <em>@Source.Publication</em> [online].@Year [cit. @Source.AccessedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)].@License <a href="@Source.Url">@Source.Url</a></span>
+
+@code {
+    [Parameter, EditorRequired] public Source Source { get; set; } = default!;
+
+    private string Year => Source.Year is { } year ? $" {year}" : "";
+    private string License => Source.License is { } license ? $" Licensed {license}." : "";
+}

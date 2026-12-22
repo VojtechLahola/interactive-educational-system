@@ -1,0 +1,29 @@
+@using EduSystem.Core.Model
+
+<nav class="card flush" aria-label="Lessons">
+    <p class="title">@CourseName lessons</p>
+    @foreach (var chapter in Chapters.Where(c => c.Lessons.Count > 0))
+    {
+        <details @key="chapter.Id" open="@(chapter.Id == Current.ChapterId)">
+            <summary>@chapter.Title</summary>
+            <ul>
+                @foreach (var lesson in chapter.Lessons)
+                {
+                    <li>
+                        <a href="learn/@CourseSlug/@chapter.Slug/@lesson.Slug" aria-current="@(lesson.Id == Current.Id ? "page" : null)">@lesson.Title</a>
+                    </li>
+                }
+                <li>
+                    <a class="test" href="learn/@CourseSlug/@chapter.Slug/test">Test: @chapter.Title</a>
+                </li>
+            </ul>
+        </details>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired] public string CourseSlug { get; set; } = "";
+    [Parameter, EditorRequired] public string CourseName { get; set; } = "";
+    [Parameter, EditorRequired] public IEnumerable<Chapter> Chapters { get; set; } = [];
+    [Parameter, EditorRequired] public Lesson Current { get; set; } = default!;
+}

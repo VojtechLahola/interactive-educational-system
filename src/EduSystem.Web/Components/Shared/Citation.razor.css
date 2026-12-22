@@ -1,0 +1,5 @@
+.citation {
+    color: var(--muted);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,95 @@
+@page "/learn/{CourseSlug}/{ChapterSlug}/{LessonSlug}"
+@inject CourseService Courses
+@inject NavigationManager Navigation
+
+@if (lesson is not null)
+{
+    <PageTitle>@lesson.Title</PageTitle>
+
+    <main class="page">
+        <div class="columns">
+            <div class="side">
+                <LessonNav CourseSlug="@CourseSlug" CourseName="@chapter!.Course!.Name" Chapters="chapters" Current="lesson" />
+            </div>
+            <article class="main lesson">
+                <h1>@lesson.Title</h1>
+                <blockquote cite="@lesson.Source!.Url">“@lesson.Quote”&nbsp;<a class="reference" href="@SourceLink" aria-label="Source 1">[1]</a></blockquote>
+
+                <section class="stack">
+                    <h2>Walk through the code</h2>
+                    <CodeWalkthrough @key="lesson.Id" Lines="lesson.CodeLines" Steps="lesson.Steps" />
+                    <p class="small muted">@(lesson.IsCodeFromSource ? "Code example from source [1]." : "Code example written for this app.")</p>
+                </section>
+
+                <section class="stack">
+                    <h2>Remember</h2>
+                    <ul class="points">
+                        @foreach (var point in lesson.Points)
+                        {
+                            <li>@point <a class="reference" href="@SourceLink" aria-label="Source 1">[1]</a></li>
+                        }
+                    </ul>
+                </section>
+
+                <section id="source">
+                    <h2 class="source-title">Source</h2>
+                    <p>[1] <Citation Source="lesson.Source" /></p>
+                </section>
+
+                <div class="row">
+                    @if (previous is not null)
+                    {
+                        <a class="button soft" href="@LessonUrl(previous)">Previous: @previous.Title</a>
+                    }
+                    @if (next is not null)
+                    {
+                        <a class="button soft" href="@LessonUrl(next)">Next: @next.Title</a>
+                    }
+                </div>
+
+                <section class="finish">
+                    <div>
+                        <h2>Finished with @chapter.Title.ToLower()?</h2>
+                        <p>Take a short test on this chapter.</p>
+                    </div>
+                    <a class="button" href="learn/@CourseSlug/@ChapterSlug/test">Test yourself</a>
+                </section>
+            </article>
+        </div>
+    </main>
+}
+
+@code {
+    private List<Chapter> chapters = [];
+    private Chapter? chapter;
+    private Lesson? lesson, previous, next;
+
+    [Parameter] public string CourseSlug { get; set; } = "";
+    [Parameter] public string ChapterSlug { get; set; } = "";
+    [Parameter] public string LessonSlug { get; set; } = "";
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private string SourceLink => $"learn/{CourseSlug}/{ChapterSlug}/{LessonSlug}#source";
+
+    protected override async Task OnInitializedAsync()
+    {
+        chapter = await Courses.GetChapterAsync(CourseSlug, ChapterSlug);
+        var index = chapter?.Lessons.FindIndex(l => l.Slug == LessonSlug) ?? -1;
+        if (index < 0)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        lesson = chapter!.Lessons[index];
+        previous = chapter.Lessons.ElementAtOrDefault(index - 1);
+        next = chapter.Lessons.ElementAtOrDefault(index + 1);
+
+        var progress = await Courses.GetChaptersAsync(CourseSlug, await Authentication.GetUserIdAsync());
+        chapters = progress.ConvertAll(p => p.Chapter);
+    }
+
+    private string LessonUrl(Lesson target) => $"learn/{CourseSlug}/{ChapterSlug}/{target.Slug}";
+}

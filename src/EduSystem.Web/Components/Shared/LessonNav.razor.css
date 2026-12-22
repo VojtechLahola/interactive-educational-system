@@ -1,0 +1,49 @@
+.title {
+    padding: 18px 22px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+details {
+    border-top: 1px solid var(--line);
+}
+
+summary {
+    min-height: 48px;
+    padding: 12px 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+    padding: 0 10px 12px;
+}
+
+a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 14px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+a:hover {
+    background: var(--ground);
+}
+
+a[aria-current] {
+    background: var(--mango-soft);
+    color: var(--plum);
+}
+
+.test {
+    margin-top: 6px;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--plum-soft);
+    font-weight: 600;
+}

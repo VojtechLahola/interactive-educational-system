@@ -1,0 +1,40 @@
+.lesson {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+blockquote {
+    max-width: 44em;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.reference {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.points {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 44em;
+    padding-left: 22px;
+}
+
+.source-title {
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+.finish {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 28px;
+    background: var(--mango-soft);
+}
