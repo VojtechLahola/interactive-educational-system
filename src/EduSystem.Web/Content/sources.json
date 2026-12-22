@@ -379,5 +379,17 @@
     "year": 2016,
     "accessedOn": "2026-12-22",
     "url": "https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf"
+  },
+  {
+    "key": "leitner",
+    "kind": "Method",
+    "name": "Leitner system",
+    "usedFor": "The idea of practice boxes: a remembered question moves to a box with a longer interval, a missed one to a box with a shorter interval. The intervals of 1, 3, 7 and 14 days, the return to the first box after a wrong answer and the end after the last box are our own choice.",
+    "author": "SETTLES, Burr and MEEDER, Brendan",
+    "title": "A Trainable Spaced Repetition Model for Language Learning",
+    "publication": "Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics",
+    "year": 2016,
+    "accessedOn": "2026-12-22",
+    "url": "https://aclanthology.org/P16-1174/"
   }
 ]

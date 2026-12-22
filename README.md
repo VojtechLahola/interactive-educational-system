@@ -28,7 +28,7 @@ dotnet test
 
 | Folder | Contents |
 | --- | --- |
-| `src/EduSystem.Core` | Data model and the adaptive engine, without any dependency on the web |
+| `src/EduSystem.Core` | Data model, the adaptive engine and the practice boxes, without any dependency on the web |
 | `src/EduSystem.Web` | Blazor pages, services, database and accounts |
 | `src/EduSystem.Web/Content` | Lessons, questions and sources as JSON, loaded into the database on start |
 | `tests/EduSystem.Tests` | Automated tests |
@@ -56,6 +56,15 @@ also comes from. The time weight and the rule about repeated questions are our o
 On simulated students, four adaptive tests were as accurate as six tests with random questions.
 The [evaluation](docs/evaluation/README.md) describes the method, the results and their limits.
 
+## How practice works
+
+A question answered wrong in a test comes back on the Practice page. It moves through four boxes with
+waits of 1, 3, 7 and 14 days: a correct answer moves it to the next box, a wrong one back to the first.
+After a correct answer in the last box it is learned. Practice does not change the level.
+
+The boxes follow the Leitner system as described by Settles and Meeder (2016). The waits and the
+return to the first box are our own choice.
+
 ## Sources
 
 Lesson texts quote and paraphrase [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/)
@@ -66,3 +75,7 @@ including the design inspiration. The fonts are [Onest](https://github.com/simpa
 
 PELÁNEK, Radek. Applications of the Elo rating system in adaptive educational systems.
 *Computers & Education*. 2016. DOI 10.1016/j.compedu.2016.03.017.
+
+SETTLES, Burr and MEEDER, Brendan. A Trainable Spaced Repetition Model for Language Learning.
+*Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics*. 2016.
+DOI 10.18653/v1/P16-1174.
