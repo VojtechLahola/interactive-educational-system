@@ -1289,6 +1289,547 @@
           "expectedSeconds": 48
         }
       ]
+    },
+    {
+      "slug": "loops",
+      "title": "Loops",
+      "summary": "For, range, while, break, else",
+      "lessons": [
+        {
+          "slug": "for-loop",
+          "title": "For loop",
+          "source": "python-controlflow",
+          "quote": "Python's for statement iterates over the items of any sequence (a list or a string), in the order that they appear in the sequence.",
+          "points": [
+            "The variable after for gets the next item in every pass.",
+            "A string is a sequence too. Its items are the characters.",
+            "Do not change a list while you loop over it. Loop over a copy or create a new list."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "names = [\"Ada\", \"Alan\"]",
+            "for name in names:",
+            "    print(name)",
+            "print(\"end\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "names = [\"Ada\", \"Alan\"]",
+              "output": "",
+              "note": "The list holds two names."
+            },
+            {
+              "line": 2,
+              "variables": "name = \"Ada\"",
+              "output": "",
+              "note": "Take the first item."
+            },
+            {
+              "line": 3,
+              "variables": "name = \"Ada\"",
+              "output": "Ada",
+              "note": "Print it."
+            },
+            {
+              "line": 2,
+              "variables": "name = \"Alan\"",
+              "output": "Ada",
+              "note": "Take the next item."
+            },
+            {
+              "line": 3,
+              "variables": "name = \"Alan\"",
+              "output": "Ada\nAlan",
+              "note": "Print it."
+            },
+            {
+              "line": 2,
+              "variables": "name = \"Alan\"",
+              "output": "Ada\nAlan",
+              "note": "Nothing is left, so the loop ends."
+            },
+            {
+              "line": 4,
+              "variables": "name = \"Alan\"",
+              "output": "Ada\nAlan\nend",
+              "note": "Continue after the loop."
+            }
+          ]
+        },
+        {
+          "slug": "range",
+          "title": "Range",
+          "source": "python-controlflow",
+          "quote": "The given end point is never part of the generated sequence; range(10) generates 10 values, the legal indices for items of a sequence of length 10.",
+          "points": [
+            "range(5) starts at 0 and gives 0, 1, 2, 3 and 4.",
+            "range(2, 5) starts at 2 instead.",
+            "A third number is the step. It can be negative, so range(3, 0, -1) counts down.",
+            "Use range when you need to repeat something or when you need the position."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "for i in range(2):",
+            "    print(i)",
+            "for i in range(10, 4, -3):",
+            "    print(i)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "i = 0",
+              "output": "",
+              "note": "range(2) gives 0 and 1. Start with 0."
+            },
+            {
+              "line": 2,
+              "variables": "i = 0",
+              "output": "0",
+              "note": "Print i."
+            },
+            {
+              "line": 1,
+              "variables": "i = 1",
+              "output": "0",
+              "note": "Take the next number."
+            },
+            {
+              "line": 2,
+              "variables": "i = 1",
+              "output": "0\n1",
+              "note": "Print i."
+            },
+            {
+              "line": 3,
+              "variables": "i = 10",
+              "output": "0\n1",
+              "note": "A new range. It starts at 10 and goes down by 3."
+            },
+            {
+              "line": 4,
+              "variables": "i = 10",
+              "output": "0\n1\n10",
+              "note": "Print i."
+            },
+            {
+              "line": 3,
+              "variables": "i = 7",
+              "output": "0\n1\n10",
+              "note": "10 - 3 is 7. This is still more than the end point 4."
+            },
+            {
+              "line": 4,
+              "variables": "i = 7",
+              "output": "0\n1\n10\n7",
+              "note": "Print i. The next number would be 4, the end point, so the loop ends."
+            }
+          ]
+        },
+        {
+          "slug": "while-loop",
+          "title": "While loop",
+          "source": "python-compound",
+          "quote": "The while statement is used for repeated execution as long as an expression is true",
+          "points": [
+            "The condition is tested before every pass. If it is false at the start, the body never runs.",
+            "Something inside the loop has to make the condition false. Otherwise the loop never ends.",
+            "Use for to go through items, and while to repeat as long as a condition holds."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "n = 2",
+            "while n > 0:",
+            "    print(n)",
+            "    n = n - 1",
+            "print(\"go\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "n = 2",
+              "output": "",
+              "note": "n starts at 2."
+            },
+            {
+              "line": 2,
+              "variables": "n = 2",
+              "output": "",
+              "note": "2 > 0 is true, so the body runs."
+            },
+            {
+              "line": 3,
+              "variables": "n = 2",
+              "output": "2",
+              "note": "Print n."
+            },
+            {
+              "line": 4,
+              "variables": "n = 1",
+              "output": "2",
+              "note": "Make n one smaller."
+            },
+            {
+              "line": 2,
+              "variables": "n = 1",
+              "output": "2",
+              "note": "1 > 0 is true. Go again."
+            },
+            {
+              "line": 3,
+              "variables": "n = 1",
+              "output": "2\n1",
+              "note": "Print n."
+            },
+            {
+              "line": 4,
+              "variables": "n = 0",
+              "output": "2\n1",
+              "note": "n becomes 0."
+            },
+            {
+              "line": 2,
+              "variables": "n = 0",
+              "output": "2\n1",
+              "note": "0 > 0 is false, so the loop ends."
+            },
+            {
+              "line": 5,
+              "variables": "n = 0",
+              "output": "2\n1\ngo",
+              "note": "Continue after the loop."
+            }
+          ]
+        },
+        {
+          "slug": "break-and-continue",
+          "title": "Break and continue",
+          "source": "python-controlflow",
+          "quote": "The break statement breaks out of the innermost enclosing for or while loop",
+          "points": [
+            "The innermost loop is the closest one around the break. An outer loop goes on.",
+            "continue skips the rest of the current pass and goes on with the next one.",
+            "Both work in for and while loops."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "for i in range(5):",
+            "    if i == 1:",
+            "        continue",
+            "    if i == 2:",
+            "        break",
+            "    print(i)",
+            "print(\"end\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "i = 0",
+              "output": "",
+              "note": "Start with 0."
+            },
+            {
+              "line": 2,
+              "variables": "i = 0",
+              "output": "",
+              "note": "0 is not 1, so go on."
+            },
+            {
+              "line": 4,
+              "variables": "i = 0",
+              "output": "",
+              "note": "0 is not 2 either."
+            },
+            {
+              "line": 6,
+              "variables": "i = 0",
+              "output": "0",
+              "note": "Print i."
+            },
+            {
+              "line": 1,
+              "variables": "i = 1",
+              "output": "0",
+              "note": "Take the next number."
+            },
+            {
+              "line": 3,
+              "variables": "i = 1",
+              "output": "0",
+              "note": "i is 1, so continue skips the rest of this pass."
+            },
+            {
+              "line": 1,
+              "variables": "i = 2",
+              "output": "0",
+              "note": "Take the next number."
+            },
+            {
+              "line": 5,
+              "variables": "i = 2",
+              "output": "0",
+              "note": "i is 2, so break ends the loop. 3 and 4 never come."
+            },
+            {
+              "line": 7,
+              "variables": "i = 2",
+              "output": "0\nend",
+              "note": "Continue after the loop."
+            }
+          ]
+        },
+        {
+          "slug": "loop-else",
+          "title": "Else after a loop",
+          "source": "python-controlflow",
+          "quote": "If the loop finishes without executing the break, the else clause executes.",
+          "points": [
+            "The else has the same indentation as the for or while, not as the if inside.",
+            "After a break, the else block is skipped.",
+            "It is useful in a search: the else block handles the case when nothing was found."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "for n in [4, 7]:",
+            "    if n == 5:",
+            "        print(\"found\")",
+            "        break",
+            "else:",
+            "    print(\"not found\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "n = 4",
+              "output": "",
+              "note": "Take the first number."
+            },
+            {
+              "line": 2,
+              "variables": "n = 4",
+              "output": "",
+              "note": "4 is not 5."
+            },
+            {
+              "line": 1,
+              "variables": "n = 7",
+              "output": "",
+              "note": "Take the next number."
+            },
+            {
+              "line": 2,
+              "variables": "n = 7",
+              "output": "",
+              "note": "7 is not 5."
+            },
+            {
+              "line": 1,
+              "variables": "n = 7",
+              "output": "",
+              "note": "No numbers are left. The loop ends without break."
+            },
+            {
+              "line": 6,
+              "variables": "n = 7",
+              "output": "not found",
+              "note": "So the else block runs."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "python-loops-for-items",
+          "lesson": "for-loop",
+          "text": "What does this code print?",
+          "code": "for x in [\"a\", \"b\"]:\n    print(x)",
+          "options": [
+            "ab on one line",
+            "a and b on two lines",
+            "x and x on two lines",
+            "Only a"
+          ],
+          "correctIndex": 1,
+          "explanation": "x gets each item in turn, and each print ends its line.",
+          "difficulty": -1.8,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "python-loops-range-start",
+          "lesson": "range",
+          "text": "What is the first number that range(5) gives?",
+          "options": [
+            "1",
+            "5",
+            "0",
+            "4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Without a start, range begins at 0.",
+          "difficulty": -1.4,
+          "expectedSeconds": 13
+        },
+        {
+          "key": "python-loops-range-end",
+          "lesson": "range",
+          "text": "What does this code print?",
+          "code": "for i in range(3):\n    print(i, end=\"\")",
+          "options": [
+            "123",
+            "0123",
+            "12",
+            "012"
+          ],
+          "correctIndex": 3,
+          "explanation": "range(3) gives 0, 1 and 2. The end point 3 is not included.",
+          "difficulty": -1.0,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "python-loops-for-text",
+          "lesson": "for-loop",
+          "text": "What does this code print?",
+          "code": "for c in \"Hi\":\n    print(c, end=\"-\")",
+          "options": [
+            "H-i-",
+            "Hi-",
+            "H-i",
+            "c-c-"
+          ],
+          "correctIndex": 0,
+          "explanation": "A string gives its characters one by one, and end adds a dash after each of them.",
+          "difficulty": -0.6,
+          "expectedSeconds": 24
+        },
+        {
+          "key": "python-loops-while-zero",
+          "lesson": "while-loop",
+          "text": "How many times does the body run?",
+          "code": "n = 0\nwhile n > 0:\n    n = n - 1",
+          "options": [
+            "Once",
+            "Twice",
+            "Zero times",
+            "It never stops"
+          ],
+          "correctIndex": 2,
+          "explanation": "0 > 0 is false at the start, so the body never runs.",
+          "difficulty": -0.2,
+          "expectedSeconds": 24
+        },
+        {
+          "key": "python-loops-range-step",
+          "lesson": "range",
+          "text": "What does this code print?",
+          "code": "for i in range(1, 8, 3):\n    print(i, end=\" \")",
+          "options": [
+            "1 4 7 10",
+            "1 4 7",
+            "1 4",
+            "3 6"
+          ],
+          "correctIndex": 1,
+          "explanation": "i starts at 1 and grows by 3. The next value would be 10, which is past the end point 8.",
+          "difficulty": 0.3,
+          "expectedSeconds": 32
+        },
+        {
+          "key": "python-loops-after-loop",
+          "lesson": "while-loop",
+          "text": "What does this code print?",
+          "code": "n = 1\nwhile n < 10:\n    n = n * 3\nprint(n)",
+          "options": [
+            "27",
+            "9",
+            "10",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanation": "n goes 1, 3, 9, 27. 9 is still less than 10, so the body runs once more.",
+          "difficulty": 0.7,
+          "expectedSeconds": 38
+        },
+        {
+          "key": "python-loops-continue-break",
+          "lesson": "break-and-continue",
+          "text": "What does this code print?",
+          "code": "for i in range(5):\n    if i == 1:\n        continue\n    if i == 4:\n        break\n    print(i, end=\"\")",
+          "options": [
+            "0123",
+            "0234",
+            "0",
+            "023"
+          ],
+          "correctIndex": 3,
+          "explanation": "continue skips 1, and break ends the loop at 4.",
+          "difficulty": 1.0,
+          "expectedSeconds": 42
+        },
+        {
+          "key": "python-loops-else-runs",
+          "lesson": "loop-else",
+          "text": "What does this code print?",
+          "code": "for n in [1, 2]:\n    print(n, end=\"\")\nelse:\n    print(\"A\")",
+          "options": [
+            "12",
+            "A",
+            "1A2A",
+            "12A"
+          ],
+          "correctIndex": 3,
+          "explanation": "The loop ends without break, so the else block runs once, after the last pass.",
+          "difficulty": 1.1,
+          "expectedSeconds": 36
+        },
+        {
+          "key": "python-loops-else-break",
+          "lesson": "loop-else",
+          "text": "What does this code print?",
+          "code": "for n in [1, 2, 3]:\n    if n == 2:\n        break\nelse:\n    print(\"A\")\nprint(\"B\")",
+          "options": [
+            "B",
+            "A",
+            "A and B on two lines",
+            "Nothing"
+          ],
+          "correctIndex": 0,
+          "explanation": "The loop ends with break, so its else block is skipped. The last line always runs.",
+          "difficulty": 1.3,
+          "expectedSeconds": 42
+        },
+        {
+          "key": "python-loops-nested-break",
+          "lesson": "break-and-continue",
+          "text": "What does this code print?",
+          "code": "for i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(j, end=\"\")",
+          "options": [
+            "0",
+            "000",
+            "012",
+            "010101"
+          ],
+          "correctIndex": 1,
+          "explanation": "break leaves only the inner loop, so each of the 3 outer passes prints one 0.",
+          "difficulty": 1.6,
+          "expectedSeconds": 48
+        },
+        {
+          "key": "python-loops-endless",
+          "lesson": "break-and-continue",
+          "text": "What happens when this code runs?",
+          "code": "i = 0\nwhile i < 5:\n    if i == 2:\n        continue\n    i = i + 1",
+          "options": [
+            "It ends when i is 5",
+            "It ends when i is 2",
+            "It never stops",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "When i is 2, continue skips the last line. i stays 2, so the condition is always true.",
+          "difficulty": 1.9,
+          "expectedSeconds": 55
+        }
+      ]
     }
   ]
 }
