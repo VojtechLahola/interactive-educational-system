@@ -1,7 +1,7 @@
 @using EduSystem.Core.Model
 
 <section class="result">
-    <h2>@Answers.Count(a => a.IsCorrect) of @Answers.Count correct</h2>
+    <h2 tabindex="-1" @ref="heading">@Answers.Count(a => a.IsCorrect) of @Answers.Count correct</h2>
     <div class="tiles">@Tiles</div>
     <ul class="card flush">
         @foreach (var (question, isCorrect) in Answers)
@@ -26,7 +26,18 @@
 </section>
 
 @code {
+    private ElementReference heading;
+
     [Parameter, EditorRequired] public IReadOnlyList<(Question Question, bool IsCorrect)> Answers { get; set; } = [];
     [Parameter] public RenderFragment? Tiles { get; set; }
     [Parameter] public RenderFragment? Buttons { get; set; }
+
+    // The button that led here is gone, so the focus would fall back to the page.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await heading.FocusAsync();
+        }
+    }
 }

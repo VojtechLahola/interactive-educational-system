@@ -42,6 +42,7 @@
     [Parameter] public int? SelectedIndex { get; set; }
     [Parameter] public string Hint { get; set; } = "";
     [Parameter] public string NextText { get; set; } = "Next question";
+    [Parameter] public bool FocusFirst { get; set; }
     [Parameter] public EventCallback<int> OnAnswer { get; set; }
     [Parameter] public EventCallback OnNext { get; set; }
 
@@ -50,7 +51,7 @@
 
     protected override void OnParametersSet()
     {
-        shouldFocusHeading |= shownId is not null && shownId != Question.Id;
+        shouldFocusHeading |= shownId is null ? FocusFirst : shownId != Question.Id;
         shownId = Question.Id;
     }
 

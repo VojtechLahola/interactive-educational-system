@@ -13,7 +13,7 @@
     @if (question is not null)
     {
         <QuestionCard Question="question" Count="@CountText" SelectedIndex="selectedIndex" Hint="@Hint"
-                      NextText="@(answers.Count == questions.Count ? "Finish" : "Next question")"
+                      FocusFirst="isRestart" NextText="@(answers.Count == questions.Count ? "Finish" : "Next question")"
                       OnAnswer="AnswerAsync" OnNext="ShowNextAsync" />
         @if (hasError)
         {
@@ -52,7 +52,7 @@
     private PracticeOutcome? outcome;
     private PracticeOverview? overview;
     private int learnedCount;
-    private bool isBusy, hasError;
+    private bool isBusy, hasError, isRestart;
 
     [CascadingParameter]
     private Task<AuthenticationState> Authentication { get; set; } = default!;
@@ -86,6 +86,7 @@
 
     private async Task StartAsync()
     {
+        isRestart = overview is not null;
         questions = await Practice.GetReadyQuestionsAsync(userId);
         answers = [];
         learnedCount = 0;

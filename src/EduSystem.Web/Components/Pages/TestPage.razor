@@ -20,7 +20,7 @@
         {
             <QuestionCard Question="question" Count="@($"Question {Number} of {TestService.QuestionsPerTest}")"
                           SelectedIndex="answer?.SelectedIndex" Hint="@hint"
-                          NextText="@(nextQuestion is null ? "See my result" : "Next question")"
+                          FocusFirst="isRestart" NextText="@(nextQuestion is null ? "See my result" : "Next question")"
                           OnAnswer="AnswerAsync" OnNext="NextAsync" />
             <p class="small">This question is based on: <Citation Source="SourceOf(question)" /></p>
         }
@@ -37,7 +37,7 @@
     private List<bool> answers = [];
     private string hint = "";
     private long shownAt;
-    private bool isBusy;
+    private bool isBusy, isRestart;
 
     [Parameter] public string CourseSlug { get; set; } = "";
     [Parameter] public string ChapterSlug { get; set; } = "";
@@ -63,6 +63,7 @@
 
     private async Task StartAsync()
     {
+        isRestart = result is not null;
         session = await Tests.StartAsync(userId, chapter!.Id);
         await LoadAsync();
     }
