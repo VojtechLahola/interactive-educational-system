@@ -21,6 +21,7 @@ builder.Services.AddScoped<PracticeService>();
 builder.Services.AddScoped<StatisticsService>();
 builder.Services.AddScoped<ActivityService>();
 builder.Services.AddScoped<NoteService>();
+builder.Services.AddScoped<SearchService>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddCascadingAuthenticationState();
