@@ -1,0 +1,90 @@
+@page "/statistics"
+@inject StatisticsService StatisticsData
+
+<PageTitle>My statistics</PageTitle>
+
+<main class="page">
+    <h1>My statistics</h1>
+    @if (statistics.Tests is [var latest, ..])
+    {
+        <div class="tiles">
+            <StatTile Label="Current level" Value="@($"{statistics.Level} of 100")" />
+            <StatTile Label="Tests taken" Value="@statistics.Tests.Count.ToString()" />
+            <StatTile Label="Average answer time in the last test" Value="@($"{latest.AverageSeconds:0} s")" />
+        </div>
+        <div class="charts">
+            <section class="card stack">
+                <h2>Level after each test</h2>
+                <LevelChart Levels="levels" FirstNumber="@(statistics.Tests.Count - levels.Count + 1)" />
+            </section>
+            <section class="card stack">
+                <h2>Correct answers by topic</h2>
+                @foreach (var topic in statistics.Topics)
+                {
+                    <div>
+                        <div class="topic">
+                            <span>@topic.Title @(topic.IsWeak ? "(practise this)" : "")</span>
+                            <strong>@topic.Correct of @topic.Total</strong>
+                        </div>
+                        <div class="bar" aria-hidden="true"><div class="@(topic.IsWeak ? "weak" : null)" style="width: @((int)Math.Round(topic.Share * 100))%"></div></div>
+                    </div>
+                }
+                @if (statistics.WeakestTopic is { } weakest)
+                {
+                    <div><a class="button soft" href="learn/csharp/@weakest.ChapterSlug/@weakest.LessonSlug">Read @weakest.Title again</a></div>
+                }
+            </section>
+        </div>
+        <section class="stack">
+            <h2>Recent tests</h2>
+            <div class="scroll" tabindex="0" role="region" aria-label="Recent tests">
+                <table class="card flush">
+                    <thead>
+                        <tr>
+                            <th scope="col">Test</th>
+                            <th scope="col">Correct</th>
+                            <th scope="col">Average time</th>
+                            <th scope="col">Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var test in statistics.Tests.Take(RecentTests))
+                        {
+                            <tr>
+                                <th scope="row">@test.ChapterTitle</th>
+                                <td>@test.Correct of @test.Total</td>
+                                <td>@test.AverageSeconds.ToString("0") s</td>
+                                <td>@test.LevelBefore to @test.LevelAfter</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="card stack">
+            <h2>No results yet</h2>
+            <p>Your level, topics and tests will appear here after your first test.</p>
+            <div><a class="button" href="learn">Pick a chapter</a></div>
+        </section>
+    }
+</main>
+
+@code {
+    private const int RecentTests = 10;
+    private const int TestsInChart = 12;
+
+    private UserStatistics statistics = default!;
+    private List<int> levels = [];
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        statistics = await StatisticsData.GetAsync(await Authentication.GetUserIdAsync(), "csharp");
+        levels = statistics.Tests.Take(TestsInChart).Reverse().Select(t => t.LevelAfter).ToList();
+    }
+}

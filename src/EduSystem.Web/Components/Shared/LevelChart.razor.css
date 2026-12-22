@@ -1,0 +1,37 @@
+svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-size: 14px;
+}
+
+svg ::deep text {
+    fill: var(--muted);
+}
+
+svg ::deep .last {
+    fill: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.grid {
+    stroke: var(--line);
+}
+
+.line {
+    fill: none;
+    stroke: var(--chart);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.point {
+    fill: var(--chart);
+    stroke: var(--surface);
+    stroke-width: 2;
+}
+
+.target {
+    fill: transparent;
+}

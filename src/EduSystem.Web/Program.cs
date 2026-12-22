@@ -16,6 +16,7 @@ builder.Services.AddDbContextFactory<ApplicationDbContext>(options => options.Us
 builder.Services.AddScoped<ContentSeeder>();
 builder.Services.AddScoped<CourseService>();
 builder.Services.AddScoped<TestService>();
+builder.Services.AddScoped<StatisticsService>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddCascadingAuthenticationState();

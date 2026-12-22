@@ -1,0 +1,58 @@
+@using System.Globalization
+
+@* Levels from the oldest test to the newest one, drawn as a line. *@
+<svg viewBox="0 0 @Width 326" role="img" aria-label="@Description">
+    @foreach (var value in new[] { 0, 25, 50, 75, 100 })
+    {
+        <line class="grid" x1="40" x2="640" y1="@Y(value)" y2="@Y(value)" />
+        @Label(30, Y(value, 5), "end", value.ToString())
+    }
+    <polyline class="line" points="@Points" />
+    @for (var i = 0; i < Levels.Count; i++)
+    {
+        <g>
+            <title>Test @(FirstNumber + i): level @Levels[i]</title>
+            <circle class="target" cx="@X(i)" cy="@Y(Levels[i])" r="18" />
+            <circle class="point" cx="@X(i)" cy="@Y(Levels[i])" r="5" />
+        </g>
+        @Label(X(i), "296", "middle", (FirstNumber + i).ToString())
+    }
+    @if (Levels.Count > 0)
+    {
+        @Label(X(Levels.Count - 1), Y(Levels[^1], -14), "middle", Levels[^1].ToString(), "last")
+    }
+    @Label("340", "322", "middle", "Test number")
+</svg>
+
+@code {
+    private const int Width = 660;
+
+    [Parameter, EditorRequired] public List<int> Levels { get; set; } = [];
+
+    /// <summary>Number of the first test shown, when older ones are left out.</summary>
+    [Parameter] public int FirstNumber { get; set; } = 1;
+
+    private string Description => $"Level after each test, from the oldest: {string.Join(", ", Levels)}.";
+    private string Points => string.Join(" ", Levels.Select((level, i) => $"{X(i)},{Y(level)}"));
+
+    private string X(int index)
+    {
+        var step = 574.0 / Math.Max(Levels.Count - 1, 1);
+        return (54 + index * step).ToString("0.#", CultureInfo.InvariantCulture);
+    }
+
+    private static string Y(int level, int offset = 0) =>
+        (270 - level * 2.5 + offset).ToString("0.#", CultureInfo.InvariantCulture);
+
+    // Razor treats <text> as its own tag, so SVG text has to be built by hand.
+    private static RenderFragment Label(object x, string y, string anchor, string text, string? css = null) => builder =>
+    {
+        builder.OpenElement(0, "text");
+        builder.AddAttribute(1, "x", x.ToString());
+        builder.AddAttribute(2, "y", y);
+        builder.AddAttribute(3, "text-anchor", anchor);
+        builder.AddAttribute(4, "class", css);
+        builder.AddContent(5, text);
+        builder.CloseElement();
+    };
+}
