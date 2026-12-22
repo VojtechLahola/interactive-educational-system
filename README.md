@@ -6,6 +6,15 @@ step by step, and take tests that adapt to how well and how fast you answer.
 Bachelor's thesis project: *Interactive Educational System in C# with Knowledge Assessment*
 (Interaktivní edukační systém v C# s vyhodnocováním znalostí).
 
+## Features
+
+- Courses in C#, Python and JavaScript with 18 chapters, code walkthroughs and a source for every lesson
+- Adaptive tests that follow your level, and practice that brings back the questions you got wrong
+- A code editor that runs JavaScript safely in the browser
+- Reading progress, private notes and search over all lessons (Ctrl+K)
+- Statistics, daily streak, activity calendar and achievements
+- Light and dark appearance
+
 ## Run the app
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
