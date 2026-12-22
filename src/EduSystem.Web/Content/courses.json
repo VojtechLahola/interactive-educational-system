@@ -325,7 +325,500 @@
       {
         "slug": "variables",
         "title": "Variables and types",
-        "summary": "Variables, data types, user input"
+        "summary": "Variables, data types, user input",
+        "lessons": [
+          {
+            "slug": "variables",
+            "title": "Variables",
+            "source": "microsoft-declarations",
+            "quote": "To declare a local variable, specify its type and provide its name.",
+            "points": [
+              "You can give the variable its first value in the same statement.",
+              "With var, the compiler infers the type from the first value. The type still cannot change later.",
+              "const declares a constant. You must give it a value at once."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int apples = 3;",
+              "apples = 5;",
+              "var pears = 2;",
+              "int fruit = apples + pears;",
+              "Console.Write(fruit);"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "apples = 3",
+                "output": "",
+                "note": "Declare apples and store 3 in it."
+              },
+              {
+                "line": 2,
+                "variables": "apples = 5",
+                "output": "",
+                "note": "Store a new value. The old one is gone."
+              },
+              {
+                "line": 3,
+                "variables": "apples = 5\npears = 2",
+                "output": "",
+                "note": "2 is a whole number, so pears is an int."
+              },
+              {
+                "line": 4,
+                "variables": "apples = 5\npears = 2\nfruit = 7",
+                "output": "",
+                "note": "5 + 2 is 7. Store it in fruit."
+              },
+              {
+                "line": 5,
+                "variables": "apples = 5\npears = 2\nfruit = 7",
+                "output": "7",
+                "note": "Print the value of fruit."
+              }
+            ]
+          },
+          {
+            "slug": "data-types",
+            "title": "Data types",
+            "source": "microsoft-types",
+            "quote": "C# provides a set of built-in types that you can use in any program without additional references.",
+            "points": [
+              "int stores whole numbers, up to roughly 2.1 billion.",
+              "double is for general math with a decimal point, and decimal is for exact amounts such as money. A decimal value ends with m.",
+              "bool stores true or false.",
+              "char stores one character in single quotes. string stores text in double quotes."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int age = 20;",
+              "double height = 1.82;",
+              "bool isStudent = true;",
+              "char grade = 'A';",
+              "string name = \"Ema\";",
+              "Console.Write(name);"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "age = 20",
+                "output": "",
+                "note": "A whole number, so the type is int."
+              },
+              {
+                "line": 2,
+                "variables": "height = 1.82",
+                "output": "",
+                "note": "A number with a decimal point is a double."
+              },
+              {
+                "line": 3,
+                "variables": "isStudent = true",
+                "output": "",
+                "note": "A bool is either true or false."
+              },
+              {
+                "line": 4,
+                "variables": "grade = 'A'",
+                "output": "",
+                "note": "One character in single quotes is a char."
+              },
+              {
+                "line": 5,
+                "variables": "name = \"Ema\"",
+                "output": "",
+                "note": "Text in double quotes is a string."
+              },
+              {
+                "line": 6,
+                "variables": "name = \"Ema\"",
+                "output": "Ema",
+                "note": "Print the text. The quotes are not part of it."
+              }
+            ]
+          },
+          {
+            "slug": "calculations",
+            "title": "Calculations",
+            "source": "microsoft-arithmetic",
+            "quote": "For the operands of integer types, the result of the / operator is of an integer type and equals the quotient of the two operands rounded toward zero.",
+            "points": [
+              "* and / are calculated before + and -. Parentheses change the order.",
+              "% gives the remainder after a division.",
+              "Operators of the same level are evaluated from left to right."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int a = 7;",
+              "int b = 2;",
+              "Console.WriteLine(a / b);",
+              "Console.WriteLine(a % b);",
+              "Console.WriteLine(a + b * 10);",
+              "Console.WriteLine((a + b) * 10);"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "a = 7",
+                "output": "",
+                "note": "a starts at 7."
+              },
+              {
+                "line": 2,
+                "variables": "a = 7\nb = 2",
+                "output": "",
+                "note": "b starts at 2."
+              },
+              {
+                "line": 3,
+                "variables": "a = 7\nb = 2",
+                "output": "3",
+                "note": "Both numbers are int, so 7 / 2 is 3, not 3.5."
+              },
+              {
+                "line": 4,
+                "variables": "a = 7\nb = 2",
+                "output": "3\n1",
+                "note": "2 fits into 7 three times and 1 remains."
+              },
+              {
+                "line": 5,
+                "variables": "a = 7\nb = 2",
+                "output": "3\n1\n27",
+                "note": "b * 10 comes first, then 7 + 20."
+              },
+              {
+                "line": 6,
+                "variables": "a = 7\nb = 2",
+                "output": "3\n1\n27\n90",
+                "note": "The parentheses come first, then 9 * 10."
+              }
+            ]
+          },
+          {
+            "slug": "values-in-text",
+            "title": "Values in text",
+            "source": "microsoft-interpolation",
+            "quote": "Use the $ character to identify a string literal as an interpolated string.",
+            "points": [
+              "Put a variable or a calculation between { and }. Its value replaces the braces.",
+              "Write the $ right before the opening quote, with no space between them.",
+              "Without the $, the braces are printed as ordinary text."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "string name = \"Ema\";",
+              "int points = 8;",
+              "Console.WriteLine($\"{name} has {points} points.\");",
+              "Console.WriteLine($\"Two more make {points + 2}.\");"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "name = \"Ema\"",
+                "output": "",
+                "note": "Store the name."
+              },
+              {
+                "line": 2,
+                "variables": "name = \"Ema\"\npoints = 8",
+                "output": "",
+                "note": "Store the points."
+              },
+              {
+                "line": 3,
+                "variables": "name = \"Ema\"\npoints = 8",
+                "output": "Ema has 8 points.",
+                "note": "The values replace {name} and {points}."
+              },
+              {
+                "line": 4,
+                "variables": "name = \"Ema\"\npoints = 8",
+                "output": "Ema has 8 points.\nTwo more make 10.",
+                "note": "8 + 2 is calculated first, then its result is put into the text."
+              }
+            ]
+          },
+          {
+            "slug": "user-input",
+            "title": "User input",
+            "source": "microsoft-console",
+            "quote": "Reads the next line of characters from the standard input stream.",
+            "points": [
+              "This is what Console.ReadLine does. With a keyboard, the program waits until the user presses Enter.",
+              "The result is always text, a string, even when the user types a number.",
+              "If no more lines are available, the result is null. That is why the type is written as string? with a question mark."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "Console.WriteLine(\"Your name?\");",
+              "string? name = Console.ReadLine();",
+              "Console.WriteLine($\"Hi {name}!\");"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "",
+                "output": "Your name?",
+                "note": "Ask the user a question."
+              },
+              {
+                "line": 2,
+                "variables": "name = \"Ema\"",
+                "output": "Your name?",
+                "note": "The program waits. Here the user types Ema and presses Enter."
+              },
+              {
+                "line": 3,
+                "variables": "name = \"Ema\"",
+                "output": "Your name?\nHi Ema!",
+                "note": "Use the text in the answer."
+              }
+            ]
+          },
+          {
+            "slug": "text-to-numbers",
+            "title": "Text to numbers",
+            "source": "microsoft-parse",
+            "quote": "If the string isn't in a valid format, Parse throws an exception, but TryParse returns false.",
+            "points": [
+              "int.Parse returns the converted number.",
+              "int.TryParse returns true or false and stores the number in the variable after out.",
+              "Use the type that you expect, such as int.Parse or double.Parse."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "string text = \"20\";",
+              "int age = int.Parse(text);",
+              "Console.WriteLine(age + 1);",
+              "bool isNumber = int.TryParse(\"abc\", out int other);",
+              "Console.WriteLine(isNumber);"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "text = \"20\"",
+                "output": "",
+                "note": "This is text, not a number."
+              },
+              {
+                "line": 2,
+                "variables": "text = \"20\"\nage = 20",
+                "output": "",
+                "note": "Parse turns the text into the number 20."
+              },
+              {
+                "line": 3,
+                "variables": "text = \"20\"\nage = 20",
+                "output": "21",
+                "note": "Now you can calculate with it."
+              },
+              {
+                "line": 4,
+                "variables": "isNumber = false\nother = 0",
+                "output": "21",
+                "note": "abc is not a number, so TryParse returns false."
+              },
+              {
+                "line": 5,
+                "variables": "isNumber = false\nother = 0",
+                "output": "21\nFalse",
+                "note": "Print the result. A bool is printed with a capital letter."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "key": "csharp-variables-whole-number",
+            "lesson": "data-types",
+            "text": "Which type stores whole numbers?",
+            "options": [
+              "string",
+              "bool",
+              "int",
+              "char"
+            ],
+            "correctIndex": 2,
+            "explanation": "int stores whole numbers.",
+            "difficulty": -1.8,
+            "expectedSeconds": 12
+          },
+          {
+            "key": "csharp-variables-true-false",
+            "lesson": "data-types",
+            "text": "Which type stores true or false?",
+            "options": [
+              "bool",
+              "char",
+              "int",
+              "string"
+            ],
+            "correctIndex": 0,
+            "explanation": "bool has only two values, true and false.",
+            "difficulty": -1.4,
+            "expectedSeconds": 12
+          },
+          {
+            "key": "csharp-variables-reassign",
+            "lesson": "variables",
+            "text": "What does this code print?",
+            "code": "int x = 1;\nx = 4;\nConsole.Write(x);",
+            "options": [
+              "1",
+              "4",
+              "5",
+              "14"
+            ],
+            "correctIndex": 1,
+            "explanation": "The second line replaces 1 with 4.",
+            "difficulty": -1.1,
+            "expectedSeconds": 18
+          },
+          {
+            "key": "csharp-variables-readline-type",
+            "lesson": "user-input",
+            "text": "The user types 5 and presses Enter. What does Console.ReadLine return?",
+            "options": [
+              "The number 5",
+              "true",
+              "Nothing",
+              "The text \"5\""
+            ],
+            "correctIndex": 3,
+            "explanation": "ReadLine always returns text. You have to convert it to get a number.",
+            "difficulty": -0.6,
+            "expectedSeconds": 18
+          },
+          {
+            "key": "csharp-variables-precedence",
+            "lesson": "calculations",
+            "text": "What does this code print?",
+            "code": "Console.Write(2 + 3 * 4);",
+            "options": [
+              "14",
+              "20",
+              "24",
+              "9"
+            ],
+            "correctIndex": 0,
+            "explanation": "Multiplication comes before addition, so it is 2 + 12.",
+            "difficulty": -0.4,
+            "expectedSeconds": 20
+          },
+          {
+            "key": "csharp-variables-missing-dollar",
+            "lesson": "values-in-text",
+            "text": "What does this code print?",
+            "code": "int age = 20;\nConsole.Write(\"Age: {age}\");",
+            "options": [
+              "Age: 20",
+              "Age: ",
+              "Age: {age}",
+              "It does not compile"
+            ],
+            "correctIndex": 2,
+            "explanation": "The $ before the quote is missing, so the braces are ordinary text.",
+            "difficulty": 0.0,
+            "expectedSeconds": 25
+          },
+          {
+            "key": "csharp-variables-integer-division",
+            "lesson": "calculations",
+            "text": "What does this code print?",
+            "code": "Console.Write(9 / 2);",
+            "options": [
+              "4.5",
+              "4",
+              "5",
+              "1"
+            ],
+            "correctIndex": 1,
+            "explanation": "Both numbers are integers, so the result is an integer rounded toward zero.",
+            "difficulty": 0.3,
+            "expectedSeconds": 22
+          },
+          {
+            "key": "csharp-variables-wrong-type",
+            "lesson": "variables",
+            "text": "What happens with this code?",
+            "code": "var x = 5;\nx = \"five\";\nConsole.Write(x);",
+            "options": [
+              "It prints five",
+              "It prints 5",
+              "It prints nothing",
+              "It does not compile"
+            ],
+            "correctIndex": 3,
+            "explanation": "var made x an int from its first value, so it cannot store text later.",
+            "difficulty": 0.6,
+            "expectedSeconds": 28
+          },
+          {
+            "key": "csharp-variables-tryparse",
+            "lesson": "text-to-numbers",
+            "text": "What does this code print?",
+            "code": "bool ok = int.TryParse(\"12a\", out int n);\nConsole.Write(ok);",
+            "options": [
+              "False",
+              "True",
+              "12",
+              "It stops with an exception"
+            ],
+            "correctIndex": 0,
+            "explanation": "12a is not a valid number. TryParse then returns false instead of throwing an exception.",
+            "difficulty": 0.9,
+            "expectedSeconds": 30
+          },
+          {
+            "key": "csharp-variables-remainder",
+            "lesson": "calculations",
+            "text": "What does this code print?",
+            "code": "Console.Write(17 % 5);",
+            "options": [
+              "3",
+              "3.4",
+              "2",
+              "85"
+            ],
+            "correctIndex": 2,
+            "explanation": "5 fits into 17 three times, which makes 15. The remainder is 2.",
+            "difficulty": 1.2,
+            "expectedSeconds": 30
+          },
+          {
+            "key": "csharp-variables-const",
+            "lesson": "variables",
+            "text": "What happens with this code?",
+            "code": "const int Max = 10;\nMax = 20;\nConsole.Write(Max);",
+            "options": [
+              "It prints 10",
+              "It does not compile",
+              "It prints 20",
+              "It prints 30"
+            ],
+            "correctIndex": 1,
+            "explanation": "A constant cannot get a new value, so the compiler reports an error.",
+            "difficulty": 1.5,
+            "expectedSeconds": 30
+          },
+          {
+            "key": "csharp-variables-text-plus",
+            "lesson": "text-to-numbers",
+            "text": "What does this code print?",
+            "code": "string a = \"2\";\nint b = int.Parse(a);\nConsole.Write($\"{a + a} {b + b}\");",
+            "options": [
+              "4 4",
+              "22 22",
+              "4 22",
+              "22 4"
+            ],
+            "correctIndex": 3,
+            "explanation": "a is text, so + joins it into 22. b is a number, so + adds it up to 4.",
+            "difficulty": 1.8,
+            "expectedSeconds": 40
+          }
+        ]
       },
       {
         "slug": "decisions",
