@@ -1,4 +1,5 @@
 using EduSystem.Core.Activity;
+using EduSystem.Core.Exams;
 using EduSystem.Web.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,6 +44,10 @@ public class ActivityService(IDbContextFactory<ApplicationDbContext> dbFactory, 
             new("First test", "?", "Finish a test", await finishedTests.AnyAsync()),
             new("Perfect test", "6/6", "Answer a whole test right",
                 await finishedTests.AnyAsync(s => s.Answers.Count > 0 && s.Answers.All(a => a.IsCorrect))),
+            new("Final exam", "20", "Pass a final exam", await db.Exams.AnyAsync(e =>
+                e.UserId == userId && e.FinishedAt != null && e.Answers.Count > 0
+                && e.Answers.Count(a => a.SelectedIndex == a.Question!.CorrectIndex) * 100
+                    >= e.Answers.Count * ExamRules.PassingPercent)),
             new("Second chance", LoopMark, "Fix a mistake in practice",
                 await db.ReviewAnswers.AnyAsync(a => a.UserId == userId && a.IsCorrect)),
             new("Three days", "3", "Reach a 3 day streak", longestStreak >= 3),
@@ -60,10 +65,15 @@ public class ActivityService(IDbContextFactory<ApplicationDbContext> dbFactory, 
         var practice = await CountByDayAsync(db.ReviewAnswers
             .Where(a => a.UserId == userId)
             .Select(a => a.AnsweredAt));
+        var exams = await CountByDayAsync(db.Exams
+            .Where(e => e.UserId == userId)
+            .SelectMany(e => e.Answers)
+            .Where(a => a.AnsweredAt != null)
+            .Select(a => a.AnsweredAt!.Value));
 
         return new UserActivity(
             DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime),
-            tests.Concat(practice)
+            tests.Concat(practice).Concat(exams)
                 .GroupBy(d => d.Day)
                 .ToDictionary(g => DateOnly.FromDateTime(g.Key), g => g.Sum(d => d.Count)));
     }

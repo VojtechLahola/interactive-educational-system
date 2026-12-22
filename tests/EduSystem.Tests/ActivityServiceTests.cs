@@ -73,7 +73,7 @@ public class ActivityServiceTests
 
         var achievements = await new ActivityService(database, time).GetAchievementsAsync(TestDatabase.UserId);
 
-        Assert.Equal(8, achievements.Count);
+        Assert.Equal(9, achievements.Count);
         Assert.DoesNotContain(achievements, a => a.IsEarned);
         Assert.Equal("0 of 100 questions", achievements[^1].Condition);
     }
