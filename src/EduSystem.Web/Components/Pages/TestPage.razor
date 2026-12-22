@@ -61,7 +61,20 @@
             </section>
         }
 
-        <p class="small">Questions are based on: <Citation Source="chapter.Lessons[0].Source!" /></p>
+        <div class="small">
+            @if (result is not null)
+            {
+                <p>Questions are based on:</p>
+                @foreach (var source in result.Answers.Select(a => SourceOf(a.Question!)).DistinctBy(s => s.Id))
+                {
+                    <p><Citation Source="source" /></p>
+                }
+            }
+            else if (question is not null)
+            {
+                <p>This question is based on: <Citation Source="SourceOf(question)" /></p>
+            }
+        </div>
     </main>
 }
 
@@ -168,6 +181,8 @@
         Show(nextQuestion);
         shouldFocusHeading = true;
     }
+
+    private Source SourceOf(Question item) => chapter!.Lessons.Single(l => l.Id == item.LessonId).Source!;
 
     private string BarClass(int index) =>
         index < answers.Count ? (answers[index] ? "good" : "bad")
