@@ -1,0 +1,19 @@
+.card, .card .stack {
+    align-items: flex-start;
+}
+
+.ready {
+    font-size: 18px;
+}
+
+.below {
+    align-self: stretch;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.below a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}

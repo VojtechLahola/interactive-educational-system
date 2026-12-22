@@ -75,16 +75,7 @@
                     }
                 </ol>
             </section>
-            @if (weakest is not null)
-            {
-                <aside class="stack side">
-                    <h2>Practise again</h2>
-                    <div class="card stack practise">
-                        <p>Your last answers show that <strong>@weakest.Title.ToLower()</strong> needs another look.</p>
-                        <a class="button soft" href="learn/@course.Slug/@weakest.ChapterSlug/@weakest.LessonSlug">Read the lesson</a>
-                    </div>
-                </aside>
-            }
+            <PracticeCard CourseSlug="@course.Slug" WeakTopic="weakest" />
         </div>
     }
 </main>

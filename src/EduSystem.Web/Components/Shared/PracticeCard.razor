@@ -1,0 +1,43 @@
+@using EduSystem.Web.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@inject PracticeService Practice
+
+@if (ready > 0 || WeakTopic is not null)
+{
+    <aside class="stack side">
+        <h2>Practise again</h2>
+        <div class="card stack">
+            @if (ready > 0)
+            {
+                <div>
+                    <strong class="ready">@(ready == 1 ? "1 question is ready" : $"{ready} questions are ready")</strong>
+                    <p class="muted">You answered @(ready == 1 ? "it" : "them") wrong before.</p>
+                </div>
+                <a class="button" href="practice">Start practice</a>
+            }
+            @if (WeakTopic is not null)
+            {
+                <div class="stack @(ready > 0 ? "below" : "")">
+                    <p>Your last answers show that <strong>@WeakTopic.Title.ToLower()</strong> needs another look.</p>
+                    <a class="@(ready > 0 ? "" : "button soft")" href="learn/@CourseSlug/@WeakTopic.ChapterSlug/@WeakTopic.LessonSlug">Read the lesson</a>
+                </div>
+            }
+        </div>
+    </aside>
+}
+
+@code {
+    private int ready;
+
+    [Parameter, EditorRequired] public string CourseSlug { get; set; } = "";
+    [Parameter] public TopicSummary? WeakTopic { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var overview = await Practice.GetOverviewAsync(await Authentication.GetUserIdAsync());
+        ready = overview.Ready;
+    }
+}
