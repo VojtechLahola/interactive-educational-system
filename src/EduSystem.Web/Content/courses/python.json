@@ -5,5 +5,408 @@
   "shortName": "Py",
   "description": "Planned as the second language, after C# is finished.",
   "isAvailable": false,
-  "chapters": []
+  "chapters": [
+    {
+      "slug": "basics",
+      "title": "Basics",
+      "summary": "Output, comments, indentation, names",
+      "lessons": [
+        {
+          "slug": "print-text",
+          "title": "Print text",
+          "source": "python-functions",
+          "quote": "Print objects to the text stream file, separated by sep and followed by end.",
+          "points": [
+            "This is what print does. Without file, it writes to the standard output, normally the console window.",
+            "sep is a space and end is a new line, unless you choose something else.",
+            "sep and end must be written with their names, such as end=\"\".",
+            "print with empty parentheses only ends the line."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "print(\"Hello!\")",
+            "print(\"I\", \"am\", 20)",
+            "print(\"a\", \"b\", sep=\"-\")",
+            "print(\"Wait\", end=\"...\")",
+            "print(\"done\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "Hello!",
+              "note": "Print Hello! and move to a new line."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "Hello!\nI am 20",
+              "note": "Three values on one line, with a space between them."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "Hello!\nI am 20\na-b",
+              "note": "sep puts a dash between the values instead of a space."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "Hello!\nI am 20\na-b\nWait...",
+              "note": "end replaces the new line, so the line stays open."
+            },
+            {
+              "line": 5,
+              "variables": "",
+              "output": "Hello!\nI am 20\na-b\nWait...done",
+              "note": "The next text continues right after the dots."
+            }
+          ]
+        },
+        {
+          "slug": "comments",
+          "title": "Comments",
+          "source": "python-introduction",
+          "quote": "Comments in Python start with the hash character, #, and extend to the end of the physical line.",
+          "points": [
+            "Comments make code clearer. Python does not run them.",
+            "A comment can stand at the start of a line or after code.",
+            "Inside quotes, # is an ordinary character."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "# Greet the user",
+            "print(\"Hi\")",
+            "print(\"Ema\")  # a name",
+            "print(\"Room #5\")",
+            "# print(\"Bye\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "A comment. The program skips it."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "Hi",
+              "note": "Print Hi."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "Hi\nEma",
+              "note": "Print Ema. The rest of the line is a comment."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "Hi\nEma\nRoom #5",
+              "note": "This # is inside quotes, so it is printed."
+            },
+            {
+              "line": 5,
+              "variables": "",
+              "output": "Hi\nEma\nRoom #5",
+              "note": "This code is inside a comment, so it does not run."
+            }
+          ]
+        },
+        {
+          "slug": "indentation",
+          "title": "Indentation",
+          "source": "python-introduction",
+          "quote": "The body of the loop is indented: indentation is Python's way of grouping statements.",
+          "points": [
+            "Statements that belong together start with the same number of spaces. They form a block.",
+            "Every line in one block must be indented by the same amount.",
+            "The same rule works for every kind of block, not only for loops. Good text editors indent the next line for you."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "if 5 > 3:",
+            "    print(\"5 is\")",
+            "    print(\"bigger\")",
+            "print(\"end\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "5 > 3 is true, so the indented block runs."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "5 is",
+              "note": "The first line of the block."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "5 is\nbigger",
+              "note": "The same indentation, so this is still the block."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "5 is\nbigger\nend",
+              "note": "No indentation. This line does not belong to the if."
+            }
+          ]
+        },
+        {
+          "slug": "names",
+          "title": "Names",
+          "source": "python-lexical",
+          "quote": "Names must contain at least one character, but have no upper length limit. Case is significant.",
+          "points": [
+            "Case is significant means that print and Print are two different names.",
+            "A name contains letters, digits and underscores. It cannot start with a digit.",
+            "Keywords such as if, for and class have a special meaning, so they cannot be used as names."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "name = \"Ema\"",
+            "Name = \"Adam\"",
+            "name_2 = \"Eva\"",
+            "print(name)",
+            "print(Name)",
+            "print(name_2)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "name = \"Ema\"",
+              "output": "",
+              "note": "Store the text Ema under name."
+            },
+            {
+              "line": 2,
+              "variables": "name = \"Ema\"\nName = \"Adam\"",
+              "output": "",
+              "note": "A capital N makes this a different name."
+            },
+            {
+              "line": 3,
+              "variables": "name = \"Ema\"\nName = \"Adam\"\nname_2 = \"Eva\"",
+              "output": "",
+              "note": "Underscores and digits are allowed after the first letter."
+            },
+            {
+              "line": 4,
+              "variables": "name = \"Ema\"\nName = \"Adam\"\nname_2 = \"Eva\"",
+              "output": "Ema",
+              "note": "The small n leads to Ema."
+            },
+            {
+              "line": 5,
+              "variables": "name = \"Ema\"\nName = \"Adam\"\nname_2 = \"Eva\"",
+              "output": "Ema\nAdam",
+              "note": "The capital N leads to Adam."
+            },
+            {
+              "line": 6,
+              "variables": "name = \"Ema\"\nName = \"Adam\"\nname_2 = \"Eva\"",
+              "output": "Ema\nAdam\nEva",
+              "note": "Three names, three values."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "python-basics-comment-start",
+          "lesson": "comments",
+          "text": "How does a comment start in Python?",
+          "options": [
+            "//",
+            "#",
+            "--",
+            "/*"
+          ],
+          "correctIndex": 1,
+          "explanation": "A comment starts with # and goes on to the end of the line.",
+          "difficulty": -1.8,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "python-basics-print-hello",
+          "lesson": "print-text",
+          "text": "Which line prints Hello?",
+          "options": [
+            "print(\"Hello\")",
+            "write(\"Hello\")",
+            "Console.Write(\"Hello\")",
+            "print \"Hello\""
+          ],
+          "correctIndex": 0,
+          "explanation": "print is a function, so the text goes into parentheses.",
+          "difficulty": -1.5,
+          "expectedSeconds": 14
+        },
+        {
+          "key": "python-basics-two-prints",
+          "lesson": "print-text",
+          "text": "What does this code print?",
+          "code": "print(\"A\")\nprint(\"B\")",
+          "options": [
+            "AB on one line",
+            "A B on one line",
+            "A and B on two lines",
+            "Only B"
+          ],
+          "correctIndex": 2,
+          "explanation": "Each print ends its line, so B starts a new one.",
+          "difficulty": -1.1,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "python-basics-grouping",
+          "lesson": "indentation",
+          "text": "How does Python know which statements belong to a block?",
+          "options": [
+            "By braces { }",
+            "By semicolons",
+            "By the word end",
+            "By their indentation"
+          ],
+          "correctIndex": 3,
+          "explanation": "Statements with the same indentation form one block.",
+          "difficulty": -0.8,
+          "expectedSeconds": 16
+        },
+        {
+          "key": "python-basics-commented-code",
+          "lesson": "comments",
+          "text": "What does this code print?",
+          "code": "print(\"A\", end=\"\")\n# print(\"B\", end=\"\")\nprint(\"C\", end=\"\")",
+          "options": [
+            "AC",
+            "ABC",
+            "A",
+            "C"
+          ],
+          "correctIndex": 0,
+          "explanation": "The second line is a comment, so it does not run.",
+          "difficulty": -0.4,
+          "expectedSeconds": 22
+        },
+        {
+          "key": "python-basics-comma",
+          "lesson": "print-text",
+          "text": "What does this code print?",
+          "code": "print(\"A\", \"B\")",
+          "options": [
+            "AB",
+            "A B",
+            "A,B",
+            "A and B on two lines"
+          ],
+          "correctIndex": 1,
+          "explanation": "print puts a space between values that are separated by a comma.",
+          "difficulty": -0.1,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "python-basics-case",
+          "lesson": "names",
+          "text": "What happens with this code?",
+          "code": "Print(\"Hi\")",
+          "options": [
+            "It prints Hi",
+            "It prints nothing",
+            "It prints hi",
+            "It stops with an error"
+          ],
+          "correctIndex": 3,
+          "explanation": "Case is significant. The function is called print, so Python does not know Print.",
+          "difficulty": 0.3,
+          "expectedSeconds": 24
+        },
+        {
+          "key": "python-basics-valid-name",
+          "lesson": "names",
+          "text": "Which of these is a valid name for a variable?",
+          "options": [
+            "2_player",
+            "player-2",
+            "player_2",
+            "class"
+          ],
+          "correctIndex": 2,
+          "explanation": "A name cannot start with a digit or contain a dash, and class is a keyword.",
+          "difficulty": 0.6,
+          "expectedSeconds": 24
+        },
+        {
+          "key": "python-basics-hash-in-text",
+          "lesson": "comments",
+          "text": "What does this code print?",
+          "code": "print(\"A # B\")  # C",
+          "options": [
+            "A",
+            "A # B # C",
+            "A # B",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "Inside quotes, # is ordinary text. The comment starts after the parenthesis.",
+          "difficulty": 0.9,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "python-basics-end",
+          "lesson": "print-text",
+          "text": "What does this code print?",
+          "code": "print(\"A\", end=\"-\")\nprint(\"B\")",
+          "options": [
+            "A -B",
+            "A- and B on two lines",
+            "AB-",
+            "A-B"
+          ],
+          "correctIndex": 3,
+          "explanation": "end replaces the new line after A, so B continues on the same line.",
+          "difficulty": 1.2,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "python-basics-outside-block",
+          "lesson": "indentation",
+          "text": "What does this code print?",
+          "code": "if 1 > 2:\n    print(\"A\")\n    print(\"B\")\nprint(\"C\")",
+          "options": [
+            "A, B and C on three lines",
+            "C",
+            "B and C on two lines",
+            "Nothing"
+          ],
+          "correctIndex": 1,
+          "explanation": "1 > 2 is false, so the block with A and B is skipped. C is outside the block.",
+          "difficulty": 1.5,
+          "expectedSeconds": 34
+        },
+        {
+          "key": "python-basics-bad-indent",
+          "lesson": "indentation",
+          "text": "What happens with this code?",
+          "code": "print(\"A\")\n  print(\"B\")",
+          "options": [
+            "It does not run at all",
+            "It prints A and B on two lines",
+            "It prints A and then stops",
+            "It prints only B"
+          ],
+          "correctIndex": 0,
+          "explanation": "The second line is indented for no reason. Python finds this IndentationError before it runs anything, so not even A is printed.",
+          "difficulty": 1.8,
+          "expectedSeconds": 40
+        }
+      ]
+    }
+  ]
 }

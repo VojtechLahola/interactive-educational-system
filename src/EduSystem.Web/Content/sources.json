@@ -208,6 +208,45 @@
     "license": "CC BY 4.0"
   },
   {
+    "key": "python-introduction",
+    "kind": "Content",
+    "name": "Python documentation: An informal introduction",
+    "usedFor": "Facts about comments, indentation, variables, calculations and lists in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "An Informal Introduction to Python",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/tutorial/introduction.html",
+    "license": "PSF License Version 2"
+  },
+  {
+    "key": "python-functions",
+    "kind": "Content",
+    "name": "Python documentation: Built-in functions",
+    "usedFor": "Facts about print, input, int and float in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "Built-in functions",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/builtins/functions.html",
+    "license": "PSF License Version 2"
+  },
+  {
+    "key": "python-lexical",
+    "kind": "Content",
+    "name": "Python documentation: Lexical analysis",
+    "usedFor": "Facts about names in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "Lexical analysis",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/reference/lexical_analysis.html",
+    "license": "PSF License Version 2"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
