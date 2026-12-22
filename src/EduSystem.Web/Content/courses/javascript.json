@@ -815,6 +815,473 @@
           "expectedSeconds": 40
         }
       ]
+    },
+    {
+      "slug": "decisions",
+      "title": "Decisions",
+      "summary": "If and else, comparing, switch",
+      "lessons": [
+        {
+          "slug": "if-and-else",
+          "title": "If and else",
+          "source": "mdn-control-flow",
+          "quote": "Use the if statement to execute a statement if a logical condition is true. Use the optional else clause to execute a statement if the condition is false.",
+          "points": [
+            "The condition goes in parentheses after if.",
+            "To run more statements, group them into a block with { and }.",
+            "It is good practice to always write the braces."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const age = 20;",
+            "if (age >= 18) {",
+            "  console.log(\"adult\");",
+            "} else {",
+            "  console.log(\"child\");",
+            "}"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "age = 20",
+              "output": "",
+              "note": "age is 20."
+            },
+            {
+              "line": 2,
+              "variables": "age = 20",
+              "output": "",
+              "note": "20 >= 18 is true, so the first block runs."
+            },
+            {
+              "line": 3,
+              "variables": "age = 20",
+              "output": "adult",
+              "note": "Print adult."
+            },
+            {
+              "line": 4,
+              "variables": "age = 20",
+              "output": "adult",
+              "note": "The else block is skipped."
+            }
+          ]
+        },
+        {
+          "slug": "comparing-values",
+          "title": "Comparing values",
+          "source": "mdn-strict-equality",
+          "quote": "The strict equality (===) operator checks whether its two operands are equal, returning a Boolean result.",
+          "points": [
+            "Values of different types are never equal with ===.",
+            "== tries to convert the values to the same type before it compares them.",
+            "!== is the opposite of ===. It is true when the values are not equal.",
+            "Two texts are equal when they have the same characters in the same order."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const age = 18;",
+            "console.log(age === 18);",
+            "console.log(age === \"18\");",
+            "console.log(age == \"18\");",
+            "console.log(age !== 20);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "age = 18",
+              "output": "",
+              "note": "One = stores a value. It does not compare."
+            },
+            {
+              "line": 2,
+              "variables": "age = 18",
+              "output": "true",
+              "note": "Two equal numbers."
+            },
+            {
+              "line": 3,
+              "variables": "age = 18",
+              "output": "true\nfalse",
+              "note": "A number and a text have different types."
+            },
+            {
+              "line": 4,
+              "variables": "age = 18",
+              "output": "true\nfalse\ntrue",
+              "note": "Here \"18\" is first converted to the number 18."
+            },
+            {
+              "line": 5,
+              "variables": "age = 18",
+              "output": "true\nfalse\ntrue\ntrue",
+              "note": "18 and 20 are not equal, so !== gives true."
+            }
+          ]
+        },
+        {
+          "slug": "truthy-and-falsy",
+          "title": "Truthy and falsy",
+          "source": "mdn-falsy",
+          "quote": "A falsy (sometimes written falsey) value is a value that is considered false when encountered in a Boolean context.",
+          "points": [
+            "A condition can be any value. JavaScript converts it to true or false.",
+            "The most common falsy values are false, 0, \"\" (empty text), null, undefined and NaN.",
+            "A value that is not falsy is called truthy. It counts as true."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "let name = \"\";",
+            "if (name) {",
+            "  console.log(\"Hi \" + name);",
+            "} else {",
+            "  console.log(\"Who are you?\");",
+            "}",
+            "name = \"Ema\";",
+            "if (name) {",
+            "  console.log(\"Hi \" + name);",
+            "}"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "name = \"\"",
+              "output": "",
+              "note": "The name is an empty text."
+            },
+            {
+              "line": 2,
+              "variables": "name = \"\"",
+              "output": "",
+              "note": "Empty text is falsy, so go to else."
+            },
+            {
+              "line": 5,
+              "variables": "name = \"\"",
+              "output": "Who are you?",
+              "note": "Ask for the name."
+            },
+            {
+              "line": 7,
+              "variables": "name = \"Ema\"",
+              "output": "Who are you?",
+              "note": "Now the name has some text."
+            },
+            {
+              "line": 8,
+              "variables": "name = \"Ema\"",
+              "output": "Who are you?",
+              "note": "Text that is not empty is truthy, so the block runs."
+            },
+            {
+              "line": 9,
+              "variables": "name = \"Ema\"",
+              "output": "Who are you?\nHi Ema",
+              "note": "Print the greeting."
+            }
+          ]
+        },
+        {
+          "slug": "else-if",
+          "title": "Else if",
+          "source": "mdn-if-else",
+          "quote": "The conditions are evaluated in order until one evaluates to true. At that point, the associated statement is executed and the rest of the else if clauses are skipped.",
+          "points": [
+            "Write else if as two words. JavaScript has no elseif.",
+            "The first true condition wins, so the order matters.",
+            "The last else runs when no condition is true. You can leave it out."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const score = 82;",
+            "if (score >= 90) {",
+            "  console.log(\"A\");",
+            "} else if (score >= 80) {",
+            "  console.log(\"B\");",
+            "} else {",
+            "  console.log(\"C\");",
+            "}"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "score = 82",
+              "output": "",
+              "note": "score is 82."
+            },
+            {
+              "line": 2,
+              "variables": "score = 82",
+              "output": "",
+              "note": "82 >= 90 is false, so go to the next condition."
+            },
+            {
+              "line": 4,
+              "variables": "score = 82",
+              "output": "",
+              "note": "82 >= 80 is true, so this block runs."
+            },
+            {
+              "line": 5,
+              "variables": "score = 82",
+              "output": "B",
+              "note": "Print B."
+            },
+            {
+              "line": 6,
+              "variables": "score = 82",
+              "output": "B",
+              "note": "The rest of the chain is skipped."
+            }
+          ]
+        },
+        {
+          "slug": "switch",
+          "title": "Switch",
+          "source": "mdn-switch",
+          "quote": "The switch statement evaluates an expression, matching the expression's value against a series of case clauses, and executes statements after the first case clause with a matching value, until a break statement is encountered.",
+          "points": [
+            "Without break, the program continues into the next case, even if its value does not match.",
+            "default runs when no case matches. It is usually the last one.",
+            "The values are compared with ===, so case 1 does not match the text \"1\"."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const day = 6;",
+            "switch (day) {",
+            "  case 6:",
+            "  case 7:",
+            "    console.log(\"weekend\");",
+            "    break;",
+            "  default:",
+            "    console.log(\"workday\");",
+            "}"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "day = 6",
+              "output": "",
+              "note": "day is 6."
+            },
+            {
+              "line": 2,
+              "variables": "day = 6",
+              "output": "",
+              "note": "Compare day with the cases, from the top."
+            },
+            {
+              "line": 3,
+              "variables": "day = 6",
+              "output": "",
+              "note": "6 matches. There is no break here, so cases 6 and 7 share the same code."
+            },
+            {
+              "line": 5,
+              "variables": "day = 6",
+              "output": "weekend",
+              "note": "Print weekend."
+            },
+            {
+              "line": 6,
+              "variables": "day = 6",
+              "output": "weekend",
+              "note": "break leaves the switch, so default does not run."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "javascript-decisions-else-runs",
+          "lesson": "if-and-else",
+          "text": "When does an else block run?",
+          "options": [
+            "When the condition is true",
+            "When the condition is false",
+            "Always, after the if block",
+            "Never on its own"
+          ],
+          "correctIndex": 1,
+          "explanation": "The else block holds the code for the case when the condition is false.",
+          "difficulty": -1.7,
+          "expectedSeconds": 15
+        },
+        {
+          "key": "javascript-decisions-strict-operator",
+          "lesson": "comparing-values",
+          "text": "Which operator is true only when two values are equal and have the same type?",
+          "options": [
+            "=",
+            "==",
+            "!==",
+            "==="
+          ],
+          "correctIndex": 3,
+          "explanation": "=== never treats values of different types as equal.",
+          "difficulty": -1.3,
+          "expectedSeconds": 15
+        },
+        {
+          "key": "javascript-decisions-boundary",
+          "lesson": "if-and-else",
+          "text": "What does this code print?",
+          "code": "const x = 5;\nif (x > 5) {\n  console.log(\"A\");\n} else {\n  console.log(\"B\");\n}",
+          "options": [
+            "B",
+            "A",
+            "A and B on two lines",
+            "Nothing"
+          ],
+          "correctIndex": 0,
+          "explanation": "5 > 5 is false, so the else block runs.",
+          "difficulty": -0.9,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-decisions-default",
+          "lesson": "switch",
+          "text": "Which part of a switch runs when no case matches?",
+          "options": [
+            "else",
+            "break",
+            "default",
+            "case"
+          ],
+          "correctIndex": 2,
+          "explanation": "The program jumps to default when no case matches.",
+          "difficulty": -0.6,
+          "expectedSeconds": 15
+        },
+        {
+          "key": "javascript-decisions-order",
+          "lesson": "else-if",
+          "text": "What does this code print?",
+          "code": "const score = 95;\nif (score >= 70) {\n  console.log(\"C\");\n} else if (score >= 90) {\n  console.log(\"A\");\n} else {\n  console.log(\"F\");\n}",
+          "options": [
+            "A",
+            "C and A on two lines",
+            "F",
+            "C"
+          ],
+          "correctIndex": 3,
+          "explanation": "The first true condition wins. 95 >= 70 is already true, so the rest is skipped.",
+          "difficulty": -0.1,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "javascript-decisions-empty-text",
+          "lesson": "truthy-and-falsy",
+          "text": "What does this code print?",
+          "code": "if (\"\") {\n  console.log(\"A\");\n} else {\n  console.log(\"B\");\n}",
+          "options": [
+            "A",
+            "B",
+            "Nothing",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "Empty text is falsy, so the else block runs.",
+          "difficulty": 0.2,
+          "expectedSeconds": 25
+        },
+        {
+          "key": "javascript-decisions-different-types",
+          "lesson": "comparing-values",
+          "text": "What does this code print?",
+          "code": "console.log(5 === \"5\");",
+          "options": [
+            "true",
+            "5",
+            "false",
+            "It shows an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "A number and a text have different types, so === gives false.",
+          "difficulty": 0.5,
+          "expectedSeconds": 22
+        },
+        {
+          "key": "javascript-decisions-no-braces",
+          "lesson": "if-and-else",
+          "text": "What does this code print?",
+          "code": "const x = 1;\nif (x > 3)\n  console.log(\"A\");\n  console.log(\"B\");",
+          "options": [
+            "B",
+            "A",
+            "A and B on two lines",
+            "Nothing"
+          ],
+          "correctIndex": 0,
+          "explanation": "Without braces, only the first statement belongs to the if. The second one always runs.",
+          "difficulty": 0.7,
+          "expectedSeconds": 32
+        },
+        {
+          "key": "javascript-decisions-fall-through",
+          "lesson": "switch",
+          "text": "What does this code print?",
+          "code": "const n = 1;\nswitch (n) {\n  case 1:\n    console.log(\"one\");\n  case 2:\n    console.log(\"two\");\n    break;\n}",
+          "options": [
+            "Only one",
+            "one and two on two lines",
+            "Only two",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "Case 1 has no break, so the program continues into case 2.",
+          "difficulty": 1,
+          "expectedSeconds": 35
+        },
+        {
+          "key": "javascript-decisions-two-ifs",
+          "lesson": "if-and-else",
+          "text": "Which letters does this code print?",
+          "code": "const x = 10;\nif (x > 5) {\n  console.log(\"A\");\n}\nif (x > 8) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
+          "options": [
+            "A",
+            "B",
+            "A, C",
+            "A, B"
+          ],
+          "correctIndex": 3,
+          "explanation": "These are two separate if statements. Both conditions are true, so both print.",
+          "difficulty": 1.3,
+          "expectedSeconds": 38
+        },
+        {
+          "key": "javascript-decisions-switch-type",
+          "lesson": "switch",
+          "text": "What does this code print?",
+          "code": "const n = \"1\";\nswitch (n) {\n  case 1:\n    console.log(\"A\");\n    break;\n  default:\n    console.log(\"B\");\n}",
+          "options": [
+            "B",
+            "A",
+            "A and B on two lines",
+            "It shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "switch compares with ===. The text \"1\" is not equal to the number 1.",
+          "difficulty": 1.5,
+          "expectedSeconds": 40
+        },
+        {
+          "key": "javascript-decisions-truthy-values",
+          "lesson": "truthy-and-falsy",
+          "text": "What does this code print?",
+          "code": "let text = \"\";\nif (\"0\") {\n  text = text + \"A\";\n}\nif (0) {\n  text = text + \"B\";\n}\nif (NaN) {\n  text = text + \"C\";\n}\nconsole.log(text);",
+          "options": [
+            "AB",
+            "B",
+            "A",
+            "ABC"
+          ],
+          "correctIndex": 2,
+          "explanation": "Only empty text is falsy, so \"0\" is truthy. The number 0 and NaN are falsy.",
+          "difficulty": 1.8,
+          "expectedSeconds": 50
+        }
+      ]
     }
   ]
 }
