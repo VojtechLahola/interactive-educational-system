@@ -1282,6 +1282,513 @@
           "expectedSeconds": 50
         }
       ]
+    },
+    {
+      "slug": "loops",
+      "title": "Loops",
+      "summary": "While, do...while, for, for...of, break",
+      "lessons": [
+        {
+          "slug": "while-loop",
+          "title": "While loop",
+          "source": "mdn-loops",
+          "quote": "A while statement executes its statements as long as a specified condition evaluates to true.",
+          "points": [
+            "The condition is tested before each pass. If it is false at the start, the body never runs.",
+            "Something in the loop has to make the condition false. Otherwise the loop never ends.",
+            "Use { and } to group more statements into the body."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "let n = 8;",
+            "while (n > 2) {",
+            "  n = n / 2;",
+            "}",
+            "console.log(n);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "n = 8",
+              "output": "",
+              "note": "n starts at 8."
+            },
+            {
+              "line": 2,
+              "variables": "n = 8",
+              "output": "",
+              "note": "8 > 2 is true, so the body runs."
+            },
+            {
+              "line": 3,
+              "variables": "n = 4",
+              "output": "",
+              "note": "Divide n by 2."
+            },
+            {
+              "line": 2,
+              "variables": "n = 4",
+              "output": "",
+              "note": "4 > 2 is true. Go again."
+            },
+            {
+              "line": 3,
+              "variables": "n = 2",
+              "output": "",
+              "note": "Divide n by 2 again."
+            },
+            {
+              "line": 2,
+              "variables": "n = 2",
+              "output": "",
+              "note": "2 > 2 is false, so the loop ends."
+            },
+            {
+              "line": 5,
+              "variables": "n = 2",
+              "output": "2",
+              "note": "Continue after the loop."
+            }
+          ]
+        },
+        {
+          "slug": "do-while-loop",
+          "title": "Do...while loop",
+          "source": "mdn-do-while",
+          "quote": "The condition is evaluated after executing the statement, resulting in the specified statement executing at least once.",
+          "points": [
+            "The loop repeats as long as the condition is true.",
+            "break inside the loop ends it at once.",
+            "continue goes straight to the condition."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "let n = 5;",
+            "do {",
+            "  console.log(n);",
+            "  n++;",
+            "} while (n < 3);",
+            "console.log(\"end\");"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "n = 5",
+              "output": "",
+              "note": "n starts at 5."
+            },
+            {
+              "line": 3,
+              "variables": "n = 5",
+              "output": "5",
+              "note": "The body runs first, before any check."
+            },
+            {
+              "line": 4,
+              "variables": "n = 6",
+              "output": "5",
+              "note": "n++ makes n one bigger."
+            },
+            {
+              "line": 5,
+              "variables": "n = 6",
+              "output": "5",
+              "note": "6 < 3 is false, so the loop ends after one pass."
+            },
+            {
+              "line": 6,
+              "variables": "n = 6",
+              "output": "5\nend",
+              "note": "Continue after the loop."
+            }
+          ]
+        },
+        {
+          "slug": "for-loop",
+          "title": "For loop",
+          "source": "mdn-for",
+          "quote": "The for statement creates a loop that consists of three optional expressions, enclosed in parentheses and separated by semicolons, followed by a statement (usually a block statement) to be executed in the loop.",
+          "points": [
+            "The first part runs once, before the loop. It usually sets a counter.",
+            "The second part is the condition. It is checked before each pass.",
+            "The third part runs at the end of each pass. It usually changes the counter.",
+            "A counter declared with let exists only inside the loop."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "let sum = 0;",
+            "for (let i = 1; i <= 2; i++) {",
+            "  sum += i;",
+            "}",
+            "console.log(sum);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "sum = 0",
+              "output": "",
+              "note": "sum starts at 0."
+            },
+            {
+              "line": 2,
+              "variables": "sum = 0\ni = 1",
+              "output": "",
+              "note": "i starts at 1. 1 <= 2 is true, so the body runs."
+            },
+            {
+              "line": 3,
+              "variables": "sum = 1\ni = 1",
+              "output": "",
+              "note": "sum += i adds i to sum."
+            },
+            {
+              "line": 2,
+              "variables": "sum = 1\ni = 2",
+              "output": "",
+              "note": "i++ makes i one bigger. 2 <= 2 is true."
+            },
+            {
+              "line": 3,
+              "variables": "sum = 3\ni = 2",
+              "output": "",
+              "note": "Add 2 to sum."
+            },
+            {
+              "line": 2,
+              "variables": "sum = 3\ni = 3",
+              "output": "",
+              "note": "i becomes 3. 3 <= 2 is false, so the loop ends."
+            },
+            {
+              "line": 5,
+              "variables": "sum = 3",
+              "output": "3",
+              "note": "Print the sum. i does not exist here."
+            }
+          ]
+        },
+        {
+          "slug": "for-of-loop",
+          "title": "For...of loop",
+          "source": "mdn-for-of",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order.",
+          "points": [
+            "Arrays and texts are iterable. A text gives you one character at a time.",
+            "You can declare the variable with const, because every pass creates a new one.",
+            "A new value in this variable does not change the array."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const prices = [5, 8];",
+            "let total = 0;",
+            "for (const price of prices) {",
+            "  total += price;",
+            "}",
+            "console.log(total);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "prices = [5, 8]",
+              "output": "",
+              "note": "Square brackets create an array, a list of values."
+            },
+            {
+              "line": 2,
+              "variables": "prices = [5, 8]\ntotal = 0",
+              "output": "",
+              "note": "total starts at 0."
+            },
+            {
+              "line": 3,
+              "variables": "prices = [5, 8]\ntotal = 0\nprice = 5",
+              "output": "",
+              "note": "Take the first value."
+            },
+            {
+              "line": 4,
+              "variables": "prices = [5, 8]\ntotal = 5\nprice = 5",
+              "output": "",
+              "note": "Add it to total."
+            },
+            {
+              "line": 3,
+              "variables": "prices = [5, 8]\ntotal = 5\nprice = 8",
+              "output": "",
+              "note": "Take the next value."
+            },
+            {
+              "line": 4,
+              "variables": "prices = [5, 8]\ntotal = 13\nprice = 8",
+              "output": "",
+              "note": "Add it too."
+            },
+            {
+              "line": 6,
+              "variables": "prices = [5, 8]\ntotal = 13",
+              "output": "13",
+              "note": "No values are left, so the loop has ended. Print the total."
+            }
+          ]
+        },
+        {
+          "slug": "break-and-continue",
+          "title": "Break and continue",
+          "source": "mdn-loops",
+          "quote": "In contrast to the break statement, continue does not terminate the execution of the loop entirely.",
+          "points": [
+            "break ends the loop at once. The program goes on after it.",
+            "continue ends only the current pass. The next pass then starts.",
+            "Inside nested loops, both work with the innermost loop, unless you use a label."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "for (let i = 1; i < 5; i++) {",
+            "  if (i === 1) continue;",
+            "  if (i === 3) break;",
+            "  console.log(i);",
+            "}",
+            "console.log(\"end\");"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "i = 1",
+              "output": "",
+              "note": "1 < 5 is true."
+            },
+            {
+              "line": 2,
+              "variables": "i = 1",
+              "output": "",
+              "note": "i is 1, so continue skips the rest of this pass."
+            },
+            {
+              "line": 1,
+              "variables": "i = 2",
+              "output": "",
+              "note": "i++ still runs. 2 < 5 is true."
+            },
+            {
+              "line": 4,
+              "variables": "i = 2",
+              "output": "2",
+              "note": "Neither if matches 2, so print it."
+            },
+            {
+              "line": 1,
+              "variables": "i = 3",
+              "output": "2",
+              "note": "3 < 5 is true."
+            },
+            {
+              "line": 3,
+              "variables": "i = 3",
+              "output": "2",
+              "note": "i is 3, so break ends the loop."
+            },
+            {
+              "line": 6,
+              "variables": "",
+              "output": "2\nend",
+              "note": "Continue after the loop."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "javascript-loops-at-least-once",
+          "lesson": "do-while-loop",
+          "text": "Which loop always runs its body at least once?",
+          "options": [
+            "for",
+            "while",
+            "do...while",
+            "for...of"
+          ],
+          "correctIndex": 2,
+          "explanation": "do...while checks its condition after the body, so the body runs at least once.",
+          "difficulty": -1.7,
+          "expectedSeconds": 15
+        },
+        {
+          "key": "javascript-loops-for-output",
+          "lesson": "for-loop",
+          "text": "Which numbers does this code print?",
+          "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+          "options": [
+            "0, 1, 2",
+            "1, 2, 3",
+            "0, 1, 2, 3",
+            "0, 1"
+          ],
+          "correctIndex": 0,
+          "explanation": "i takes the values 0, 1 and 2. When i is 3, the condition is false.",
+          "difficulty": -1.2,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-loops-for-condition",
+          "lesson": "for-loop",
+          "text": "Which part of this loop is checked before each pass?",
+          "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+          "options": [
+            "let i = 0",
+            "i++",
+            "console.log(i)",
+            "i < 3"
+          ],
+          "correctIndex": 3,
+          "explanation": "The second part is the condition. It decides whether the next pass runs.",
+          "difficulty": -0.9,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "javascript-loops-for-of-values",
+          "lesson": "for-of-loop",
+          "text": "Which numbers does this code print?",
+          "code": "for (const n of [4, 7]) {\n  console.log(n);\n}",
+          "options": [
+            "0, 1",
+            "4, 7",
+            "4",
+            "7"
+          ],
+          "correctIndex": 1,
+          "explanation": "for...of gives you the values one by one, not their positions.",
+          "difficulty": -0.5,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-loops-zero-times",
+          "lesson": "while-loop",
+          "text": "How many times does the body run?",
+          "code": "let n = 0;\nwhile (n > 0) {\n  n--;\n}",
+          "options": [
+            "Once",
+            "It never stops",
+            "Zero times",
+            "Twice"
+          ],
+          "correctIndex": 2,
+          "explanation": "0 > 0 is false at the start, so the body never runs.",
+          "difficulty": -0.1,
+          "expectedSeconds": 25
+        },
+        {
+          "key": "javascript-loops-count-down",
+          "lesson": "for-loop",
+          "text": "Which numbers does this code print?",
+          "code": "for (let i = 10; i > 0; i -= 3) {\n  console.log(i);\n}",
+          "options": [
+            "10, 7, 4, 1",
+            "10, 7, 4",
+            "7, 4, 1",
+            "10, 7, 4, 1, -2"
+          ],
+          "correctIndex": 0,
+          "explanation": "i goes 10, 7, 4, 1. The next value is -2, which is not greater than 0.",
+          "difficulty": 0.4,
+          "expectedSeconds": 35
+        },
+        {
+          "key": "javascript-loops-text-characters",
+          "lesson": "for-of-loop",
+          "text": "How many lines does this code print?",
+          "code": "for (const c of \"abc\") {\n  console.log(c);\n}",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 3,
+          "explanation": "A text is iterable. The loop takes its characters one by one: a, b and c.",
+          "difficulty": 0.6,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-loops-for-of-copy",
+          "lesson": "for-of-loop",
+          "text": "What does this code print?",
+          "code": "const n = [1, 2];\nfor (let x of n) {\n  x = 9;\n}\nconsole.log(n[0]);",
+          "options": [
+            "9",
+            "1",
+            "2",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "x is a new variable in each pass. Changing it does not change the array.",
+          "difficulty": 0.9,
+          "expectedSeconds": 35
+        },
+        {
+          "key": "javascript-loops-continue-break",
+          "lesson": "break-and-continue",
+          "text": "Which numbers does this code print?",
+          "code": "for (let i = 0; i < 5; i++) {\n  if (i === 2) continue;\n  if (i === 4) break;\n  console.log(i);\n}",
+          "options": [
+            "0, 1",
+            "0, 1, 3, 4",
+            "0, 1, 3",
+            "0, 1, 2, 3"
+          ],
+          "correctIndex": 2,
+          "explanation": "continue skips 2, and break ends the loop at 4.",
+          "difficulty": 1.1,
+          "expectedSeconds": 42
+        },
+        {
+          "key": "javascript-loops-nested-break",
+          "lesson": "break-and-continue",
+          "text": "What does this code print?",
+          "code": "let text = \"\";\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) break;\n    text += j;\n  }\n}\nconsole.log(text);",
+          "options": [
+            "0",
+            "012",
+            "010101",
+            "000"
+          ],
+          "correctIndex": 3,
+          "explanation": "break ends only the inner loop, so each of the 3 outer passes adds one 0.",
+          "difficulty": 1.4,
+          "expectedSeconds": 50
+        },
+        {
+          "key": "javascript-loops-const-counter",
+          "lesson": "for-loop",
+          "text": "What happens with this code?",
+          "code": "for (const i = 0; i < 3; i++) {\n  console.log(i);\n}",
+          "options": [
+            "It prints 0 and then shows an error",
+            "It prints 0, 1 and 2",
+            "It never stops",
+            "It only shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "The first pass prints 0. Then i++ tries to change a const variable, which is an error.",
+          "difficulty": 1.7,
+          "expectedSeconds": 50
+        },
+        {
+          "key": "javascript-loops-endless-continue",
+          "lesson": "break-and-continue",
+          "text": "What happens when this code runs?",
+          "code": "let i = 0;\nwhile (i < 5) {\n  if (i === 2) continue;\n  i++;\n}",
+          "options": [
+            "It ends when i is 5",
+            "It never stops",
+            "It ends when i is 2",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "When i is 2, continue skips i++. i stays 2, so the condition is always true.",
+          "difficulty": 1.9,
+          "expectedSeconds": 60
+        }
+      ]
     }
   ]
 }

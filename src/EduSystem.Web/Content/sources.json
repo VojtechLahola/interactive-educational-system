@@ -481,6 +481,58 @@
     "license": "CC BY-SA 2.5"
   },
   {
+    "key": "mdn-loops",
+    "kind": "Content",
+    "name": "MDN Web Docs: Loops and iteration",
+    "usedFor": "Short quotes and reworded facts about while, break and continue in the Loops chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Loops and iteration",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-do-while",
+    "kind": "Content",
+    "name": "MDN Web Docs: do...while",
+    "usedFor": "Short quotes and reworded facts about do...while in the Loops chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "do...while",
+    "publication": "MDN Web Docs",
+    "year": 2025,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-for",
+    "kind": "Content",
+    "name": "MDN Web Docs: for",
+    "usedFor": "Short quotes and reworded facts about for in the Loops chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "for",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-for-of",
+    "kind": "Content",
+    "name": "MDN Web Docs: for...of",
+    "usedFor": "Short quotes and reworded facts about for...of in the Loops chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "for...of",
+    "publication": "MDN Web Docs",
+    "year": 2025,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+    "license": "CC BY-SA 2.5"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
