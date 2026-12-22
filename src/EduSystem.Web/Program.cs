@@ -18,6 +18,7 @@ builder.Services.AddScoped<ProgressService>();
 builder.Services.AddScoped<ReadingState>();
 builder.Services.AddScoped<TestService>();
 builder.Services.AddScoped<StatisticsService>();
+builder.Services.AddScoped<ActivityService>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddCascadingAuthenticationState();
