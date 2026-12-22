@@ -103,12 +103,7 @@
             }
 
             nextQuestion = await Tests.GetNextQuestionAsync(userId, session.Id);
-            hint = nextQuestion?.Difficulty.CompareTo(question.Difficulty) switch
-            {
-                > 0 => "The next question is a bit harder.",
-                < 0 => "The next question is a bit easier.",
-                _ => ""
-            };
+            hint = NextQuestionHint.Describe(question, saved.IsCorrect, nextQuestion);
             answers.Add(saved.IsCorrect);
             answer = saved;
         }
