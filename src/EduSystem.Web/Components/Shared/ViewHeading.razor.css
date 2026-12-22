@@ -1,0 +1,10 @@
+h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+h2:focus {
+    outline: none;
+}

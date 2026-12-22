@@ -1,0 +1,102 @@
+@using System.Globalization
+@using EduSystem.Core.Exams
+@using EduSystem.Core.Model
+@using EduSystem.Web.Services
+
+<section class="result">
+    <div class="stack">
+        <ViewHeading ShouldFocus="ShouldFocus">@(score.IsPassed ? "You passed the final exam" : "You did not pass this time")</ViewHeading>
+        <p><strong>@score.Correct of @score.Total correct (@score.Percent%)</strong></p>
+        @if (Exam.FinishedAt >= ExamRules.Deadline(Exam.StartedAt))
+        {
+            <p>The time was over before you handed in.</p>
+        }
+        @if (!score.IsPassed)
+        {
+            <p>You need @ExamRules.PassingPercent% to pass. You can try again tomorrow, @NextAttempt.</p>
+        }
+        <div class="row">
+            @if (score.IsPassed)
+            {
+                <a class="button" href="certificate/@Exam.Id">See my certificate</a>
+            }
+            <a class="button @(score.IsPassed ? "soft" : null)" href="@CourseUrl">Back to the chapters</a>
+        </div>
+    </div>
+
+    <section class="card stack">
+        <h2>Correct answers by chapter</h2>
+        @foreach (var chapter in score.Chapters)
+        {
+            var isWeak = chapter.Correct < CourseService.PassingShare * chapter.Total;
+            <div>
+                <div class="chapter">
+                    <span>@chapter.Title @(isWeak ? "(practise this)" : "")</span>
+                    <strong>@chapter.Correct of @chapter.Total</strong>
+                </div>
+                <div class="bar" aria-hidden="true"><div class="@(isWeak ? "weak" : null)" style="width: @(chapter.Correct * 100 / chapter.Total)%"></div></div>
+            </div>
+        }
+    </section>
+
+    @if (wrong.Count > 0)
+    {
+        <section class="stack">
+            <h2>@(wrong.Count == 1 ? "1 question" : $"{wrong.Count} questions") to look at again</h2>
+            <p class="muted">You can answer @(wrong.Count == 1 ? "it" : "them") again in practice from the next day.</p>
+            <ol class="card flush">
+                @foreach (var answer in wrong)
+                {
+                    var question = answer.Question!;
+                    <li>
+                        <h3>@question.Text</h3>
+                        @if (question.Code is not null)
+                        {
+                            <pre tabindex="0"><code>@question.Code</code></pre>
+                        }
+                        <dl>
+                            <div class="yours">
+                                <dt>Your answer</dt>
+                                <dd>@(answer.SelectedIndex is { } index ? question.Options[index] : "No answer")</dd>
+                            </div>
+                            <div class="right">
+                                <dt>Correct answer</dt>
+                                <dd>@question.Options[question.CorrectIndex]</dd>
+                            </div>
+                        </dl>
+                        <p>@question.Explanation <a href="@LessonUrl(question)">Read @question.Lesson!.Title.ToLower() again</a></p>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+
+    <div class="small stack">
+        <p>Questions are based on:</p>
+        @foreach (var source in Exam.Answers.Select(a => a.Question!.Lesson!.Source!).DistinctBy(s => s.Id))
+        {
+            <p><Citation Source="source" /></p>
+        }
+    </div>
+</section>
+
+@code {
+    private ExamScore score = default!;
+    private List<ExamAnswer> wrong = [];
+
+    [Parameter, EditorRequired] public Exam Exam { get; set; } = default!;
+    [Parameter, EditorRequired] public string CourseUrl { get; set; } = "";
+    [Parameter] public bool ShouldFocus { get; set; }
+
+    private string NextAttempt =>
+        ExamRules.NextAttempt(Exam.FinishedAt!.Value).ToString("d MMMM", CultureInfo.InvariantCulture);
+
+    protected override void OnParametersSet()
+    {
+        score = ExamScore.Calculate(Exam);
+        wrong = Exam.Answers.FindAll(a => !ExamScore.IsCorrect(a));
+    }
+
+    private string LessonUrl(Question question) =>
+        $"learn/{Exam.Course!.Slug}/{question.Chapter!.Slug}/{question.Lesson!.Slug}";
+}

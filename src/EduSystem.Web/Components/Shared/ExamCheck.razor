@@ -1,0 +1,25 @@
+<section class="card stack">
+    <ViewHeading ShouldFocus="true">Hand in the exam?</ViewHeading>
+    @if (Unanswered == 0)
+    {
+        <p>All questions have an answer.</p>
+    }
+    else
+    {
+        <p>
+            <strong>@(Unanswered == 1 ? "1 question has" : $"{Unanswered} questions have") no answer yet.</strong>
+            A question without an answer counts as wrong.
+        </p>
+    }
+    <p>You cannot change your answers after you hand in.</p>
+    <div class="row">
+        <button type="button" class="button" @onclick="OnConfirm">Hand in now</button>
+        <button type="button" class="button soft" @onclick="OnCancel">@(Unanswered == 0 ? "Back to the questions" : "Answer the missing ones")</button>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public int Unanswered { get; set; }
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+}

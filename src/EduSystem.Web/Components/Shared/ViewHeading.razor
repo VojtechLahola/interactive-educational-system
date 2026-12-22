@@ -1,0 +1,16 @@
+<h2 tabindex="-1" @ref="heading">@ChildContent</h2>
+
+@code {
+    private ElementReference heading;
+
+    [Parameter] public bool ShouldFocus { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && ShouldFocus)
+        {
+            await heading.FocusAsync();
+        }
+    }
+}

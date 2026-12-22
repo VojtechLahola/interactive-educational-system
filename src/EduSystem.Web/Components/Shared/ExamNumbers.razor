@@ -1,0 +1,17 @@
+@using EduSystem.Core.Model
+
+<nav aria-label="Exam questions">
+    @for (var i = 0; i < Answers.Count; i++)
+    {
+        var index = i;
+        var isAnswered = Answers[i].SelectedIndex is not null;
+        <button type="button" class="@(isAnswered ? "answered" : null)" aria-current="@(i == Current ? "true" : null)"
+                aria-label="Question @(i + 1), @(isAnswered ? "answered" : "no answer yet")" @onclick="() => OnSelect.InvokeAsync(index)">@(i + 1)</button>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ExamAnswer> Answers { get; set; } = [];
+    [Parameter] public int? Current { get; set; }
+    [Parameter] public EventCallback<int> OnSelect { get; set; }
+}

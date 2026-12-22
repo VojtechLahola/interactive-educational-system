@@ -1,0 +1,34 @@
+nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+button {
+    min-height: 44px;
+    padding: 0;
+    border: 1.5px dashed var(--field-line);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+button:hover {
+    border-color: var(--ring);
+}
+
+.answered {
+    border: 1.5px solid var(--plum-soft);
+    background: var(--plum-soft);
+}
+
+[aria-current] {
+    border: 2.5px solid var(--ring);
+}
+
+@media (min-width: 640px) {
+    nav {
+        grid-template-columns: repeat(10, 1fr);
+    }
+}

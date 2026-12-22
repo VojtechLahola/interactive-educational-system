@@ -1,0 +1,28 @@
+@using EduSystem.Core.Exams
+@using EduSystem.Web.Services
+
+<section class="card stack">
+    <h2>What to expect</h2>
+    <ul>
+        <li>@ExamRules.QuestionCount questions from all chapters, picked for you at random.</li>
+        <li>You have @ExamRules.Minutes minutes. The time keeps running when you close the page, but your answers stay saved.</li>
+        <li>You can go back and change your answers until you hand in the exam.</li>
+        <li>You see the results at the end. You pass with @ExamRules.PassingPercent% right answers.</li>
+        <li>If you do not pass, you can try again on the next day.</li>
+    </ul>
+    @if (Overview.Status == ExamStatus.Locked)
+    {
+        <p><strong>Finish all chapters to open the exam.</strong> You have finished @Overview.FinishedChapters of @Overview.ChapterCount.</p>
+        <div><a class="button" href="@CourseUrl">Back to the chapters</a></div>
+    }
+    else
+    {
+        <div><button type="button" class="button" disabled="@(!RendererInfo.IsInteractive)" @onclick="OnStart">Start the exam</button></div>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public ExamOverview Overview { get; set; } = default!;
+    [Parameter, EditorRequired] public string CourseUrl { get; set; } = "";
+    [Parameter] public EventCallback OnStart { get; set; }
+}

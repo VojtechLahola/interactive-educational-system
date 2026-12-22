@@ -1,0 +1,159 @@
+@using EduSystem.Core.Exams
+@page "/learn/{CourseSlug}/exam"
+@layout FocusLayout
+@rendermode InteractiveServer
+@inject CourseService Courses
+@inject ExamService Exams
+@inject NavigationManager Navigation
+@inject ILogger<ExamPage> Logger
+
+@if (course is not null && overview is not null)
+{
+    <PageTitle>@course.Name final exam</PageTitle>
+
+    <FocusFrame Title="@($"{course.Name} final exam")" CloseUrl="@CourseUrl">
+        @switch (overview.Status)
+        {
+            case ExamStatus.Locked or ExamStatus.Ready:
+                <ExamIntro Overview="overview" CourseUrl="@CourseUrl" OnStart="() => RunAsync(StartAsync)" />
+                break;
+            case ExamStatus.InProgress:
+                <div class="row spread">
+                    <span class="muted">@(Answers.Count - Unanswered) of @Answers.Count answered</span>
+                    <ExamClock @key="Exam.Id" Deadline="ExamRules.Deadline(Exam.StartedAt)" OnTimeUp="() => RunAsync(LoadAsync)" />
+                </div>
+                @if (isChecking)
+                {
+                    <ExamCheck Unanswered="Unanswered" OnConfirm="() => RunAsync(FinishAsync)" OnCancel="LeaveCheck" />
+                }
+                else
+                {
+                    <QuestionCard Question="Answers[current].Question!" Count="@($"Question {current + 1} of {Answers.Count}")"
+                                  SelectedIndex="Answers[current].SelectedIndex" IsExam="true" FocusFirst="hasActed"
+                                  OnAnswer="index => RunAsync(() => AnswerAsync(index))" />
+                    <div class="row spread">
+                        <button type="button" class="button soft" disabled="@(current == 0)" @onclick="() => Show(current - 1)">Previous</button>
+                        @if (current < Answers.Count - 1)
+                        {
+                            <button type="button" class="button" @onclick="() => Show(current + 1)">Next question</button>
+                        }
+                        else
+                        {
+                            <button type="button" class="button" @onclick="() => RunAsync(CheckAsync)">Check and hand in</button>
+                        }
+                    </div>
+                }
+                <ExamNumbers Answers="Answers" Current="@(isChecking ? null : current)" OnSelect="Show" />
+                @if (!isChecking && current < Answers.Count - 1)
+                {
+                    <div><button type="button" class="button soft" @onclick="() => RunAsync(CheckAsync)">Check and hand in</button></div>
+                }
+                break;
+            default:
+                <ExamResult Exam="Exam" CourseUrl="@CourseUrl" ShouldFocus="hasActed" />
+                break;
+        }
+        @if (hasError)
+        {
+            <p class="form-error" role="alert">This could not be saved. Try again.</p>
+        }
+    </FocusFrame>
+}
+
+@code {
+    private string userId = "";
+    private Course? course;
+    private ExamOverview? overview;
+    private int current;
+    private bool isChecking, hasActed, hasError;
+
+    [Parameter] public string CourseSlug { get; set; } = "";
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private string CourseUrl => $"learn?course={CourseSlug}";
+    private Exam Exam => overview!.Latest!;
+    private List<ExamAnswer> Answers => Exam.Answers;
+    private int Unanswered => Answers.Count(a => a.SelectedIndex is null);
+
+    protected override async Task OnInitializedAsync()
+    {
+        userId = await Authentication.GetUserIdAsync();
+        course = (await Courses.GetCoursesAsync()).Find(c => c.Slug == CourseSlug && c.IsAvailable);
+        if (course is null)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        await LoadAsync();
+        ShowFirstUnanswered();
+    }
+
+    private async Task LoadAsync() => overview = await Exams.GetOverviewAsync(userId, CourseSlug);
+
+    private async Task StartAsync()
+    {
+        await Exams.StartAsync(userId, CourseSlug);
+        await LoadAsync();
+        ShowFirstUnanswered();
+    }
+
+    private async Task AnswerAsync(int index)
+    {
+        var answer = Answers[current];
+        if (await Exams.AnswerAsync(userId, Exam.Id, answer.QuestionId, index))
+        {
+            answer.SelectedIndex = index;
+        }
+        else
+        {
+            await LoadAsync();
+        }
+    }
+
+    // Loads the answers again because some may come from another tab.
+    private async Task CheckAsync()
+    {
+        await LoadAsync();
+        isChecking = true;
+    }
+
+    private async Task FinishAsync()
+    {
+        await Exams.FinishAsync(userId, Exam.Id);
+        await LoadAsync();
+    }
+
+    private void Show(int index)
+    {
+        current = index;
+        isChecking = false;
+        hasActed = true;
+    }
+
+    private void LeaveCheck()
+    {
+        ShowFirstUnanswered();
+        isChecking = false;
+    }
+
+    private void ShowFirstUnanswered() =>
+        current = Math.Max(0, overview?.Latest?.Answers.FindIndex(a => a.SelectedIndex is null) ?? 0);
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        hasActed = true;
+        hasError = false;
+        try
+        {
+            await action();
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "The exam could not be saved.");
+            hasError = true;
+        }
+    }
+}

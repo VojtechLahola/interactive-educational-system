@@ -1,0 +1,49 @@
+@implements IDisposable
+@inject TimeProvider Time
+
+<strong class="clock">@Text(minutes)</strong>
+<span class="visually-hidden" role="status">@announcement</span>
+
+@code {
+    private int minutes;
+    private string announcement = "";
+    private ITimer? timer;
+
+    [Parameter, EditorRequired] public DateTime Deadline { get; set; }
+    [Parameter] public EventCallback OnTimeUp { get; set; }
+
+    private TimeSpan Left => Deadline - Time.GetUtcNow().UtcDateTime;
+    private int MinutesLeft => Math.Max(0, (int)Math.Ceiling(Left.TotalMinutes));
+
+    protected override void OnInitialized() => minutes = MinutesLeft;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var second = TimeSpan.FromSeconds(1);
+            timer = Time.CreateTimer(_ => InvokeAsync(TickAsync), null, second, second);
+        }
+    }
+
+    public void Dispose() => timer?.Dispose();
+
+    private async Task TickAsync()
+    {
+        if (Left <= TimeSpan.Zero)
+        {
+            Dispose();
+            await OnTimeUp.InvokeAsync();
+            return;
+        }
+
+        if (minutes != MinutesLeft)
+        {
+            minutes = MinutesLeft;
+            announcement = minutes is 5 or 1 ? Text(minutes) : "";
+            StateHasChanged();
+        }
+    }
+
+    private static string Text(int minutes) => minutes == 1 ? "1 minute left" : $"{minutes} minutes left";
+}
