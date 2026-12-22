@@ -1,0 +1,9 @@
+{
+  "slug": "python",
+  "order": 2,
+  "name": "Python",
+  "shortName": "Py",
+  "description": "Planned as the second language, after C# is finished.",
+  "isAvailable": false,
+  "chapters": []
+}

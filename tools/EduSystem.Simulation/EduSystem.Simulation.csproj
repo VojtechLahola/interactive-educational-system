@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\..\src\EduSystem.Web\Content\courses.json" Link="courses.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\src\EduSystem.Web\Content\courses\csharp.json" Link="csharp.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -39,11 +39,9 @@ if (args is [var path])
 
 static List<List<Question>> LoadChapters()
 {
-    using var content = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "courses.json")));
+    using var content = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "csharp.json")));
     var id = 0;
-    return content.RootElement.EnumerateArray()
-        .First(c => c.GetProperty("slug").GetString() == "csharp")
-        .GetProperty("chapters").EnumerateArray()
+    return content.RootElement.GetProperty("chapters").EnumerateArray()
         .Select(chapter => chapter.GetProperty("questions").EnumerateArray()
             .Select(q => new Question
             {

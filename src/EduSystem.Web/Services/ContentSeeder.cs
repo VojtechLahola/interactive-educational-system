@@ -16,12 +16,11 @@ public class ContentSeeder(ApplicationDbContext db)
     public async Task SeedAsync(string contentFolder)
     {
         var sources = await ReadAsync<List<Source>>(Path.Combine(contentFolder, "sources.json"));
-        var courses = await ReadAsync<List<CourseContent>>(Path.Combine(contentFolder, "courses.json"));
 
         await SeedSourcesAsync(sources);
-        for (var i = 0; i < courses.Count; i++)
+        foreach (var path in Directory.EnumerateFiles(Path.Combine(contentFolder, "courses"), "*.json"))
         {
-            await SeedCourseAsync(courses[i], order: i + 1);
+            await SeedCourseAsync(await ReadAsync<CourseContent>(path));
         }
 
         await db.SaveChangesAsync();
@@ -46,7 +45,7 @@ public class ContentSeeder(ApplicationDbContext db)
         await db.SaveChangesAsync();
     }
 
-    private async Task SeedCourseAsync(CourseContent content, int order)
+    private async Task SeedCourseAsync(CourseContent content)
     {
         var sources = await db.Sources.ToDictionaryAsync(s => s.Key);
         var course = await db.Courses
@@ -65,7 +64,7 @@ public class ContentSeeder(ApplicationDbContext db)
         course.ShortName = content.ShortName;
         course.Description = content.Description;
         course.IsAvailable = content.IsAvailable;
-        course.Order = order;
+        course.Order = content.Order;
 
         for (var i = 0; i < content.Chapters.Count; i++)
         {
@@ -135,7 +134,7 @@ public class ContentSeeder(ApplicationDbContext db)
     }
 
     private record CourseContent(
-        string Slug, string Name, string ShortName, string Description, bool IsAvailable,
+        string Slug, int Order, string Name, string ShortName, string Description, bool IsAvailable,
         List<ChapterContent> Chapters);
 
     private record ChapterContent(string Slug, string Title, string Summary)
