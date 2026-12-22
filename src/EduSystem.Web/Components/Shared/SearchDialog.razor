@@ -1,0 +1,29 @@
+@using EduSystem.Web.Services
+
+@* search.js opens the dialog and fills in the results. The wrapper keeps it open while the page changes. *@
+<div id="search-host" data-permanent>
+    <dialog class="dialog" id="search" aria-label="Search lessons">
+        <div class="content">
+            <div class="top">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 5 5" />
+                </svg>
+                <label class="visually-hidden" for="search-input">Search lessons</label>
+                <input id="search-input" type="text" role="combobox" placeholder="Search lessons" maxlength="@SearchService.MaxQueryLength"
+                       autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
+                       aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" />
+                <button class="icon-button" type="button" data-search="close" aria-label="Close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6 6 18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="results">
+                <div id="search-message"></div>
+                <div id="search-results" role="listbox" aria-label="Lessons"></div>
+            </div>
+            <p id="search-status" class="visually-hidden" role="status"></p>
+        </div>
+    </dialog>
+</div>

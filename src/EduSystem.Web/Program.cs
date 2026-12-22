@@ -79,6 +79,8 @@ app.MapPost("/logout", async (SignInManager<ApplicationUser> signInManager, IFor
     await signInManager.SignOutAsync();
     return TypedResults.LocalRedirect("/login");
 });
+app.MapGet("/search", async (string? q, SearchService search) => TypedResults.Ok(await search.SearchAsync(q ?? "")))
+    .RequireAuthorization();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
