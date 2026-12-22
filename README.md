@@ -1,6 +1,6 @@
 # Interactive educational system in C#
 
-A web app for learning programming. You read short lessons, walk through the code
+A web app for learning C# and Python. You read short lessons, walk through the code
 step by step, and take tests that adapt to how well and how fast you answer.
 
 Bachelor's thesis project: *Interactive Educational System in C# with Knowledge Assessment*
@@ -59,7 +59,8 @@ The [evaluation](docs/evaluation/README.md) describes the method, the results an
 ## Sources
 
 Lesson texts quote and paraphrase [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/)
-(CC BY 4.0). Every lesson shows its source, and the Sources page in the app lists all of them,
+(CC BY 4.0) for C# and the [Python documentation](https://docs.python.org/3/)
+(Copyright © 2001 Python Software Foundation, PSF License Version 2) for Python. Every lesson shows its source, and the Sources page in the app lists all of them,
 including the design inspiration. The fonts are [Onest](https://github.com/simpals/onest) and
 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License.
 
