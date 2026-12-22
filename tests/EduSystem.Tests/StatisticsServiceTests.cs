@@ -1,4 +1,5 @@
 using EduSystem.Core.Adaptive;
+using EduSystem.Core.Model;
 using EduSystem.Web.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -48,5 +49,37 @@ public class StatisticsServiceTests
         Assert.Equal("for-loop", statistics.WeakestTopic?.LessonSlug);
         Assert.Equal(12, statistics.Topics.Sum(t => t.Total));
         Assert.InRange(statistics.Level, 0, AdaptiveEngine.ToPercent(10));
+    }
+
+    [Fact]
+    public async Task Tested_courses_start_with_the_newest_result()
+    {
+        using var database = await TestDatabase.CreateAsync();
+        var statistics = new StatisticsService(database);
+        Assert.Empty(await statistics.GetTestedCoursesAsync(TestDatabase.UserId));
+
+        await AddTestAsync(database, "csharp", new DateTime(2026, 12, 20));
+        await AddTestAsync(database, "python", new DateTime(2026, 12, 21));
+        await AddTestAsync(database, "javascript", finishedAt: null);
+        Assert.Equal(["python", "csharp"], await GetSlugsAsync());
+
+        await AddTestAsync(database, "csharp", new DateTime(2026, 12, 22));
+        Assert.Equal(["csharp", "python"], await GetSlugsAsync());
+
+        async Task<IEnumerable<string>> GetSlugsAsync() =>
+            (await statistics.GetTestedCoursesAsync(TestDatabase.UserId)).Select(c => c.Slug);
+    }
+
+    private static async Task AddTestAsync(TestDatabase database, string courseSlug, DateTime? finishedAt)
+    {
+        await using var db = database.CreateDbContext();
+        var course = await db.Courses.SingleAsync(c => c.Slug == courseSlug);
+        db.TestSessions.Add(new TestSession
+        {
+            UserId = TestDatabase.UserId,
+            Chapter = new Chapter { Course = course, Slug = Guid.NewGuid().ToString(), Title = "Extra", Summary = "" },
+            FinishedAt = finishedAt
+        });
+        await db.SaveChangesAsync();
     }
 }

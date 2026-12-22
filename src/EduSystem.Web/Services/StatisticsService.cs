@@ -27,6 +27,24 @@ public class StatisticsService(IDbContextFactory<ApplicationDbContext> dbFactory
 {
     private const int AnswersPerTopic = 10;
 
+    public async Task<List<Course>> GetTestedCoursesAsync(string userId)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        return await db.Courses
+            .AsNoTracking()
+            .Select(c => new
+            {
+                Course = c,
+                LastResult = db.TestSessions
+                    .Where(s => s.UserId == userId && s.Chapter!.CourseId == c.Id)
+                    .Max(s => s.FinishedAt)
+            })
+            .Where(x => x.LastResult != null)
+            .OrderByDescending(x => x.LastResult)
+            .Select(x => x.Course)
+            .ToListAsync();
+    }
+
     public async Task<UserStatistics> GetAsync(string userId, string courseSlug)
     {
         await using var db = await dbFactory.CreateDbContextAsync();

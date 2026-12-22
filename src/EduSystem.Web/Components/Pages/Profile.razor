@@ -20,9 +20,9 @@
     </div>
 
     <div class="tiles">
-        <StatTile Label="Current level" Value="@($"{statistics.Level} of 100")" />
-        <StatTile Label="Chapters finished" Value="@($"{finished} of {chapterCount}")" />
-        <StatTile Label="Tests taken" Value="@statistics.Tests.Count.ToString()" />
+        <StatTile Label="@($"Current level{inCourse}")" Value="@($"{statistics.Level} of 100")" />
+        <StatTile Label="@($"Chapters finished{inCourse}")" Value="@($"{finished} of {chapterCount}")" />
+        <StatTile Label="@($"Tests taken{inCourse}")" Value="@statistics.Tests.Count.ToString()" />
     </div>
 
     <ActivitySection />
@@ -31,7 +31,7 @@
     <div class="columns">
         <div class="half sections">
             <section class="stack">
-                <h2>Latest results</h2>
+                <h2>Latest results@(inCourse)</h2>
                 @if (statistics.Tests.Count > 0)
                 {
                     <ul class="card flush">
@@ -106,6 +106,7 @@
     private ApplicationUser user = default!;
     private UserStatistics statistics = default!;
     private int finished, chapterCount;
+    private string inCourse = "";
     private bool isPasswordChanged;
     private string? passwordError;
 
@@ -129,8 +130,11 @@
         Details ??= new() { Name = user.DisplayName };
         Password ??= new();
 
-        statistics = await StatisticsData.GetAsync(userId, "csharp");
-        var chapters = await Courses.GetChaptersAsync("csharp", userId);
+        var testedCourses = await StatisticsData.GetTestedCoursesAsync(userId);
+        var course = testedCourses.FirstOrDefault() ?? (await Courses.GetCoursesAsync())[0];
+        inCourse = testedCourses.Count > 1 ? $" in {course.Name}" : "";
+        statistics = await StatisticsData.GetAsync(userId, course.Slug);
+        var chapters = await Courses.GetChaptersAsync(course.Slug, userId);
         finished = chapters.Count(c => c.Status == ChapterStatus.Finished);
         chapterCount = chapters.Count;
     }
