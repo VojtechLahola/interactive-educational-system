@@ -131,7 +131,7 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
             previousTest?.ToHashSet());
     }
 
-    private static async Task PlanReviewAsync(ApplicationDbContext db, string userId, int questionId, DateTime now)
+    internal static async Task PlanReviewAsync(ApplicationDbContext db, string userId, int questionId, DateTime now)
     {
         var item = await db.ReviewItems.FindAsync(userId, questionId);
         if (item is null)
