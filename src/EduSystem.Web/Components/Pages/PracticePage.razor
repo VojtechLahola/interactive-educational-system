@@ -1,0 +1,166 @@
+@using EduSystem.Core.Practice
+@page "/practice"
+@layout FocusLayout
+@rendermode InteractiveServer
+@inject PracticeService Practice
+@inject TimeProvider Time
+@inject ILogger<PracticePage> Logger
+
+<PageTitle>Practice</PageTitle>
+
+<FocusFrame Title="Practice" CloseUrl="learn" Total="questions.Count"
+            Answers="answers.ConvertAll(a => a.IsCorrect)" IsWaiting="outcome is null">
+    @if (question is not null)
+    {
+        <QuestionCard Question="question" Count="@CountText" SelectedIndex="selectedIndex" Hint="@Hint"
+                      NextText="@(answers.Count == questions.Count ? "Finish" : "Next question")"
+                      OnAnswer="AnswerAsync" OnNext="ShowNextAsync" />
+        @if (hasError)
+        {
+            <p class="form-error" role="alert">The answer could not be saved. Try again.</p>
+        }
+        <p class="small">This question is based on: <Citation Source="question.Lesson!.Source!" /></p>
+    }
+    else if (overview is not null && answers.Count > 0)
+    {
+        <ResultSummary Answers="answers">
+            <Tiles>
+                <StatTile Label="Learned for good" Value="@learnedCount.ToString()" />
+                <StatTile Label="Next practice" Value="@NextPractice(overview)" />
+            </Tiles>
+            <Buttons>
+                <a class="button" href="learn">Done</a>
+                @if (overview.Ready > 0)
+                {
+                    <button type="button" class="button soft" @onclick="StartAsync">Practise @Math.Min(overview.Ready, PracticeService.QuestionsPerRound) more</button>
+                }
+            </Buttons>
+        </ResultSummary>
+    }
+    else if (overview is not null)
+    {
+        <PracticePlan Days="overview.Planned" Today="Today" />
+    }
+</FocusFrame>
+
+@code {
+    private string userId = "";
+    private List<Question> questions = [];
+    private List<(Question Question, bool IsCorrect)> answers = [];
+    private Question? question;
+    private int? selectedIndex;
+    private PracticeOutcome? outcome;
+    private PracticeOverview? overview;
+    private int learnedCount;
+    private bool isBusy, hasError;
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private DateOnly Today => DateOnly.FromDateTime(Time.GetUtcNow().UtcDateTime);
+
+    private string CountText
+    {
+        get
+        {
+            var number = answers.Count + (outcome is null ? 1 : 0);
+            var text = $"Question {number} of {questions.Count}";
+            var isMixed = questions.Select(q => q.Chapter!.CourseId).Distinct().Count() > 1;
+            return isMixed ? $"{text}, {question!.Chapter!.Course!.Name}" : text;
+        }
+    }
+
+    private string Hint => outcome switch
+    {
+        null => "",
+        { IsCorrect: false } => "You will see it again tomorrow.",
+        { NextBox: { } box } => $"You will see it again in {LeitnerBoxes.DaysToWait(box)} days.",
+        _ => "You have learned this one."
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        userId = await Authentication.GetUserIdAsync();
+        await StartAsync();
+    }
+
+    private async Task StartAsync()
+    {
+        questions = await Practice.GetReadyQuestionsAsync(userId);
+        answers = [];
+        learnedCount = 0;
+        await ShowNextAsync();
+    }
+
+    private async Task ShowNextAsync()
+    {
+        outcome = null;
+        selectedIndex = null;
+        hasError = false;
+        question = questions.ElementAtOrDefault(answers.Count);
+        if (question is null)
+        {
+            overview = await Practice.GetOverviewAsync(userId);
+        }
+    }
+
+    private async Task AnswerAsync(int index)
+    {
+        if (isBusy || outcome is not null)
+        {
+            return;
+        }
+
+        isBusy = true;
+        hasError = false;
+        try
+        {
+            await SaveAsync(index);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "A practice answer could not be saved.");
+            hasError = true;
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task SaveAsync(int index)
+    {
+        var saved = await Practice.SubmitAnswerAsync(userId, question!.Id, index);
+        if (saved is null)
+        {
+            // Already answered in another tab.
+            questions.Remove(question);
+            await ShowNextAsync();
+            return;
+        }
+
+        outcome = saved;
+        selectedIndex = index;
+        answers.Add((question, saved.IsCorrect));
+        if (saved.NextBox is null)
+        {
+            learnedCount++;
+        }
+    }
+
+    private string NextPractice(PracticeOverview current)
+    {
+        if (current.Ready > 0)
+        {
+            return "Now";
+        }
+
+        if (current.Planned.Count == 0)
+        {
+            return "Nothing planned";
+        }
+
+        var days = current.Planned[0].Date.DayNumber - Today.DayNumber;
+        return days == 1 ? "Tomorrow" : $"In {days} days";
+    }
+}

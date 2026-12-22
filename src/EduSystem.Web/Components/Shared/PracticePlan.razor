@@ -1,0 +1,34 @@
+@using System.Globalization
+@using EduSystem.Web.Services
+
+<section class="card stack">
+    <h2>Nothing to practise today</h2>
+    @if (Days.Count > 0)
+    {
+        <p>Your next questions:</p>
+        <ul>
+            @foreach (var day in Days.Take(4))
+            {
+                <li>
+                    <span>@DateText(day.Date)</span>
+                    <strong>@day.Count @(day.Count == 1 ? "question" : "questions")</strong>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>Questions you answer wrong in a test will come back here after 1, 3, 7 and 14 days.</p>
+    }
+    <a class="button" href="learn">Back to learning</a>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<PlannedDay> Days { get; set; } = [];
+    [Parameter, EditorRequired] public DateOnly Today { get; set; }
+
+    private string DateText(DateOnly date) =>
+        date == Today.AddDays(1)
+            ? "Tomorrow"
+            : date.ToString(date.Year == Today.Year ? "d MMMM" : "d MMMM yyyy", CultureInfo.InvariantCulture);
+}

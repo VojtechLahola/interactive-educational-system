@@ -1,0 +1,29 @@
+h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+}
+
+li + li {
+    border-top: 1px solid var(--line);
+}
+
+li strong {
+    font-weight: 600;
+}
+
+.button {
+    align-self: flex-start;
+}
