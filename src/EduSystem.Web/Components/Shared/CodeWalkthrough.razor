@@ -11,10 +11,13 @@
     <div class="state" aria-live="polite">
         <p class="note">@Step.Note</p>
         <dl>
-            <div>
-                <dt>Value now</dt>
-                <dd>@Step.Variables</dd>
-            </div>
+            @if (Steps.Exists(s => s.Variables is not ""))
+            {
+                <div>
+                    <dt>Value now</dt>
+                    <dd>@(Step.Variables is "" ? "none yet" : Step.Variables)</dd>
+                </div>
+            }
             <div>
                 <dt>Printed so far</dt>
                 <dd>@(Step.Output is "" ? "nothing yet" : Step.Output)</dd>

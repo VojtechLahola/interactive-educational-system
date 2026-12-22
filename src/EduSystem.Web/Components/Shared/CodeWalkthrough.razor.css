@@ -55,6 +55,7 @@ dt {
 dd {
     margin: 0;
     font: 600 18px/1.5 var(--code);
+    white-space: pre-wrap;
 }
 
 .controls {
