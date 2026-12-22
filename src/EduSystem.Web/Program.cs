@@ -14,6 +14,8 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContextFactory<ApplicationDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddScoped<ContentSeeder>();
 builder.Services.AddScoped<CourseService>();
+builder.Services.AddScoped<ProgressService>();
+builder.Services.AddScoped<ReadingState>();
 builder.Services.AddScoped<TestService>();
 builder.Services.AddScoped<StatisticsService>();
 builder.Services.AddSingleton(TimeProvider.System);
