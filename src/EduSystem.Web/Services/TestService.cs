@@ -44,7 +44,8 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
         return await SelectNextAsync(db, await LoadSessionAsync(db, userId, sessionId));
     }
 
-    public async Task<Answer> SubmitAnswerAsync(
+    // Returns null when the question was already answered in another tab.
+    public async Task<Answer?> SubmitAnswerAsync(
         string userId, int sessionId, int questionId, int selectedIndex, TimeSpan duration)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
@@ -52,7 +53,7 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
         var question = await SelectNextAsync(db, session);
         if (question?.Id != questionId)
         {
-            throw new InvalidOperationException("The answer does not belong to the current question.");
+            return null;
         }
 
         var courseId = session.Chapter!.CourseId;

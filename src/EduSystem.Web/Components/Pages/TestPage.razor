@@ -64,10 +64,15 @@
     private async Task StartAsync()
     {
         session = await Tests.StartAsync(userId, chapter!.Id);
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
         var saved = await Tests.GetResultAsync(userId, session.Id);
         answers = saved.Answers.ConvertAll(a => a.IsCorrect);
-        result = null;
         Show(await Tests.GetNextQuestionAsync(userId, session.Id));
+        result = question is null ? saved : null;
     }
 
     private void Show(Question? next)
@@ -91,6 +96,12 @@
         {
             var duration = Time.GetElapsedTime(shownAt);
             var saved = await Tests.SubmitAnswerAsync(userId, session.Id, question!.Id, index, duration);
+            if (saved is null)
+            {
+                await LoadAsync();
+                return;
+            }
+
             nextQuestion = await Tests.GetNextQuestionAsync(userId, session.Id);
             hint = nextQuestion?.Difficulty.CompareTo(question.Difficulty) switch
             {

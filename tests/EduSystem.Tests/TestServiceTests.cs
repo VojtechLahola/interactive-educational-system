@@ -91,8 +91,9 @@ public sealed class TestServiceTests : IAsyncLifetime
         var session = await service.StartAsync(TestDatabase.UserId, chapterId);
         var question = await AnswerAsync(session, isCorrect: true);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => service.SubmitAnswerAsync(
+        Assert.Null(await service.SubmitAnswerAsync(
             TestDatabase.UserId, session.Id, question.Id, 0, TimeSpan.FromSeconds(5)));
+        Assert.Single((await service.GetResultAsync(TestDatabase.UserId, session.Id)).Answers);
     }
 
     [Fact]
