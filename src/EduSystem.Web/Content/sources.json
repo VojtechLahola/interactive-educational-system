@@ -325,6 +325,45 @@
     "license": "PSF License Version 2"
   },
   {
+    "key": "mdn-console-log",
+    "kind": "Content",
+    "name": "MDN Web Docs: console.log()",
+    "usedFor": "Short quotes and reworded facts about printing text and values in the Basics chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "console: log() static method",
+    "publication": "MDN Web Docs",
+    "year": 2025,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-grammar",
+    "kind": "Content",
+    "name": "MDN Web Docs: Grammar and types",
+    "usedFor": "Short quotes and reworded facts about statements and variables in the Basics and Variables and types chapters for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Grammar and types",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "key": "mdn-lexical-grammar",
+    "kind": "Content",
+    "name": "MDN Web Docs: Lexical grammar",
+    "usedFor": "Short quotes and reworded facts about comments in the Basics chapter for JavaScript, and the facts behind its test questions.",
+    "author": "MOZILLA CONTRIBUTORS",
+    "title": "Lexical grammar",
+    "publication": "MDN Web Docs",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar",
+    "license": "CC BY-SA 2.5"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",

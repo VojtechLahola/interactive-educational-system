@@ -3,7 +3,339 @@
   "order": 3,
   "name": "JavaScript",
   "shortName": "JS",
-  "description": "Planned as the next language.",
-  "isAvailable": false,
-  "chapters": []
+  "description": "The language of the web, used in browsers and on servers.",
+  "isAvailable": true,
+  "chapters": [
+    {
+      "slug": "basics",
+      "title": "Basics",
+      "summary": "Output, syntax, comments",
+      "lessons": [
+        {
+          "slug": "print-text",
+          "title": "Print text",
+          "source": "mdn-console-log",
+          "quote": "The console.log() static method outputs a message to the console.",
+          "points": [
+            "The message goes in the parentheses. It can be text in quotes or another value, such as a number.",
+            "Separate more values with commas. They are printed in the same order, with a gap between them.",
+            "console.log only shows the values. It does not give any value back to your code."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "console.log(\"Hello!\");",
+            "console.log(\"I am learning\", \"JavaScript.\");",
+            "console.log(10, 20);",
+            "console.log(\"Bye!\");"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "Hello!",
+              "note": "Print the text. The quotes are not part of it."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "Hello!\nI am learning JavaScript.",
+              "note": "Two texts, printed with a space between them."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "Hello!\nI am learning JavaScript.\n10 20",
+              "note": "Numbers do not need quotes."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "Hello!\nI am learning JavaScript.\n10 20\nBye!",
+              "note": "Each console.log starts on a new line."
+            }
+          ]
+        },
+        {
+          "slug": "syntax",
+          "title": "Syntax",
+          "source": "mdn-grammar",
+          "quote": "In JavaScript, instructions are called statements and are separated by semicolons (;).",
+          "points": [
+            "JavaScript is case-sensitive, so name and Name are two different names.",
+            "A statement on its own line also works without a semicolon, but it is good practice to always write one.",
+            "Two statements on the same line must have a semicolon between them."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "console.log(\"one\");",
+            "console.log(\"two\")",
+            "console.log(\"three\"); console.log(\"four\");",
+            "console.log(",
+            "  \"five\"",
+            ");"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "one",
+              "note": "The program starts with the first statement."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "one\ntwo",
+              "note": "The semicolon is missing, but the statement ends with the line."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "one\ntwo\nthree\nfour",
+              "note": "This line holds two statements, so the semicolon between them is needed."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "one\ntwo\nthree\nfour\nfive",
+              "note": "One statement can also be spread over more lines."
+            }
+          ]
+        },
+        {
+          "slug": "comments",
+          "title": "Comments",
+          "source": "mdn-lexical-grammar",
+          "quote": "Comments are used to add hints, notes, suggestions, or warnings to JavaScript code. This can make it easier to read and understand.",
+          "points": [
+            "// turns the rest of the line into a comment.",
+            "A comment between /* and */ can take one line, more lines or only a part of a line.",
+            "You can put code into a comment to switch it off."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "// Greet the user",
+            "console.log(\"Hi\");",
+            "console.log(\"Ema\"); // a name",
+            "/* The next line",
+            "   is switched off */",
+            "// console.log(\"Bye\");",
+            "console.log(\"Done\");"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "A comment. The program skips it."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "Hi",
+              "note": "Print Hi."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "Hi\nEma",
+              "note": "Print Ema. The rest of the line is a comment."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "Hi\nEma",
+              "note": "This comment starts here and ends with */ on the next line."
+            },
+            {
+              "line": 6,
+              "variables": "",
+              "output": "Hi\nEma",
+              "note": "This code is inside a comment, so it does not run."
+            },
+            {
+              "line": 7,
+              "variables": "",
+              "output": "Hi\nEma\nDone",
+              "note": "The program continues with the next statement."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "javascript-basics-print-command",
+          "lesson": "print-text",
+          "text": "Which statement prints Hello to the console?",
+          "options": [
+            "print(\"Hello\");",
+            "console.log(\"Hello\");",
+            "Console.WriteLine(\"Hello\");",
+            "echo \"Hello\";"
+          ],
+          "correctIndex": 1,
+          "explanation": "console.log outputs a message to the console.",
+          "difficulty": -1.8,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "javascript-basics-comment-start",
+          "lesson": "comments",
+          "text": "How does a comment for the rest of the line start?",
+          "options": [
+            "//",
+            "#",
+            "--",
+            "**"
+          ],
+          "correctIndex": 0,
+          "explanation": "// turns the rest of the line into a comment.",
+          "difficulty": -1.5,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "javascript-basics-two-logs",
+          "lesson": "print-text",
+          "text": "What does this code print?",
+          "code": "console.log(\"A\");\nconsole.log(\"B\");",
+          "options": [
+            "AB on one line",
+            "Only A",
+            "A and B on two lines",
+            "Only B"
+          ],
+          "correctIndex": 2,
+          "explanation": "Each console.log prints its own message, so B is on a new line.",
+          "difficulty": -1.1,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "javascript-basics-separates-statements",
+          "lesson": "syntax",
+          "text": "Which character separates two statements on one line?",
+          "options": [
+            "A colon :",
+            "A comma ,",
+            "A full stop .",
+            "A semicolon ;"
+          ],
+          "correctIndex": 3,
+          "explanation": "Statements are separated by semicolons.",
+          "difficulty": -0.8,
+          "expectedSeconds": 14
+        },
+        {
+          "key": "javascript-basics-commented-code",
+          "lesson": "comments",
+          "text": "Which letters does this code print?",
+          "code": "console.log(\"A\");\n// console.log(\"B\");\nconsole.log(\"C\");",
+          "options": [
+            "A, B, C",
+            "A, C",
+            "A",
+            "C"
+          ],
+          "correctIndex": 1,
+          "explanation": "The second line is a comment, so it does not run.",
+          "difficulty": -0.3,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-basics-more-values",
+          "lesson": "print-text",
+          "text": "What does this code print?",
+          "code": "console.log(\"Ema\", 20);",
+          "options": [
+            "Ema 20",
+            "Ema",
+            "Ema and 20 on two lines",
+            "It shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "One console.log can print more values. They stay on the same line.",
+          "difficulty": 0.1,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-basics-case",
+          "lesson": "syntax",
+          "text": "What happens with this code?",
+          "code": "Console.log(\"Hi\");",
+          "options": [
+            "It prints Hi",
+            "It prints nothing",
+            "It shows an error",
+            "It prints hi"
+          ],
+          "correctIndex": 2,
+          "explanation": "JavaScript is case-sensitive. The name is console with a small c, so Console is not defined.",
+          "difficulty": 0.5,
+          "expectedSeconds": 25
+        },
+        {
+          "key": "javascript-basics-inline-comment",
+          "lesson": "comments",
+          "text": "Which letters does this code print?",
+          "code": "console.log(\"A\"); /* console.log(\"B\"); */ console.log(\"C\");",
+          "options": [
+            "A",
+            "A, B, C",
+            "C",
+            "A, C"
+          ],
+          "correctIndex": 3,
+          "explanation": "The comment ends with */, so the code after it runs again.",
+          "difficulty": 0.9,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-basics-no-semicolons",
+          "lesson": "syntax",
+          "text": "What happens with this code?",
+          "code": "console.log(\"A\")\nconsole.log(\"B\")",
+          "options": [
+            "It shows an error",
+            "It prints A and B on two lines",
+            "It prints only A",
+            "It prints AB on one line"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each statement is on its own line, so it works without semicolons.",
+          "difficulty": 1.1,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-basics-slashes-in-text",
+          "lesson": "comments",
+          "text": "What does this code print?",
+          "code": "console.log(\"A // B\"); // C",
+          "options": [
+            "A // B",
+            "A",
+            "A // B // C",
+            "It shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "Inside quotes, // is ordinary text. The comment starts after the semicolon.",
+          "difficulty": 1.4,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "javascript-basics-same-line",
+          "lesson": "syntax",
+          "text": "What happens with this code?",
+          "code": "console.log(\"A\") console.log(\"B\");",
+          "options": [
+            "It prints A and B on two lines",
+            "It prints only A, then shows an error",
+            "It only shows an error",
+            "It prints AB on one line"
+          ],
+          "correctIndex": 2,
+          "explanation": "Two statements on one line need a semicolon between them. JavaScript cannot read this code, so not even A is printed.",
+          "difficulty": 1.8,
+          "expectedSeconds": 40
+        }
+      ]
+    }
+  ]
 }
