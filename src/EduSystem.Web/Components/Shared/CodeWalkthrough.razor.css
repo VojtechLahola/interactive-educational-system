@@ -1,0 +1,67 @@
+.code {
+    padding: 18px 0;
+    background: var(--ink);
+    color: #fbf3f9;
+    font: 400 16px/1.7 var(--code);
+    font-variant-ligatures: none;
+    overflow-x: auto;
+}
+
+.line {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    min-width: 100%;
+    padding: 3px 24px;
+    white-space: pre;
+}
+
+.line.active {
+    background: #6e3b68;
+}
+
+.number {
+    min-width: 20px;
+    color: #cdb4c7;
+    text-align: right;
+}
+
+.state {
+    padding: 20px 24px;
+}
+
+.note {
+    min-height: 28px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 48px;
+    margin: 14px 0 0;
+}
+
+dl > div {
+    min-width: 130px;
+}
+
+dt {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+dd {
+    margin: 0;
+    font: 600 18px/1.5 var(--code);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--line);
+}

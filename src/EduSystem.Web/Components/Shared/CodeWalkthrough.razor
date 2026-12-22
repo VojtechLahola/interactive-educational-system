@@ -1,0 +1,42 @@
+@using EduSystem.Core.Model
+@rendermode InteractiveServer
+
+<div class="card flush">
+    <div class="code" role="group" aria-label="Code example" tabindex="0">
+        @for (var i = 0; i < Lines.Count; i++)
+        {
+            <div class="line @(i + 1 == Step.Line ? "active" : null)" aria-current="@(i + 1 == Step.Line ? "step" : null)"><span class="number" aria-hidden="true">@(i + 1)</span><span>@Lines[i]</span></div>
+        }
+    </div>
+    <div class="state" aria-live="polite">
+        <p class="note">@Step.Note</p>
+        <dl>
+            <div>
+                <dt>Value now</dt>
+                <dd>@Step.Variables</dd>
+            </div>
+            <div>
+                <dt>Printed so far</dt>
+                <dd>@(Step.Output is "" ? "nothing yet" : Step.Output)</dd>
+            </div>
+        </dl>
+    </div>
+    <div class="controls">
+        <button class="button" type="button" @onclick="Next">@(IsLast ? "Start over" : "Next step")</button>
+        <button class="button soft" type="button" @onclick="Back" disabled="@(index == 0)">Back</button>
+        <span class="muted">Step @(index + 1) of @Steps.Count</span>
+    </div>
+</div>
+
+@code {
+    private int index;
+
+    [Parameter, EditorRequired] public List<string> Lines { get; set; } = [];
+    [Parameter, EditorRequired] public List<CodeStep> Steps { get; set; } = [];
+
+    private CodeStep Step => Steps[index];
+    private bool IsLast => index == Steps.Count - 1;
+
+    private void Next() => index = IsLast ? 0 : index + 1;
+    private void Back() => index = Math.Max(0, index - 1);
+}
