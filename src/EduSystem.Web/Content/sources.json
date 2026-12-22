@@ -255,7 +255,7 @@
     "key": "elo",
     "kind": "Method",
     "name": "Elo rating in education",
-    "usedFor": "The level formula and the target of about 75% correct answers. The weighting by answer time is our own addition.",
+    "usedFor": "The level formula, the correction for guessing, the smaller steps after more answers and the target of about 75% correct answers. The weighting by answer time is our own addition.",
     "author": "PELÁNEK, Radek",
     "title": "Applications of the Elo rating system in adaptive educational systems",
     "publication": "Computers & Education",

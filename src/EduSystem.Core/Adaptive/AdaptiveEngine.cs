@@ -13,8 +13,11 @@ public static class AdaptiveEngine
     /// <summary>The app looks for questions the user answers correctly about this often.</summary>
     public const double TargetChance = 0.75;
 
-    /// <summary>How strongly one answer moves the level.</summary>
-    public const double LearningRate = 1.0;
+    /// <summary>How strongly the first answer moves the level.</summary>
+    public const double FirstStep = 1.0;
+
+    /// <summary>How quickly the steps get smaller with more answers. The value comes from Pelánek.</summary>
+    public const double StepDecrease = 0.05;
 
     public const double SlowestAnswerWeight = 0.5;
     public const double FastestAnswerWeight = 1.25;
@@ -36,16 +39,25 @@ public static class AdaptiveEngine
     /// Returns the new level after an answer. A quick correct answer raises the level more than
     /// a slow one. The time of a wrong answer does not matter.
     /// </summary>
-    public static double UpdateLevel(double level, Question question, bool isCorrect, double seconds)
+    /// <param name="answersBefore">How many questions of the course the user answered before this one.</param>
+    public static double UpdateLevel(
+        double level, Question question, bool isCorrect, double seconds, int answersBefore)
     {
+        var step = Step(answersBefore);
         var chance = ExpectedChance(level, question);
         if (!isCorrect)
         {
-            return level - LearningRate * chance;
+            return level - step * chance;
         }
 
-        return level + LearningRate * (1 - chance) * TimeWeight(seconds, question.ExpectedSeconds);
+        return level + step * (1 - chance) * TimeWeight(seconds, question.ExpectedSeconds);
     }
+
+    /// <summary>
+    /// The first answers move the level a lot, because the app knows nothing about the user yet.
+    /// Later answers only make it more precise.
+    /// </summary>
+    public static double Step(int answersBefore) => FirstStep / (1 + StepDecrease * answersBefore);
 
     public static double TimeWeight(double seconds, double expectedSeconds) =>
         Math.Clamp(expectedSeconds / Math.Max(seconds, 1), SlowestAnswerWeight, FastestAnswerWeight);

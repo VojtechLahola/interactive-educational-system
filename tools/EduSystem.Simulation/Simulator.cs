@@ -42,7 +42,8 @@ public class Simulator(IReadOnlyList<List<Question>> chapters, int questionsPerT
                     var (isCorrect, seconds) = students[s].Answer(question);
                     // The expected time has a weight of exactly 1, so it switches the time weighting off.
                     level = AdaptiveEngine.UpdateLevel(
-                        level, question, isCorrect, method.UsesTime ? seconds : question.ExpectedSeconds);
+                        level, question, isCorrect, method.UsesTime ? seconds : question.ExpectedSeconds,
+                        answersBefore: c * questionsPerTest + i);
                     correct[c] += isCorrect ? 1 : 0;
                 }
 

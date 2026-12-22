@@ -57,6 +57,9 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
             throw new InvalidOperationException("The answer does not belong to the current question.");
         }
 
+        var courseId = session.Chapter!.CourseId;
+        var answersBefore = await db.Answers.CountAsync(a =>
+            a.TestSession!.UserId == userId && a.TestSession.Chapter!.CourseId == courseId);
         var isCorrect = selectedIndex == question.CorrectIndex;
         var answer = new Answer
         {
@@ -66,7 +69,8 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
             IsCorrect = isCorrect,
             Seconds = duration.TotalSeconds,
             ExpectedChance = AdaptiveEngine.ExpectedChance(session.LevelAfter, question),
-            LevelAfter = AdaptiveEngine.UpdateLevel(session.LevelAfter, question, isCorrect, duration.TotalSeconds),
+            LevelAfter = AdaptiveEngine.UpdateLevel(
+                session.LevelAfter, question, isCorrect, duration.TotalSeconds, answersBefore),
             AnsweredAt = time.GetUtcNow().UtcDateTime
         };
         session.Answers.Add(answer);

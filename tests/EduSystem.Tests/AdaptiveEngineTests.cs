@@ -31,8 +31,8 @@ public class AdaptiveEngineTests
     {
         var question = CreateQuestion(1, 0);
 
-        Assert.True(AdaptiveEngine.UpdateLevel(0, question, true, 20) > 0);
-        Assert.True(AdaptiveEngine.UpdateLevel(0, question, false, 20) < 0);
+        Assert.True(AdaptiveEngine.UpdateLevel(0, question, true, 20, 0) > 0);
+        Assert.True(AdaptiveEngine.UpdateLevel(0, question, false, 20, 0) < 0);
     }
 
     [Fact]
@@ -40,8 +40,8 @@ public class AdaptiveEngineTests
     {
         var question = CreateQuestion(1, 0);
 
-        var quick = AdaptiveEngine.UpdateLevel(0, question, true, 5);
-        var slow = AdaptiveEngine.UpdateLevel(0, question, true, 120);
+        var quick = AdaptiveEngine.UpdateLevel(0, question, true, 5, 0);
+        var slow = AdaptiveEngine.UpdateLevel(0, question, true, 120, 0);
 
         Assert.True(quick > slow);
         Assert.True(slow > 0);
@@ -53,8 +53,19 @@ public class AdaptiveEngineTests
         var question = CreateQuestion(1, 0);
 
         Assert.Equal(
-            AdaptiveEngine.UpdateLevel(0, question, false, 2),
-            AdaptiveEngine.UpdateLevel(0, question, false, 200));
+            AdaptiveEngine.UpdateLevel(0, question, false, 2, 0),
+            AdaptiveEngine.UpdateLevel(0, question, false, 200, 0));
+    }
+
+    [Fact]
+    public void Later_answers_move_the_level_less()
+    {
+        var question = CreateQuestion(1, 0);
+
+        var first = AdaptiveEngine.UpdateLevel(0, question, true, 20, answersBefore: 0);
+        var later = AdaptiveEngine.UpdateLevel(0, question, true, 20, answersBefore: 20);
+
+        Assert.Equal(first / 2, later, 5);
     }
 
     [Fact]
@@ -109,7 +120,7 @@ public class AdaptiveEngineTests
                 var question = AdaptiveEngine.SelectNext(level, remaining)!;
                 remaining.Remove(question);
                 var isCorrect = random.NextDouble() < AdaptiveEngine.ExpectedChance(realLevel, question);
-                level = AdaptiveEngine.UpdateLevel(level, question, isCorrect, question.ExpectedSeconds);
+                level = AdaptiveEngine.UpdateLevel(level, question, isCorrect, question.ExpectedSeconds, i);
             }
             return level;
         });

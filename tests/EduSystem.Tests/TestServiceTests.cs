@@ -1,3 +1,4 @@
+using EduSystem.Core.Adaptive;
 using EduSystem.Core.Model;
 using EduSystem.Web.Services;
 using Microsoft.EntityFrameworkCore;
@@ -58,6 +59,19 @@ public sealed class TestServiceTests : IAsyncLifetime
 
         Assert.True(second.Difficulty > first.Difficulty);
         Assert.True(third!.Difficulty < second.Difficulty);
+    }
+
+    [Fact]
+    public async Task Answers_from_earlier_tests_make_the_steps_smaller()
+    {
+        await TakeTestAsync(isCorrect: false);
+        var session = await service.StartAsync(TestDatabase.UserId, chapterId);
+
+        await AnswerAsync(session, isCorrect: false);
+
+        var answer = (await service.GetResultAsync(TestDatabase.UserId, session.Id)).Answers.Single();
+        var step = AdaptiveEngine.Step(TestService.QuestionsPerTest);
+        Assert.Equal(session.LevelBefore - step * answer.ExpectedChance, answer.LevelAfter, 5);
     }
 
     [Fact]
