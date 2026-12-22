@@ -121,7 +121,7 @@
     background: var(--mango-soft);
 }
 
-.current .muted {
+.current ::deep .muted {
     color: var(--ink);
 }
 

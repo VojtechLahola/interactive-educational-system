@@ -9,9 +9,9 @@
         <div class="intro">
             <h1>What do you want to learn?</h1>
             <p>@course.Description</p>
-            @if (current?.Chapter is { } next)
+            @if (next is not null)
             {
-                <a class="button mango" href="@LessonUrl(next)">Continue with @next.Title.ToLower()</a>
+                <a class="button mango" href="@NextUrl(next)">@NextText(next)</a>
             }
             else if (!course.IsAvailable)
             {
@@ -35,25 +35,37 @@
             <section class="stack main">
                 <h2>@course.Name chapters</h2>
                 <ol class="card flush chapters">
-                    @foreach (var (chapter, status) in chapters)
+                    @foreach (var progress in chapters)
                     {
+                        var (chapter, status, _) = progress;
                         <li class="@status.ToString().ToLower()">
                             <span class="number">@chapter.Order</span>
                             <div class="text">
                                 <h3>@chapter.Title</h3>
                                 <p class="muted">@chapter.Summary</p>
+                                @if (status != ChapterStatus.Planned)
+                                {
+                                    <ChapterReading Read="progress.ReadCount" Total="chapter.Lessons.Count" />
+                                }
                             </div>
                             @switch (status)
                             {
                                 case ChapterStatus.Finished:
                                     <strong>Finished</strong>
-                                    <a class="button soft" href="@LessonUrl(chapter)" aria-label="Open @chapter.Title again">Open again</a>
+                                    <a class="button soft" href="@LessonUrl(chapter, chapter.Lessons[0])" aria-label="Open @chapter.Title again">Open again</a>
                                     break;
                                 case ChapterStatus.Current:
-                                    <a class="button" href="@LessonUrl(chapter)" aria-label="Continue with @chapter.Title">Continue</a>
+                                    if (next!.IsTest)
+                                    {
+                                        <a class="button" href="@NextUrl(next)" aria-label="Take the test: @chapter.Title">Take the test</a>
+                                    }
+                                    else
+                                    {
+                                        <a class="button" href="@NextUrl(next)" aria-label="Continue with @chapter.Title">Continue</a>
+                                    }
                                     break;
                                 case ChapterStatus.Open:
-                                    <a class="button soft" href="@LessonUrl(chapter)" aria-label="Open @chapter.Title">Open</a>
+                                    <a class="button soft" href="@LessonUrl(chapter, progress.FirstUnread ?? chapter.Lessons[0])" aria-label="Open @chapter.Title">Open</a>
                                     break;
                                 default:
                                     <span class="muted">Not written yet</span>
@@ -81,7 +93,7 @@
     private List<Course> courses = [];
     private List<ChapterProgress> chapters = [];
     private Course course = default!;
-    private ChapterProgress? current;
+    private NextStep? next;
     private TopicSummary? weakest;
 
     [SupplyParameterFromQuery(Name = "course")]
@@ -98,8 +110,16 @@
         var userId = await Authentication.GetUserIdAsync();
         chapters = await Courses.GetChaptersAsync(course.Slug, userId);
         weakest = (await StatisticsData.GetAsync(userId, course.Slug)).WeakestTopic;
-        current = chapters.Find(c => c.Status == ChapterStatus.Current);
+        next = NextStep.Find(chapters);
     }
 
-    private string LessonUrl(Chapter chapter) => $"learn/{course.Slug}/{chapter.Slug}/{chapter.Lessons[0].Slug}";
+    private string LessonUrl(Chapter chapter, Lesson lesson) => $"learn/{course.Slug}/{chapter.Slug}/{lesson.Slug}";
+
+    private string NextUrl(NextStep step) => step.Lesson is { } lesson
+        ? LessonUrl(step.Chapter, lesson)
+        : $"learn/{course.Slug}/{step.Chapter.Slug}/test";
+
+    private static string NextText(NextStep step) => step.Lesson is { } lesson
+        ? $"Continue with {lesson.Title.ToLower()}"
+        : $"Take the {step.Chapter.Title.ToLower()} test";
 }

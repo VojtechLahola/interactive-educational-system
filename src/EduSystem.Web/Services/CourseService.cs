@@ -13,7 +13,13 @@ public enum ChapterStatus
     Finished
 }
 
-public record ChapterProgress(Chapter Chapter, ChapterStatus Status);
+public record ChapterProgress(Chapter Chapter, ChapterStatus Status, HashSet<int> ReadLessonIds)
+{
+    public int ReadCount => Chapter.Lessons.Count(IsRead);
+    public Lesson? FirstUnread => Chapter.Lessons.Find(l => !IsRead(l));
+
+    public bool IsRead(Lesson lesson) => ReadLessonIds.Contains(lesson.Id);
+}
 
 public class CourseService(IDbContextFactory<ApplicationDbContext> dbFactory)
 {
@@ -42,8 +48,13 @@ public class CourseService(IDbContextFactory<ApplicationDbContext> dbFactory)
             .Distinct()
             .ToListAsync();
 
+        var read = await db.LessonReads
+            .Where(r => r.UserId == userId && r.Lesson!.Chapter!.Course!.Slug == courseSlug)
+            .Select(r => r.LessonId)
+            .ToHashSetAsync();
+
         var current = chapters.FirstOrDefault(c => c.Lessons.Count > 0 && !passed.Contains(c.Id));
-        return chapters.ConvertAll(c => new ChapterProgress(c, GetStatus(c)));
+        return chapters.ConvertAll(c => new ChapterProgress(c, GetStatus(c), read));
 
         ChapterStatus GetStatus(Chapter chapter) => chapter switch
         {

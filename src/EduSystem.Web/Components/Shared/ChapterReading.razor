@@ -1,0 +1,20 @@
+<p class="small muted">@Text</p>
+@if (Read > 0 && Read < Total)
+{
+    <div class="bar thin" aria-hidden="true"><div style="width: @(100 * Read / Total)%"></div></div>
+}
+
+@code {
+    [Parameter, EditorRequired] public int Read { get; set; }
+    [Parameter, EditorRequired] public int Total { get; set; }
+
+    private string Lessons => Total == 1 ? "lesson" : "lessons";
+
+    private string Text => Read switch
+    {
+        0 => $"{Total} {Lessons}",
+        _ when Read < Total => $"{Read} of {Total} lessons read",
+        _ when Total == 1 => "1 lesson read",
+        _ => $"All {Total} lessons read"
+    };
+}
