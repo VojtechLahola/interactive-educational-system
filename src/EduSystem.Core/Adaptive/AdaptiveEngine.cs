@@ -22,9 +22,15 @@ public static class AdaptiveEngine
     /// <summary>Makes a question from the previous test less attractive than a similar new one.</summary>
     private const double RepeatPenalty = 0.15;
 
-    /// <summary>Expected chance of a correct answer, from 0 to 1.</summary>
-    public static double ExpectedChance(double level, double difficulty) =>
-        1 / (1 + Math.Exp(difficulty - level));
+    /// <summary>
+    /// Expected chance of a correct answer, from 0 to 1. Even a user who knows nothing can guess
+    /// one of the options, so the chance never falls below 1 / number of options.
+    /// </summary>
+    public static double ExpectedChance(double level, Question question)
+    {
+        var guess = 1.0 / question.Options.Count;
+        return guess + (1 - guess) / (1 + Math.Exp(question.Difficulty - level));
+    }
 
     /// <summary>
     /// Returns the new level after an answer. A quick correct answer raises the level more than
@@ -32,7 +38,7 @@ public static class AdaptiveEngine
     /// </summary>
     public static double UpdateLevel(double level, Question question, bool isCorrect, double seconds)
     {
-        var chance = ExpectedChance(level, question.Difficulty);
+        var chance = ExpectedChance(level, question);
         if (!isCorrect)
         {
             return level - LearningRate * chance;
@@ -53,7 +59,7 @@ public static class AdaptiveEngine
         IEnumerable<Question> candidates,
         IReadOnlySet<int>? recentQuestionIds = null) =>
         candidates
-            .OrderBy(q => Math.Abs(ExpectedChance(level, q.Difficulty) - TargetChance)
+            .OrderBy(q => Math.Abs(ExpectedChance(level, q) - TargetChance)
                 + (recentQuestionIds?.Contains(q.Id) == true ? RepeatPenalty : 0))
             .ThenBy(q => q.Id)
             .FirstOrDefault();

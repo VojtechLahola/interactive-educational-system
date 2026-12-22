@@ -11,13 +11,20 @@ public class AdaptiveEngineTests
         Key = $"q{id}",
         Text = "",
         Explanation = "",
+        Options = ["A", "B", "C", "D"],
         Difficulty = difficulty,
         ExpectedSeconds = expectedSeconds
     };
 
     [Fact]
-    public void Chance_is_half_when_level_equals_difficulty() =>
-        Assert.Equal(0.5, AdaptiveEngine.ExpectedChance(1.2, 1.2), 5);
+    public void Chance_is_between_guessing_and_certainty()
+    {
+        var question = CreateQuestion(1, 1.2);
+
+        Assert.Equal(0.25, AdaptiveEngine.ExpectedChance(-20, question), 5);
+        Assert.Equal(0.625, AdaptiveEngine.ExpectedChance(1.2, question), 5);
+        Assert.Equal(1, AdaptiveEngine.ExpectedChance(20, question), 5);
+    }
 
     [Fact]
     public void Correct_answer_raises_level_and_wrong_answer_lowers_it()
@@ -53,8 +60,8 @@ public class AdaptiveEngineTests
     [Fact]
     public void Picks_question_closest_to_target_chance()
     {
-        // At level 0 a 75% chance means a difficulty of about -1.1.
-        var questions = new[] { CreateQuestion(1, -3), CreateQuestion(2, -1.1), CreateQuestion(3, 2) };
+        // At level 0 a 75% chance means a difficulty of about -0.7, because users can also guess.
+        var questions = new[] { CreateQuestion(1, -3), CreateQuestion(2, -0.7), CreateQuestion(3, 2) };
 
         Assert.Equal(2, AdaptiveEngine.SelectNext(0, questions)?.Id);
     }
@@ -62,7 +69,7 @@ public class AdaptiveEngineTests
     [Fact]
     public void Prefers_similar_question_that_was_not_in_the_previous_test()
     {
-        var questions = new[] { CreateQuestion(1, -1.1), CreateQuestion(2, -0.9) };
+        var questions = new[] { CreateQuestion(1, -0.7), CreateQuestion(2, -0.5) };
 
         Assert.Equal(2, AdaptiveEngine.SelectNext(0, questions, new HashSet<int> { 1 })?.Id);
     }
@@ -101,7 +108,7 @@ public class AdaptiveEngineTests
             {
                 var question = AdaptiveEngine.SelectNext(level, remaining)!;
                 remaining.Remove(question);
-                var isCorrect = random.NextDouble() < AdaptiveEngine.ExpectedChance(realLevel, question.Difficulty);
+                var isCorrect = random.NextDouble() < AdaptiveEngine.ExpectedChance(realLevel, question);
                 level = AdaptiveEngine.UpdateLevel(level, question, isCorrect, question.ExpectedSeconds);
             }
             return level;

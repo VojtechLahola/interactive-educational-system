@@ -65,7 +65,7 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
             SelectedIndex = selectedIndex,
             IsCorrect = isCorrect,
             Seconds = duration.TotalSeconds,
-            ExpectedChance = AdaptiveEngine.ExpectedChance(session.LevelAfter, question.Difficulty),
+            ExpectedChance = AdaptiveEngine.ExpectedChance(session.LevelAfter, question),
             LevelAfter = AdaptiveEngine.UpdateLevel(session.LevelAfter, question, isCorrect, duration.TotalSeconds),
             AnsweredAt = time.GetUtcNow().UtcDateTime
         };
