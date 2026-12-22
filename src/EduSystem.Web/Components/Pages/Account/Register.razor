@@ -56,7 +56,7 @@
         if (result.Succeeded)
         {
             await SignInManager.SignInAsync(user, isPersistent: true);
-            Navigation.NavigateTo("/");
+            Navigation.NavigateTo("/learn");
             return;
         }
 

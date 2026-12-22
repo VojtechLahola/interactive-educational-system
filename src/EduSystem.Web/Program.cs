@@ -14,6 +14,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContextFactory<ApplicationDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddScoped<ContentSeeder>();
+builder.Services.AddScoped<CourseService>();
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies();
@@ -61,6 +62,7 @@ app.UseHttpsRedirection();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+app.MapGet("/", () => TypedResults.LocalRedirect("/learn"));
 // Reading the form makes the framework check the antiforgery token.
 app.MapPost("/logout", async (SignInManager<ApplicationUser> signInManager, IFormCollection _) =>
 {

@@ -1,0 +1,150 @@
+.picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px 48px;
+    padding: 40px;
+    border-radius: 40px;
+    background: var(--plum);
+    color: #fff;
+}
+
+.intro {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.intro h1 {
+    font-size: 44px;
+}
+
+.intro p {
+    max-width: 26em;
+    font-size: 18px;
+}
+
+.intro .button {
+    margin-top: 10px;
+}
+
+.tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 124px;
+    height: 124px;
+    border-radius: 34px;
+    background: var(--plum-tile);
+    font: 600 44px var(--code);
+}
+
+.tile:hover .icon {
+    background: #85507f;
+}
+
+.tile[aria-current] .icon {
+    background: var(--mango);
+    color: var(--ink);
+}
+
+.tile:focus-visible {
+    outline-color: var(--mango);
+    border-radius: 34px;
+}
+
+.chapters {
+    list-style: none;
+}
+
+.chapters li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    min-height: 84px;
+    padding: 16px 24px;
+}
+
+.chapters li + li {
+    border-top: 1px solid var(--line);
+}
+
+.chapters h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.text {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: var(--ground);
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.finished .number {
+    background: var(--plum);
+    color: #fff;
+}
+
+.current {
+    background: var(--mango-soft);
+}
+
+.current .muted {
+    color: var(--ink);
+}
+
+.current .number {
+    background: var(--surface);
+    color: var(--plum);
+    box-shadow: inset 0 0 0 2px var(--plum);
+}
+
+@media (max-width: 520px) {
+    .picker {
+        padding: 28px 24px;
+        border-radius: 32px;
+    }
+
+    .intro h1 {
+        font-size: 34px;
+    }
+
+    .icon {
+        width: 84px;
+        height: 84px;
+        border-radius: 24px;
+        font-size: 30px;
+    }
+}
