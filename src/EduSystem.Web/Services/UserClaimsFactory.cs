@@ -14,6 +14,11 @@ public class UserClaimsFactory(UserManager<ApplicationUser> userManager, IOption
     {
         var identity = await base.GenerateClaimsAsync(user);
         identity.AddClaim(new Claim(DisplayName, user.DisplayName));
+        if (user.IsTeacher)
+        {
+            identity.AddClaim(new Claim(TeacherAccess.Claim, "true"));
+        }
+
         return identity;
     }
 }

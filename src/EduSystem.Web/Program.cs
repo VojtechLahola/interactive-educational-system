@@ -5,6 +5,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+if (TeacherCommand.IsIn(args))
+{
+    builder.Logging.ClearProviders();
+}
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -30,8 +34,15 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/login";
     options.ReturnUrlParameter = "returnUrl";
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return Task.CompletedTask;
+    };
 });
-builder.Services.AddAuthorization();
+builder.Services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.FromMinutes(1));
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(TeacherAccess.Policy, policy => policy.RequireClaim(TeacherAccess.Claim));
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
     {
         options.User.RequireUniqueEmail = true;
@@ -60,6 +71,14 @@ using (var scope = app.Services.CreateScope())
 
     var contentFolder = Path.Combine(app.Environment.ContentRootPath, "Content");
     await scope.ServiceProvider.GetRequiredService<ContentSeeder>().SeedAsync(contentFolder);
+
+    if (TeacherCommand.IsIn(args))
+    {
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var isDone = await new TeacherCommand(users, Console.Out).RunAsync(args);
+        Environment.ExitCode = isDone ? 0 : 1;
+        return;
+    }
 }
 
 if (!app.Environment.IsDevelopment())
