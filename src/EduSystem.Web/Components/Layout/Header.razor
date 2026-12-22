@@ -5,6 +5,9 @@
         <NavLink class="item" href="learn">Learn</NavLink>
         <NavLink class="item" href="statistics">Statistics</NavLink>
         <NavLink class="item" href="sources">Sources</NavLink>
+        <AuthorizeView Policy="@TeacherAccess.Policy">
+            <NavLink class="item" href="teacher">Teacher</NavLink>
+        </AuthorizeView>
     </nav>
     <AuthorizeView>
         <div class="group">

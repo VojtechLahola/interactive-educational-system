@@ -43,3 +43,13 @@
 .group ::deep .profile.active {
     box-shadow: 0 0 0 3px var(--ring);
 }
+
+@media (max-width: 460px) {
+    nav.group {
+        flex-wrap: wrap;
+    }
+
+    nav.group ::deep .item {
+        padding: 0 10px;
+    }
+}
