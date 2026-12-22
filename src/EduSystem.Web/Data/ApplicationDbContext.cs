@@ -15,6 +15,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<TestSession> TestSessions => Set<TestSession>();
     public DbSet<Answer> Answers => Set<Answer>();
     public DbSet<UserSkill> UserSkills => Set<UserSkill>();
+    public DbSet<LessonRead> LessonReads => Set<LessonRead>();
+    public DbSet<LessonNote> LessonNotes => Set<LessonNote>();
+    public DbSet<ReviewItem> ReviewItems => Set<ReviewItem>();
+    public DbSet<ReviewAnswer> ReviewAnswers => Set<ReviewAnswer>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -43,6 +47,31 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         {
             skill.HasKey(s => new { s.UserId, s.CourseId });
             skill.HasOne<ApplicationUser>().WithMany().HasForeignKey(s => s.UserId);
+        });
+
+        builder.Entity<LessonRead>(read =>
+        {
+            read.HasKey(r => new { r.UserId, r.LessonId });
+            read.HasOne<ApplicationUser>().WithMany().HasForeignKey(r => r.UserId);
+        });
+
+        builder.Entity<LessonNote>(note =>
+        {
+            note.HasKey(n => new { n.UserId, n.LessonId });
+            note.HasOne<ApplicationUser>().WithMany().HasForeignKey(n => n.UserId);
+            note.Property(n => n.Text).HasMaxLength(LessonNote.MaxLength);
+        });
+
+        builder.Entity<ReviewItem>(item =>
+        {
+            item.HasKey(i => new { i.UserId, i.QuestionId });
+            item.HasOne<ApplicationUser>().WithMany().HasForeignKey(i => i.UserId);
+        });
+
+        builder.Entity<ReviewAnswer>(answer =>
+        {
+            answer.HasIndex(a => new { a.UserId, a.AnsweredAt });
+            answer.HasOne<ApplicationUser>().WithMany().HasForeignKey(a => a.UserId);
         });
     }
 }

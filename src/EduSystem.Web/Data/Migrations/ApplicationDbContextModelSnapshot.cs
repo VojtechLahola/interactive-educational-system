@@ -173,6 +173,47 @@ namespace EduSystem.Web.Data.Migrations
                     b.ToTable("Lessons");
                 });
 
+            modelBuilder.Entity("EduSystem.Core.Model.LessonNote", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("LessonId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UserId", "LessonId");
+
+                    b.HasIndex("LessonId");
+
+                    b.ToTable("LessonNotes");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.LessonRead", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("LessonId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ReadAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UserId", "LessonId");
+
+                    b.HasIndex("LessonId");
+
+                    b.ToTable("LessonReads");
+                });
+
             modelBuilder.Entity("EduSystem.Core.Model.Question", b =>
                 {
                     b.Property<int>("Id")
@@ -223,6 +264,55 @@ namespace EduSystem.Web.Data.Migrations
                     b.HasIndex("LessonId");
 
                     b.ToTable("Questions");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.ReviewAnswer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("AnsweredAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.HasIndex("UserId", "AnsweredAt");
+
+                    b.ToTable("ReviewAnswers");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.ReviewItem", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Box")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DueAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UserId", "QuestionId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("ReviewItems");
                 });
 
             modelBuilder.Entity("EduSystem.Core.Model.Source", b =>
@@ -608,6 +698,40 @@ namespace EduSystem.Web.Data.Migrations
                     b.Navigation("Steps");
                 });
 
+            modelBuilder.Entity("EduSystem.Core.Model.LessonNote", b =>
+                {
+                    b.HasOne("EduSystem.Core.Model.Lesson", "Lesson")
+                        .WithMany()
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduSystem.Web.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Lesson");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.LessonRead", b =>
+                {
+                    b.HasOne("EduSystem.Core.Model.Lesson", "Lesson")
+                        .WithMany()
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduSystem.Web.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Lesson");
+                });
+
             modelBuilder.Entity("EduSystem.Core.Model.Question", b =>
                 {
                     b.HasOne("EduSystem.Core.Model.Chapter", "Chapter")
@@ -625,6 +749,40 @@ namespace EduSystem.Web.Data.Migrations
                     b.Navigation("Chapter");
 
                     b.Navigation("Lesson");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.ReviewAnswer", b =>
+                {
+                    b.HasOne("EduSystem.Core.Model.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduSystem.Web.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.ReviewItem", b =>
+                {
+                    b.HasOne("EduSystem.Core.Model.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduSystem.Web.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
                 });
 
             modelBuilder.Entity("EduSystem.Core.Model.TestSession", b =>
