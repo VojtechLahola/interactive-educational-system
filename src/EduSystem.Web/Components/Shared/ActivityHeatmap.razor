@@ -1,0 +1,90 @@
+@using System.Globalization
+@using EduSystem.Web.Services
+
+<div class="map" role="img" aria-label="Questions answered each day. @Summary">
+    <span></span>
+    @foreach (var label in dayLabels)
+    {
+        <span class="label">@label</span>
+    }
+    @for (var week = 0; week < Weeks; week++)
+    {
+        var monday = FirstDay.AddDays(week * 7);
+        <span class="label month">@MonthLabel(monday)</span>
+        @for (var day = monday; day < monday.AddDays(7) && day <= Activity.Today; day = day.AddDays(1))
+        {
+            <span class="heat level-@Level(Activity.AnswersOn(day)) @(day == Activity.Today ? "today" : null)" title="@Describe(day)"></span>
+        }
+    }
+</div>
+<div class="row spread small muted">
+    <p>@Summary</p>
+    <p class="key" aria-hidden="true">
+        Less
+        @for (var level = 0; level <= 4; level++)
+        {
+            <span class="heat level-@level"></span>
+        }
+        More
+    </p>
+</div>
+
+@code {
+    private const int Weeks = 16;
+
+    private readonly string[] dayLabels = ["Mon", "", "Wed", "", "Fri", "", ""];
+
+    [Parameter, EditorRequired] public UserActivity Activity { get; set; } = default!;
+
+    private DateOnly FirstDay
+    {
+        get
+        {
+            var daysSinceMonday = ((int)Activity.Today.DayOfWeek + 6) % 7;
+            return Activity.Today.AddDays(-daysSinceMonday - (Weeks - 1) * 7);
+        }
+    }
+
+    private string Summary
+    {
+        get
+        {
+            if (Activity.TotalAnswers == 0)
+            {
+                return "Your days will fill in after your first test.";
+            }
+
+            var counts = Activity.AnswersByDay
+                .Where(d => d.Key >= FirstDay && d.Key <= Activity.Today)
+                .Select(d => d.Value)
+                .ToList();
+            return $"{Count(counts.Sum(), "question")} on {Count(counts.Count, "day")} in the last {Weeks} weeks";
+        }
+    }
+
+    private static int Level(int answers) => answers switch
+    {
+        0 => 0,
+        < 5 => 1,
+        < UserActivity.DailyGoal => 2,
+        < 2 * UserActivity.DailyGoal => 3,
+        _ => 4
+    };
+
+    private string MonthLabel(DateOnly monday)
+    {
+        var sunday = monday.AddDays(6);
+        var firstOfMonth = new DateOnly(sunday.Year, sunday.Month, 1);
+        return firstOfMonth >= monday && firstOfMonth <= Activity.Today
+            ? firstOfMonth.ToString("MMM", CultureInfo.InvariantCulture)
+            : "";
+    }
+
+    private string Describe(DateOnly day)
+    {
+        var format = day.Year == Activity.Today.Year ? "d MMMM" : "d MMMM yyyy";
+        return $"{day.ToString(format, CultureInfo.InvariantCulture)}: {Count(Activity.AnswersOn(day), "question")}";
+    }
+
+    private static string Count(int number, string noun) => number == 1 ? $"1 {noun}" : $"{number} {noun}s";
+}

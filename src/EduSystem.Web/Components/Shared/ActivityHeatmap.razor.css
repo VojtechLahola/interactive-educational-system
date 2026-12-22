@@ -1,0 +1,32 @@
+.map {
+    display: grid;
+    grid-template-columns: auto repeat(16, minmax(0, 1fr));
+    grid-template-rows: 18px repeat(7, auto);
+    grid-auto-flow: column;
+    gap: 4px;
+    margin-bottom: 14px;
+}
+
+.label {
+    align-self: center;
+    height: 0;
+    padding-right: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 0;
+    white-space: nowrap;
+}
+
+.month {
+    padding: 0;
+}
+
+.key {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.key .heat {
+    width: 12px;
+}

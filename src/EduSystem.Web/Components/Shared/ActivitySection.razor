@@ -1,0 +1,57 @@
+@using EduSystem.Web.Services
+@inject ActivityService Activity
+
+@if (activity is not null)
+{
+    <section id="activity" class="stack">
+        <h2>Activity</h2>
+        <div class="card parts">
+            <div class="summary">
+                <dl class="streaks">
+                    <div>
+                        <dt class="muted">Current streak</dt>
+                        <dd>@Days(activity.Streak.Current)</dd>
+                    </div>
+                    <div>
+                        <dt class="muted">Longest streak</dt>
+                        <dd>@Days(activity.Streak.Longest)</dd>
+                    </div>
+                </dl>
+                <div>
+                    <div class="row spread today">
+                        <span>Today</span>
+                        @if (answersToday >= UserActivity.DailyGoal)
+                        {
+                            <span class="goal"><span class="check" aria-hidden="true">✓</span><strong>Goal reached, @answersToday questions</strong></span>
+                        }
+                        else
+                        {
+                            <strong>@answersToday of @UserActivity.DailyGoal questions</strong>
+                        }
+                    </div>
+                    <div class="bar thin" aria-hidden="true"><div style="width: @(Math.Min(answersToday * 100 / UserActivity.DailyGoal, 100))%"></div></div>
+                </div>
+                <p class="small muted">Answer one question a day to keep your streak.</p>
+            </div>
+            <div class="history">
+                <ActivityHeatmap Activity="activity" />
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+    private UserActivity? activity;
+    private int answersToday;
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        activity = await Activity.GetAsync(await Authentication.GetUserIdAsync());
+        answersToday = activity.AnswersOn(activity.Today);
+    }
+
+    private static string Days(int count) => count == 1 ? "1 day" : $"{count} days";
+}
