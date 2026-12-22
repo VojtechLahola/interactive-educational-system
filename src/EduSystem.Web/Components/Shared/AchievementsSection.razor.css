@@ -1,7 +1,7 @@
 ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(max(min(130px, 100%), 20%), 1fr));
-    gap: 24px 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 12px;
     padding: 0;
     list-style: none;
 }
