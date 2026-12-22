@@ -1,0 +1,10 @@
+.read {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 52px;
+}
+
+.form-error {
+    margin-right: 12px;
+}

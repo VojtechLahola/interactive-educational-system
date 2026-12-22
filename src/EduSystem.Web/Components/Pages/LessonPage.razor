@@ -17,7 +17,7 @@
 
                 <section class="stack">
                     <h2>Walk through the code</h2>
-                    <CodeWalkthrough @key="lesson.Id" Lines="lesson.CodeLines" Steps="lesson.Steps" />
+                    <CodeWalkthrough @key="lesson.Id" LessonId="lesson.Id" Lines="lesson.CodeLines" Steps="lesson.Steps" />
                     <p class="small muted">@(lesson.IsCodeFromSource ? "Code example from source [1]." : "Code example written for this app.")</p>
                 </section>
 
@@ -36,15 +36,18 @@
                     <p>[1] <Citation Source="lesson.Source" /></p>
                 </section>
 
-                <div class="row">
-                    @if (previous is not null)
-                    {
-                        <a class="button soft" href="@LessonUrl(previous)">Previous: @previous.Title</a>
-                    }
-                    @if (next is not null)
-                    {
-                        <a class="button soft" href="@LessonUrl(next)">Next: @next.Title</a>
-                    }
+                <div class="row spread">
+                    <div class="row">
+                        @if (previous is not null)
+                        {
+                            <a class="button soft" href="@LessonUrl(previous)">Previous: @previous.Title</a>
+                        }
+                        @if (next is not null)
+                        {
+                            <a class="button soft" href="@LessonUrl(next)">Next: @next.Title</a>
+                        }
+                    </div>
+                    <ReadButton LessonId="lesson.Id" WasRead="chapters.Exists(c => c.IsRead(lesson))" />
                 </div>
 
                 <section class="finish">
@@ -60,7 +63,7 @@
 }
 
 @code {
-    private List<Chapter> chapters = [];
+    private List<ChapterProgress> chapters = [];
     private Chapter? chapter;
     private Lesson? lesson, previous, next;
 
@@ -87,8 +90,7 @@
         previous = chapter.Lessons.ElementAtOrDefault(index - 1);
         next = chapter.Lessons.ElementAtOrDefault(index + 1);
 
-        var progress = await Courses.GetChaptersAsync(CourseSlug, await Authentication.GetUserIdAsync());
-        chapters = progress.ConvertAll(p => p.Chapter);
+        chapters = await Courses.GetChaptersAsync(CourseSlug, await Authentication.GetUserIdAsync());
     }
 
     private string LessonUrl(Lesson target) => $"learn/{CourseSlug}/{ChapterSlug}/{target.Slug}";

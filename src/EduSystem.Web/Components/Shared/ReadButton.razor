@@ -1,0 +1,33 @@
+@using EduSystem.Web.Services
+@inherits ReadingComponent
+@rendermode InteractiveServer
+
+<div class="read">
+    <p class="row" role="status">
+        @if (IsRead)
+        {
+            <span class="check" aria-hidden="true">✓</span>
+            <strong>Read</strong>
+        }
+    </p>
+    @if (!IsRead)
+    {
+        @if (Reading.HasFailed(LessonId))
+        {
+            <p class="form-error" role="alert">This could not be saved. Try again.</p>
+        }
+        <button class="button soft" type="button" @onclick="MarkAsync">Mark as read</button>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public int LessonId { get; set; }
+    [Parameter, EditorRequired] public bool WasRead { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private bool IsRead => WasRead || Reading.IsRead(LessonId);
+
+    private async Task MarkAsync() => await Reading.MarkAsync(await Authentication.GetUserIdAsync(), LessonId);
+}

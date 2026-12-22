@@ -1,16 +1,26 @@
 @using EduSystem.Core.Model
+@using EduSystem.Web.Services
 
 <nav class="card flush" aria-label="Lessons">
     <p class="title">@CourseName lessons</p>
-    @foreach (var chapter in Chapters.Where(c => c.Lessons.Count > 0))
+    @foreach (var progress in Chapters.Where(c => c.Status != ChapterStatus.Planned))
     {
+        var chapter = progress.Chapter;
         <details @key="chapter.Id" open="@(chapter.Id == Current.ChapterId)">
-            <summary>@chapter.Title</summary>
+            <summary>
+                @chapter.Title
+                <ReadCount LessonIds="chapter.Lessons.ConvertAll(l => l.Id)" ReadLessonIds="progress.ReadLessonIds"
+                           @rendermode="@(chapter.Id == Current.ChapterId ? InteractiveServer : null)" />
+            </summary>
             <ul>
                 @foreach (var lesson in chapter.Lessons)
                 {
                     <li>
-                        <a href="learn/@CourseSlug/@chapter.Slug/@lesson.Slug" aria-current="@(lesson.Id == Current.Id ? "page" : null)">@lesson.Title</a>
+                        <a href="learn/@CourseSlug/@chapter.Slug/@lesson.Slug" aria-current="@(lesson.Id == Current.Id ? "page" : null)">
+                            @lesson.Title
+                            <ReadCheck LessonId="lesson.Id" WasRead="progress.IsRead(lesson)"
+                                       @rendermode="@(lesson.Id == Current.Id ? InteractiveServer : null)" />
+                        </a>
                     </li>
                 }
                 <li>
@@ -24,6 +34,6 @@
 @code {
     [Parameter, EditorRequired] public string CourseSlug { get; set; } = "";
     [Parameter, EditorRequired] public string CourseName { get; set; } = "";
-    [Parameter, EditorRequired] public IEnumerable<Chapter> Chapters { get; set; } = [];
+    [Parameter, EditorRequired] public IEnumerable<ChapterProgress> Chapters { get; set; } = [];
     [Parameter, EditorRequired] public Lesson Current { get; set; } = default!;
 }

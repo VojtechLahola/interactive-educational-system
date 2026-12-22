@@ -1,4 +1,6 @@
 @using EduSystem.Core.Model
+@using EduSystem.Web.Services
+@inject ReadingState Reading
 @rendermode InteractiveServer
 
 <div class="card flush">
@@ -25,7 +27,7 @@
         </dl>
     </div>
     <div class="controls">
-        <button class="button" type="button" @onclick="Next">@(IsLast ? "Start over" : "Next step")</button>
+        <button class="button" type="button" @onclick="NextAsync">@(IsLast ? "Start over" : "Next step")</button>
         <button class="button soft" type="button" @onclick="Back" disabled="@(index == 0)">Back</button>
         <span class="muted">Step @(index + 1) of @Steps.Count</span>
     </div>
@@ -34,12 +36,30 @@
 @code {
     private int index;
 
+    [Parameter, EditorRequired] public int LessonId { get; set; }
     [Parameter, EditorRequired] public List<string> Lines { get; set; } = [];
     [Parameter, EditorRequired] public List<CodeStep> Steps { get; set; } = [];
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
 
     private CodeStep Step => Steps[index];
     private bool IsLast => index == Steps.Count - 1;
 
-    private void Next() => index = IsLast ? 0 : index + 1;
+    private async Task NextAsync()
+    {
+        if (IsLast)
+        {
+            index = 0;
+            return;
+        }
+
+        index++;
+        if (IsLast)
+        {
+            await Reading.MarkAsync(await Authentication.GetUserIdAsync(), LessonId);
+        }
+    }
+
     private void Back() => index = Math.Max(0, index - 1);
 }

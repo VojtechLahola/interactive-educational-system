@@ -23,6 +23,7 @@ ul {
 a {
     display: flex;
     align-items: center;
+    gap: 10px;
     min-height: 44px;
     padding: 0 12px;
     border-radius: 14px;

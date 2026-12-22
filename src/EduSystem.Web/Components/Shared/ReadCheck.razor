@@ -1,0 +1,12 @@
+@inherits ReadingComponent
+
+@if (WasRead || Reading.IsRead(LessonId))
+{
+    <span class="check" aria-hidden="true">✓</span>
+    <span class="visually-hidden">, read</span>
+}
+
+@code {
+    [Parameter, EditorRequired] public int LessonId { get; set; }
+    [Parameter, EditorRequired] public bool WasRead { get; set; }
+}

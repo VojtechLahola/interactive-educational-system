@@ -1,0 +1,13 @@
+@inherits ReadingComponent
+
+@if (Count > 0)
+{
+    <span class="small muted count">@Count of @LessonIds.Count<span class="visually-hidden"> lessons read</span></span>
+}
+
+@code {
+    [Parameter, EditorRequired] public List<int> LessonIds { get; set; } = [];
+    [Parameter, EditorRequired] public HashSet<int> ReadLessonIds { get; set; } = [];
+
+    private int Count => LessonIds.Count(id => ReadLessonIds.Contains(id) || Reading.IsRead(id));
+}
