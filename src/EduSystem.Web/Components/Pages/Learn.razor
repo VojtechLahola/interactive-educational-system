@@ -1,5 +1,6 @@
 @page "/learn"
 @inject CourseService Courses
+@inject StatisticsService StatisticsData
 
 <PageTitle>What do you want to learn?</PageTitle>
 
@@ -30,37 +31,49 @@
 
     @if (course.IsAvailable)
     {
-        <section class="stack">
-            <h2>@course.Name chapters</h2>
-            <ol class="card flush chapters">
-                @foreach (var (chapter, status) in chapters)
-                {
-                    <li class="@status.ToString().ToLower()">
-                        <span class="number">@chapter.Order</span>
-                        <div class="text">
-                            <h3>@chapter.Title</h3>
-                            <p class="muted">@chapter.Summary</p>
-                        </div>
-                        @switch (status)
-                        {
-                            case ChapterStatus.Finished:
-                                <strong>Finished</strong>
-                                <a class="button soft" href="@LessonUrl(chapter)" aria-label="Open @chapter.Title again">Open again</a>
-                                break;
-                            case ChapterStatus.Current:
-                                <a class="button" href="@LessonUrl(chapter)" aria-label="Continue with @chapter.Title">Continue</a>
-                                break;
-                            case ChapterStatus.Open:
-                                <a class="button soft" href="@LessonUrl(chapter)" aria-label="Open @chapter.Title">Open</a>
-                                break;
-                            default:
-                                <span class="muted">Not written yet</span>
-                                break;
-                        }
-                    </li>
-                }
-            </ol>
-        </section>
+        <div class="columns">
+            <section class="stack main">
+                <h2>@course.Name chapters</h2>
+                <ol class="card flush chapters">
+                    @foreach (var (chapter, status) in chapters)
+                    {
+                        <li class="@status.ToString().ToLower()">
+                            <span class="number">@chapter.Order</span>
+                            <div class="text">
+                                <h3>@chapter.Title</h3>
+                                <p class="muted">@chapter.Summary</p>
+                            </div>
+                            @switch (status)
+                            {
+                                case ChapterStatus.Finished:
+                                    <strong>Finished</strong>
+                                    <a class="button soft" href="@LessonUrl(chapter)" aria-label="Open @chapter.Title again">Open again</a>
+                                    break;
+                                case ChapterStatus.Current:
+                                    <a class="button" href="@LessonUrl(chapter)" aria-label="Continue with @chapter.Title">Continue</a>
+                                    break;
+                                case ChapterStatus.Open:
+                                    <a class="button soft" href="@LessonUrl(chapter)" aria-label="Open @chapter.Title">Open</a>
+                                    break;
+                                default:
+                                    <span class="muted">Not written yet</span>
+                                    break;
+                            }
+                        </li>
+                    }
+                </ol>
+            </section>
+            @if (weakest is not null)
+            {
+                <aside class="stack side">
+                    <h2>Practise again</h2>
+                    <div class="card stack practise">
+                        <p>Your last answers show that <strong>@weakest.Title.ToLower()</strong> needs another look.</p>
+                        <a class="button soft" href="learn/@course.Slug/@weakest.ChapterSlug/@weakest.LessonSlug">Read the lesson</a>
+                    </div>
+                </aside>
+            }
+        </div>
     }
 </main>
 
@@ -69,6 +82,7 @@
     private List<ChapterProgress> chapters = [];
     private Course course = default!;
     private ChapterProgress? current;
+    private TopicSummary? weakest;
 
     [SupplyParameterFromQuery(Name = "course")]
     private string? CourseSlug { get; set; }
@@ -80,7 +94,10 @@
     {
         courses = await Courses.GetCoursesAsync();
         course = courses.Find(c => c.Slug == CourseSlug) ?? courses[0];
-        chapters = await Courses.GetChaptersAsync(course.Slug, await Authentication.GetUserIdAsync());
+
+        var userId = await Authentication.GetUserIdAsync();
+        chapters = await Courses.GetChaptersAsync(course.Slug, userId);
+        weakest = (await StatisticsData.GetAsync(userId, course.Slug)).WeakestTopic;
         current = chapters.Find(c => c.Status == ChapterStatus.Current);
     }
 

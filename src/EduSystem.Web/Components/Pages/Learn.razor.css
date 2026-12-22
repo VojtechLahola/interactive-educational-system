@@ -148,3 +148,7 @@
         font-size: 30px;
     }
 }
+
+.practise {
+    align-items: flex-start;
+}
