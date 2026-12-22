@@ -1,3 +1,4 @@
+using System.Text;
 using EduSystem.Web.Components;
 using EduSystem.Web.Data;
 using EduSystem.Web.Services;
@@ -26,6 +27,8 @@ builder.Services.AddScoped<StatisticsService>();
 builder.Services.AddScoped<ActivityService>();
 builder.Services.AddScoped<NoteService>();
 builder.Services.AddScoped<SearchService>();
+builder.Services.AddScoped<TeacherService>();
+builder.Services.AddScoped<AnswerExport>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddCascadingAuthenticationState();
@@ -110,6 +113,11 @@ app.MapPost("/logout", async (SignInManager<ApplicationUser> signInManager, IFor
 });
 app.MapGet("/search", async (string? q, SearchService search) => TypedResults.Ok(await search.SearchAsync(q ?? "")))
     .RequireAuthorization();
+app.MapGet("/teacher/export.csv", async (AnswerExport export, HttpContext context) =>
+{
+    context.Response.Headers.CacheControl = "no-store";
+    return TypedResults.File(Encoding.UTF8.GetBytes(await export.CreateCsvAsync()), "text/csv; charset=utf-8", "test-answers.csv");
+}).RequireAuthorization(TeacherAccess.Policy);
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = "'none'");
 
