@@ -1,0 +1,58 @@
+@page "/notes"
+@using System.Globalization
+@inject NoteService NoteData
+@inject TimeProvider Time
+
+<PageTitle>My notes</PageTitle>
+
+<main class="page">
+    <h1>My notes</h1>
+
+    @foreach (var chapter in chapters)
+    {
+        <section class="stack">
+            <h2>@chapter.Title</h2>
+            <ul class="card flush">
+                @foreach (var note in chapter.Notes)
+                {
+                    <li>
+                        <h3><a href="@($"{note.LessonUrl}#note")">@note.LessonTitle</a></h3>
+                        <p class="text">@note.Text</p>
+                        <p class="small muted">Changed @FormatDate(note.UpdatedAt)</p>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    @if (chapters.Count == 0)
+    {
+        <div class="card stack empty">
+            <h2>No notes yet</h2>
+            <p>Write a note at the end of any lesson and it will appear here.</p>
+            <a class="button" href="learn">Go to the lessons</a>
+        </div>
+    }
+</main>
+
+@code {
+    private List<ChapterNotes> chapters = [];
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync() =>
+        chapters = await NoteData.GetAllAsync(await Authentication.GetUserIdAsync());
+
+    private string FormatDate(DateTime date)
+    {
+        var today = Time.GetUtcNow().UtcDateTime.Date;
+        if (date.Date == today)
+        {
+            return "today";
+        }
+
+        var format = date.Year == today.Year ? "d MMMM" : "d MMMM yyyy";
+        return date.ToString(format, CultureInfo.InvariantCulture);
+    }
+}

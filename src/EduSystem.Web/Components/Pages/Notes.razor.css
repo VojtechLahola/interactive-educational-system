@@ -1,0 +1,29 @@
+ul {
+    list-style: none;
+}
+
+li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px;
+}
+
+li + li {
+    border-top: 1px solid var(--line);
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.text {
+    max-width: 44em;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.empty {
+    align-items: flex-start;
+}
