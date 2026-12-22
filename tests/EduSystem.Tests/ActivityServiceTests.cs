@@ -66,6 +66,102 @@ public class ActivityServiceTests
         Assert.Equal(new Streak(0, 1, false), (await service.GetAsync(TestDatabase.UserId)).Streak);
     }
 
+    [Fact]
+    public async Task New_user_has_no_achievements()
+    {
+        using var database = await TestDatabase.CreateAsync();
+
+        var achievements = await new ActivityService(database, time).GetAchievementsAsync(TestDatabase.UserId);
+
+        Assert.Equal(8, achievements.Count);
+        Assert.DoesNotContain(achievements, a => a.IsEarned);
+        Assert.Equal("0 of 100 questions", achievements[^1].Condition);
+    }
+
+    [Fact]
+    public async Task Reading_every_lesson_of_a_chapter_earns_the_chapter()
+    {
+        using var database = await TestDatabase.CreateAsync();
+        await using var db = database.CreateDbContext();
+        var lessonIds = await db.Lessons.Where(l => l.Chapter!.Slug == "basics").Select(l => l.Id).ToListAsync();
+
+        await ReadAsync(database, lessonIds.SkipLast(1));
+        Assert.Equal(["First lesson"], await GetEarnedAsync(database));
+
+        await ReadAsync(database, lessonIds.TakeLast(1));
+        Assert.Equal(["First lesson", "Whole chapter"], await GetEarnedAsync(database));
+    }
+
+    [Fact]
+    public async Task Only_a_test_without_mistakes_is_perfect()
+    {
+        using var database = await TestDatabase.CreateAsync();
+
+        await AddTestAsync(database, time.Now, correct: 5, wrong: 1);
+        Assert.Equal(["First test"], await GetEarnedAsync(database));
+
+        await AddTestAsync(database, time.Now, correct: 6, wrong: 0);
+        Assert.Equal(["First test", "Perfect test"], await GetEarnedAsync(database));
+    }
+
+    [Fact]
+    public async Task Second_chance_needs_a_right_practice_answer()
+    {
+        using var database = await TestDatabase.CreateAsync();
+
+        await AddPracticeAsync(database, time.Now, isCorrect: false);
+        Assert.Empty(await GetEarnedAsync(database));
+
+        await AddPracticeAsync(database, time.Now, isCorrect: true);
+        Assert.Equal(["Second chance"], await GetEarnedAsync(database));
+    }
+
+    [Fact]
+    public async Task Streak_achievement_stays_after_the_streak_is_lost()
+    {
+        using var database = await TestDatabase.CreateAsync();
+        for (var day = 20; day < 27; day++)
+        {
+            await AddPracticeAsync(database, time.Now.AddDays(-day), isCorrect: false);
+        }
+
+        Assert.Equal(["Three days", "Full week"], await GetEarnedAsync(database));
+    }
+
+    [Fact]
+    public async Task Hundred_answers_counts_tests_and_practice()
+    {
+        using var database = await TestDatabase.CreateAsync();
+        await AddTestAsync(database, time.Now, correct: 5, wrong: 1);
+        for (var i = 0; i < 93; i++)
+        {
+            await AddPracticeAsync(database, time.Now, isCorrect: false);
+        }
+
+        Assert.DoesNotContain("Hundred answers", await GetEarnedAsync(database));
+
+        await AddPracticeAsync(database, time.Now, isCorrect: false);
+        Assert.Contains("Hundred answers", await GetEarnedAsync(database));
+    }
+
+    private async Task<List<string>> GetEarnedAsync(TestDatabase database) =>
+        (await new ActivityService(database, time).GetAchievementsAsync(TestDatabase.UserId))
+            .Where(a => a.IsEarned)
+            .Select(a => a.Name)
+            .ToList();
+
+    private async Task ReadAsync(TestDatabase database, IEnumerable<int> lessonIds)
+    {
+        await using var db = database.CreateDbContext();
+        db.LessonReads.AddRange(lessonIds.Select(id => new LessonRead
+        {
+            UserId = TestDatabase.UserId,
+            LessonId = id,
+            ReadAt = time.Now
+        }));
+        await db.SaveChangesAsync();
+    }
+
     private static async Task AddTestAsync(TestDatabase database, DateTime finishedAt, int correct, int wrong)
     {
         await using var db = database.CreateDbContext();

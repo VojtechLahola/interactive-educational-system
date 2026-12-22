@@ -14,12 +14,42 @@ public record UserActivity(DateOnly Today, IReadOnlyDictionary<DateOnly, int> An
     public int AnswersOn(DateOnly day) => AnswersByDay.GetValueOrDefault(day);
 }
 
+public record Achievement(string Name, string Mark, string Condition, bool IsEarned);
+
 public class ActivityService(IDbContextFactory<ApplicationDbContext> dbFactory, TimeProvider time)
 {
+    public const string LoopMark = "loop";
+
     public async Task<UserActivity> GetAsync(string userId)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
         return await LoadActivityAsync(db, userId);
+    }
+
+    public async Task<List<Achievement>> GetAchievementsAsync(string userId)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var activity = await LoadActivityAsync(db, userId);
+        var longestStreak = activity.Streak.Longest;
+        var answers = activity.TotalAnswers;
+        var finishedTests = db.TestSessions.Where(s => s.UserId == userId && s.FinishedAt != null);
+        var reads = db.LessonReads.Where(r => r.UserId == userId);
+
+        return
+        [
+            new("First lesson", "{ }", "Read a lesson", await reads.AnyAsync()),
+            new("Whole chapter", ";", "Read all lessons of a chapter", await db.Chapters.AnyAsync(c =>
+                c.Lessons.Count > 0 && c.Lessons.All(l => reads.Any(r => r.LessonId == l.Id)))),
+            new("First test", "?", "Finish a test", await finishedTests.AnyAsync()),
+            new("Perfect test", "6/6", "Answer a whole test right",
+                await finishedTests.AnyAsync(s => s.Answers.Count > 0 && s.Answers.All(a => a.IsCorrect))),
+            new("Second chance", LoopMark, "Fix a mistake in practice",
+                await db.ReviewAnswers.AnyAsync(a => a.UserId == userId && a.IsCorrect)),
+            new("Three days", "3", "Reach a 3 day streak", longestStreak >= 3),
+            new("Full week", "7", "Reach a 7 day streak", longestStreak >= 7),
+            new("Hundred answers", "100",
+                answers < 100 ? $"{answers} of 100 questions" : "Answer 100 questions", answers >= 100)
+        ];
     }
 
     private async Task<UserActivity> LoadActivityAsync(ApplicationDbContext db, string userId)
