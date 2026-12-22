@@ -16,6 +16,12 @@
     gap: 16px;
 }
 
+.sections {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
 ul {
     list-style: none;
 }

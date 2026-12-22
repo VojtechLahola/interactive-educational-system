@@ -1,0 +1,20 @@
+<fieldset class="segmented">
+    <legend class="visually-hidden">Theme</legend>
+    @foreach (var (value, label) in themes)
+    {
+        <label>
+            <input type="radio" name="theme" value="@value" checked="@(value == "system")" />
+            <span>@label</span>
+        </label>
+    }
+</fieldset>
+<p class="small muted hint">System follows the setting of your device. The choice is saved in this browser.</p>
+
+@code {
+    private readonly (string Value, string Label)[] themes =
+    [
+        ("system", "System"),
+        ("light", "Light"),
+        ("dark", "Dark")
+    ];
+}

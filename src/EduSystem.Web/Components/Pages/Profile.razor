@@ -26,23 +26,32 @@
     </div>
 
     <div class="columns">
-        <section class="stack half">
-            <h2>Latest results</h2>
-            @if (statistics.Tests.Count > 0)
-            {
-                <ul class="card flush">
-                    @foreach (var test in statistics.Tests.Take(3))
-                    {
-                        <li><span>@test.ChapterTitle</span><strong>@test.Correct of @test.Total correct</strong></li>
-                    }
-                </ul>
-                <div><a class="button soft" href="statistics">See all statistics</a></div>
-            }
-            else
-            {
-                <p class="card">Your results will appear here after your first test.</p>
-            }
-        </section>
+        <div class="half sections">
+            <section class="stack">
+                <h2>Latest results</h2>
+                @if (statistics.Tests.Count > 0)
+                {
+                    <ul class="card flush">
+                        @foreach (var test in statistics.Tests.Take(3))
+                        {
+                            <li><span>@test.ChapterTitle</span><strong>@test.Correct of @test.Total correct</strong></li>
+                        }
+                    </ul>
+                    <div><a class="button soft" href="statistics">See all statistics</a></div>
+                }
+                else
+                {
+                    <p class="card">Your results will appear here after your first test.</p>
+                }
+            </section>
+
+            <section class="stack">
+                <h2>Appearance</h2>
+                <div class="card">
+                    <ThemePicker />
+                </div>
+            </section>
+        </div>
 
         <section class="stack half">
             <h2>Account</h2>
