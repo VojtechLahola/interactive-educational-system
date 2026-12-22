@@ -407,6 +407,482 @@
           "expectedSeconds": 40
         }
       ]
+    },
+    {
+      "slug": "variables",
+      "title": "Variables and types",
+      "summary": "Variables, data types, user input",
+      "lessons": [
+        {
+          "slug": "variables",
+          "title": "Variables",
+          "source": "python-introduction",
+          "quote": "The equal sign (=) is used to assign a value to a variable.",
+          "points": [
+            "Assigning again replaces the old value.",
+            "A variable needs a value first. Using a name without one gives an error.",
+            "One line can assign more variables: a, b = 1, 2. The right side is evaluated before anything is stored."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "apples = 3",
+            "apples = 5",
+            "pears = apples - 3",
+            "apples, pears = pears, apples",
+            "print(apples, pears)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "apples = 3",
+              "output": "",
+              "note": "Create apples and store 3 in it."
+            },
+            {
+              "line": 2,
+              "variables": "apples = 5",
+              "output": "",
+              "note": "Store a new value. The old one is gone."
+            },
+            {
+              "line": 3,
+              "variables": "apples = 5\npears = 2",
+              "output": "",
+              "note": "5 - 3 is 2. Store it in pears."
+            },
+            {
+              "line": 4,
+              "variables": "apples = 2\npears = 5",
+              "output": "",
+              "note": "The right side is evaluated first, so the values swap."
+            },
+            {
+              "line": 5,
+              "variables": "apples = 2\npears = 5",
+              "output": "2 5",
+              "note": "Print both values."
+            }
+          ]
+        },
+        {
+          "slug": "data-types",
+          "title": "Data types",
+          "source": "python-stdtypes",
+          "quote": "Numeric literals containing a decimal point or an exponent sign yield floating-point numbers.",
+          "points": [
+            "Whole numbers have the type int. They have no size limit. Numbers with a decimal point are float.",
+            "str is text. You can use single or double quotes.",
+            "bool has exactly two values, True and False. Both start with a capital letter.",
+            "type tells you the type of a value."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "age = 20",
+            "height = 1.82",
+            "name = \"Ema\"",
+            "is_student = True",
+            "print(type(age))",
+            "print(type(height))"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "age = 20",
+              "output": "",
+              "note": "A whole number, so the type is int."
+            },
+            {
+              "line": 2,
+              "variables": "age = 20\nheight = 1.82",
+              "output": "",
+              "note": "The decimal point makes this a float."
+            },
+            {
+              "line": 3,
+              "variables": "age = 20\nheight = 1.82\nname = \"Ema\"",
+              "output": "",
+              "note": "Text in quotes is a str."
+            },
+            {
+              "line": 4,
+              "variables": "age = 20\nheight = 1.82\nname = \"Ema\"\nis_student = True",
+              "output": "",
+              "note": "A bool is either True or False."
+            },
+            {
+              "line": 5,
+              "variables": "age = 20\nheight = 1.82\nname = \"Ema\"\nis_student = True",
+              "output": "<class 'int'>",
+              "note": "type shows that age is an int."
+            },
+            {
+              "line": 6,
+              "variables": "age = 20\nheight = 1.82\nname = \"Ema\"\nis_student = True",
+              "output": "<class 'int'>\n<class 'float'>",
+              "note": "height is a float."
+            }
+          ]
+        },
+        {
+          "slug": "calculations",
+          "title": "Calculations",
+          "source": "python-introduction",
+          "quote": "Division (/) always returns a float.",
+          "points": [
+            "// is floor division. For integers, its result is an integer.",
+            "% gives the remainder after a division, and ** calculates powers.",
+            "* and / are calculated before + and -. Parentheses change the order."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "a = 7",
+            "b = 2",
+            "print(a / b)",
+            "print(a // b)",
+            "print(a % b)",
+            "print(a ** b)",
+            "print((a + b) * 10)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "a = 7",
+              "output": "",
+              "note": "a starts at 7."
+            },
+            {
+              "line": 2,
+              "variables": "a = 7\nb = 2",
+              "output": "",
+              "note": "b starts at 2."
+            },
+            {
+              "line": 3,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5",
+              "note": "7 divided by 2 is 3.5, a float."
+            },
+            {
+              "line": 4,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5\n3",
+              "note": "2 fits into 7 three times."
+            },
+            {
+              "line": 5,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5\n3\n1",
+              "note": "7 - 3 * 2 leaves a remainder of 1."
+            },
+            {
+              "line": 6,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5\n3\n1\n49",
+              "note": "7 to the power of 2 is 7 * 7."
+            },
+            {
+              "line": 7,
+              "variables": "a = 7\nb = 2",
+              "output": "3.5\n3\n1\n49\n90",
+              "note": "The parentheses come first, then 9 * 10."
+            }
+          ]
+        },
+        {
+          "slug": "values-in-text",
+          "title": "Values in text",
+          "source": "python-inputoutput",
+          "quote": "Formatted string literals (also called f-strings for short) let you include the value of Python expressions inside a string by prefixing the string with f or F and writing expressions as {expression}.",
+          "points": [
+            "Put a variable or a calculation between { and }. Its value replaces the braces.",
+            "A format can follow after a colon. {price:.2f} shows two decimal places.",
+            "The f goes right before the opening quote. Without it, the braces are ordinary text."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "name = \"Ema\"",
+            "price = 4.5",
+            "print(f\"{name} pays {price}\")",
+            "print(f\"Two cost {price * 2}\")",
+            "print(f\"{price:.2f}\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "name = \"Ema\"",
+              "output": "",
+              "note": "Store the name."
+            },
+            {
+              "line": 2,
+              "variables": "name = \"Ema\"\nprice = 4.5",
+              "output": "",
+              "note": "Store the price."
+            },
+            {
+              "line": 3,
+              "variables": "name = \"Ema\"\nprice = 4.5",
+              "output": "Ema pays 4.5",
+              "note": "The values replace {name} and {price}."
+            },
+            {
+              "line": 4,
+              "variables": "name = \"Ema\"\nprice = 4.5",
+              "output": "Ema pays 4.5\nTwo cost 9.0",
+              "note": "4.5 * 2 is calculated first. The result is a float."
+            },
+            {
+              "line": 5,
+              "variables": "name = \"Ema\"\nprice = 4.5",
+              "output": "Ema pays 4.5\nTwo cost 9.0\n4.50",
+              "note": ".2f means two digits after the decimal point."
+            }
+          ]
+        },
+        {
+          "slug": "user-input",
+          "title": "User input",
+          "source": "python-functions",
+          "quote": "The function then reads a line from input, converts it to a string (stripping a trailing newline), and returns that.",
+          "points": [
+            "This is what input does. With a keyboard, the program waits until the user presses Enter.",
+            "The result is always text, a string, even when the user types a number.",
+            "int(text) turns text into a whole number and float(text) into a decimal one. The text must look like a number.",
+            "Text inside the parentheses of input is printed first, on the same line."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "print(\"Your age?\")",
+            "text = input()",
+            "age = int(text)",
+            "print(age + 1)",
+            "print(text + \"1\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "Your age?",
+              "note": "Ask the user a question."
+            },
+            {
+              "line": 2,
+              "variables": "text = \"20\"",
+              "output": "Your age?",
+              "note": "The program waits. Here the user types 20 and presses Enter."
+            },
+            {
+              "line": 3,
+              "variables": "text = \"20\"\nage = 20",
+              "output": "Your age?",
+              "note": "int turns the text into the number 20."
+            },
+            {
+              "line": 4,
+              "variables": "text = \"20\"\nage = 20",
+              "output": "Your age?\n21",
+              "note": "age is a number, so + adds."
+            },
+            {
+              "line": 5,
+              "variables": "text = \"20\"\nage = 20",
+              "output": "Your age?\n21\n201",
+              "note": "text is a string, so + joins."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "python-variables-whole-type",
+          "lesson": "data-types",
+          "text": "Which type stores whole numbers?",
+          "options": [
+            "str",
+            "bool",
+            "int",
+            "float"
+          ],
+          "correctIndex": 2,
+          "explanation": "int stores whole numbers.",
+          "difficulty": -1.8,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "python-variables-reassign",
+          "lesson": "variables",
+          "text": "What does this code print?",
+          "code": "x = 1\nx = 4\nprint(x)",
+          "options": [
+            "4",
+            "1",
+            "5",
+            "14"
+          ],
+          "correctIndex": 0,
+          "explanation": "The second line replaces 1 with 4.",
+          "difficulty": -1.4,
+          "expectedSeconds": 16
+        },
+        {
+          "key": "python-variables-true-value",
+          "lesson": "data-types",
+          "text": "Which of these is a bool value?",
+          "options": [
+            "true",
+            "True",
+            "\"True\"",
+            "TRUE"
+          ],
+          "correctIndex": 1,
+          "explanation": "The two bool values are True and False, with a capital first letter. In quotes it would be text.",
+          "difficulty": -1.0,
+          "expectedSeconds": 16
+        },
+        {
+          "key": "python-variables-order",
+          "lesson": "calculations",
+          "text": "What does this code print?",
+          "code": "print(2 + 3 * 4)",
+          "options": [
+            "20",
+            "24",
+            "9",
+            "14"
+          ],
+          "correctIndex": 3,
+          "explanation": "Multiplication comes before addition, so it is 2 + 12.",
+          "difficulty": -0.7,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "python-variables-input-type",
+          "lesson": "user-input",
+          "text": "The user types 5 and presses Enter. What does input() return?",
+          "options": [
+            "The text \"5\"",
+            "The number 5",
+            "True",
+            "Nothing"
+          ],
+          "correctIndex": 0,
+          "explanation": "input always returns text. You have to convert it to get a number.",
+          "difficulty": -0.4,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "python-variables-missing-f",
+          "lesson": "values-in-text",
+          "text": "What does this code print?",
+          "code": "age = 20\nprint(\"Age: {age}\")",
+          "options": [
+            "Age: 20",
+            "Age: ",
+            "Age: {age}",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "The f before the quote is missing, so the braces are ordinary text.",
+          "difficulty": 0.0,
+          "expectedSeconds": 25
+        },
+        {
+          "key": "python-variables-division",
+          "lesson": "calculations",
+          "text": "What does this code print?",
+          "code": "print(8 / 2)",
+          "options": [
+            "4",
+            "4.5",
+            "0",
+            "4.0"
+          ],
+          "correctIndex": 3,
+          "explanation": "/ always returns a float, even when the result is a whole number.",
+          "difficulty": 0.4,
+          "expectedSeconds": 22
+        },
+        {
+          "key": "python-variables-floor",
+          "lesson": "calculations",
+          "text": "What does this code print?",
+          "code": "print(17 // 5, 17 % 5)",
+          "options": [
+            "3.4 2",
+            "3 2",
+            "3 0.4",
+            "2 3"
+          ],
+          "correctIndex": 1,
+          "explanation": "5 fits into 17 three times, which makes 15. The remainder is 2.",
+          "difficulty": 0.8,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "python-variables-change-type",
+          "lesson": "variables",
+          "text": "What happens with this code?",
+          "code": "x = 5\nx = \"five\"\nprint(x)",
+          "options": [
+            "It prints 5",
+            "It prints five",
+            "It does not run at all",
+            "It stops with an error at line 2"
+          ],
+          "correctIndex": 1,
+          "explanation": "A variable in Python can get a value of another type later.",
+          "difficulty": 1.1,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "python-variables-text-plus-number",
+          "lesson": "user-input",
+          "text": "What happens with this code?",
+          "code": "text = \"5\"\nprint(text + 1)",
+          "options": [
+            "It prints 6",
+            "It prints 51",
+            "It prints 5",
+            "It stops with an error"
+          ],
+          "correctIndex": 3,
+          "explanation": "text is a string and 1 is a number. + cannot combine them until you convert one of them.",
+          "difficulty": 1.4,
+          "expectedSeconds": 32
+        },
+        {
+          "key": "python-variables-swap",
+          "lesson": "variables",
+          "text": "What does this code print?",
+          "code": "a, b = 1, 2\na, b = b, a + b\nprint(a, b)",
+          "options": [
+            "2 4",
+            "2 2",
+            "2 3",
+            "1 3"
+          ],
+          "correctIndex": 2,
+          "explanation": "The right side is evaluated first: b is 2 and a + b is 3. Only then are they stored.",
+          "difficulty": 1.6,
+          "expectedSeconds": 40
+        },
+        {
+          "key": "python-variables-join-or-add",
+          "lesson": "user-input",
+          "text": "What does this code print?",
+          "code": "a = \"2\"\nb = int(a)\nprint(f\"{a + a} {b + b}\")",
+          "options": [
+            "22 4",
+            "4 4",
+            "22 22",
+            "4 22"
+          ],
+          "correctIndex": 0,
+          "explanation": "a is text, so + joins it into 22. b is a number, so + adds it up to 4.",
+          "difficulty": 1.8,
+          "expectedSeconds": 40
+        }
+      ]
     }
   ]
 }

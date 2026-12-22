@@ -247,6 +247,32 @@
     "license": "PSF License Version 2"
   },
   {
+    "key": "python-stdtypes",
+    "kind": "Content",
+    "name": "Python documentation: Built-in types",
+    "usedFor": "Facts about data types and conditions in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "Built-in Types",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/builtins/stdtypes.html",
+    "license": "PSF License Version 2"
+  },
+  {
+    "key": "python-inputoutput",
+    "kind": "Content",
+    "name": "Python documentation: Input and output",
+    "usedFor": "Facts about putting values into text in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "Input and output",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+    "license": "PSF License Version 2"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
