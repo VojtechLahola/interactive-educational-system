@@ -6,4 +6,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/EduSystem.Tests/EduSystem.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/EduSystem.Simulation/EduSystem.Simulation.csproj" />
+  </Folder>
 </Solution>

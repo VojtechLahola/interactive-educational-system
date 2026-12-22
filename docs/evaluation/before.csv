@@ -1,0 +1,121 @@
+scenario,method,tests,error,margin,bias,correlation,share_correct
+"Realistic","Adaptive with time (the app)",1,0.8551,0.0119,0.3144,0.6618,0.7159
+"Realistic","Adaptive with time (the app)",2,0.8831,0.0115,0.4359,0.7405,0.6953
+"Realistic","Adaptive with time (the app)",3,0.8993,0.0116,0.4901,0.7693,0.6758
+"Realistic","Adaptive with time (the app)",4,0.9198,0.0121,0.4955,0.7670,0.6690
+"Realistic","Adaptive with time (the app)",5,0.9013,0.0118,0.4841,0.7772,0.6718
+"Realistic","Adaptive with time (the app)",6,0.9172,0.0118,0.4962,0.7697,0.6645
+"Realistic","Adaptive without time",1,0.9069,0.0132,0.2960,0.5893,0.7156
+"Realistic","Adaptive without time",2,0.9139,0.0125,0.4070,0.6781,0.7000
+"Realistic","Adaptive without time",3,0.9527,0.0130,0.4965,0.7023,0.6798
+"Realistic","Adaptive without time",4,0.9737,0.0137,0.5063,0.7017,0.6702
+"Realistic","Adaptive without time",5,0.9475,0.0129,0.4888,0.7197,0.6760
+"Realistic","Adaptive without time",6,0.9660,0.0130,0.5076,0.7108,0.6686
+"Realistic","Random with time",1,0.9017,0.0125,0.4030,0.6475,0.6302
+"Realistic","Random with time",2,0.9551,0.0121,0.5507,0.7231,0.6155
+"Realistic","Random with time",3,0.9798,0.0121,0.6022,0.7529,0.6159
+"Realistic","Random with time",4,0.9895,0.0125,0.6152,0.7590,0.6106
+"Realistic","Random with time",5,0.9928,0.0122,0.6288,0.7683,0.6054
+"Realistic","Random with time",6,0.9965,0.0122,0.6310,0.7685,0.5895
+"Realistic","Random without time",1,1.0074,0.0146,0.4651,0.5537,0.6302
+"Realistic","Random without time",2,1.0861,0.0145,0.6552,0.6333,0.6155
+"Realistic","Random without time",3,1.1185,0.0143,0.7243,0.6696,0.6159
+"Realistic","Random without time",4,1.1348,0.0146,0.7483,0.6763,0.6106
+"Realistic","Random without time",5,1.1432,0.0144,0.7687,0.6860,0.6054
+"Realistic","Random without time",6,1.1504,0.0144,0.7787,0.6856,0.5895
+"Exact difficulties","Adaptive with time (the app)",1,0.8368,0.0117,0.3222,0.6829,0.7184
+"Exact difficulties","Adaptive with time (the app)",2,0.8751,0.0114,0.4446,0.7550,0.6964
+"Exact difficulties","Adaptive with time (the app)",3,0.8971,0.0115,0.4946,0.7787,0.6767
+"Exact difficulties","Adaptive with time (the app)",4,0.9046,0.0119,0.4936,0.7821,0.6687
+"Exact difficulties","Adaptive with time (the app)",5,0.8986,0.0116,0.4915,0.7868,0.6739
+"Exact difficulties","Adaptive with time (the app)",6,0.9118,0.0116,0.5014,0.7825,0.6654
+"Exact difficulties","Adaptive without time",1,0.8925,0.0131,0.3071,0.6091,0.7182
+"Exact difficulties","Adaptive without time",2,0.9147,0.0126,0.4286,0.6911,0.7025
+"Exact difficulties","Adaptive without time",3,0.9527,0.0128,0.5084,0.7128,0.6798
+"Exact difficulties","Adaptive without time",4,0.9662,0.0135,0.5185,0.7181,0.6705
+"Exact difficulties","Adaptive without time",5,0.9487,0.0129,0.5031,0.7286,0.6774
+"Exact difficulties","Adaptive without time",6,0.9592,0.0127,0.5203,0.7265,0.6694
+"Exact difficulties","Random with time",1,0.8828,0.0123,0.3997,0.6649,0.6310
+"Exact difficulties","Random with time",2,0.9384,0.0117,0.5406,0.7347,0.6155
+"Exact difficulties","Random with time",3,0.9619,0.0120,0.5913,0.7657,0.6154
+"Exact difficulties","Random with time",4,0.9771,0.0121,0.6046,0.7698,0.6105
+"Exact difficulties","Random with time",5,0.9844,0.0119,0.6202,0.7780,0.6055
+"Exact difficulties","Random with time",6,0.9877,0.0121,0.6229,0.7792,0.5898
+"Exact difficulties","Random without time",1,0.9953,0.0145,0.4678,0.5693,0.6310
+"Exact difficulties","Random without time",2,1.0778,0.0142,0.6528,0.6425,0.6155
+"Exact difficulties","Random without time",3,1.1082,0.0143,0.7228,0.6821,0.6154
+"Exact difficulties","Random without time",4,1.1288,0.0143,0.7475,0.6871,0.6105
+"Exact difficulties","Random without time",5,1.1402,0.0142,0.7686,0.6964,0.6055
+"Exact difficulties","Random without time",6,1.1489,0.0143,0.7813,0.6967,0.5898
+"Time says nothing","Adaptive with time (the app)",1,0.9063,0.0132,0.2741,0.5835,0.7169
+"Time says nothing","Adaptive with time (the app)",2,0.9136,0.0127,0.3828,0.6711,0.7017
+"Time says nothing","Adaptive with time (the app)",3,0.9423,0.0131,0.4700,0.7009,0.6819
+"Time says nothing","Adaptive with time (the app)",4,0.9621,0.0137,0.4758,0.7007,0.6725
+"Time says nothing","Adaptive with time (the app)",5,0.9359,0.0129,0.4580,0.7182,0.6779
+"Time says nothing","Adaptive with time (the app)",6,0.9543,0.0129,0.4808,0.7104,0.6706
+"Time says nothing","Adaptive without time",1,0.9069,0.0132,0.2960,0.5893,0.7156
+"Time says nothing","Adaptive without time",2,0.9139,0.0125,0.4070,0.6781,0.7000
+"Time says nothing","Adaptive without time",3,0.9527,0.0130,0.4965,0.7023,0.6798
+"Time says nothing","Adaptive without time",4,0.9737,0.0137,0.5063,0.7017,0.6702
+"Time says nothing","Adaptive without time",5,0.9475,0.0129,0.4888,0.7197,0.6760
+"Time says nothing","Adaptive without time",6,0.9660,0.0130,0.5076,0.7108,0.6686
+"Time says nothing","Random with time",1,1.0049,0.0147,0.4405,0.5461,0.6302
+"Time says nothing","Random with time",2,1.0784,0.0146,0.6265,0.6276,0.6155
+"Time says nothing","Random with time",3,1.1051,0.0144,0.6935,0.6661,0.6159
+"Time says nothing","Random with time",4,1.1205,0.0147,0.7164,0.6729,0.6106
+"Time says nothing","Random with time",5,1.1274,0.0145,0.7374,0.6836,0.6054
+"Time says nothing","Random with time",6,1.1362,0.0145,0.7485,0.6830,0.5895
+"Time says nothing","Random without time",1,1.0074,0.0146,0.4651,0.5537,0.6302
+"Time says nothing","Random without time",2,1.0861,0.0145,0.6552,0.6333,0.6155
+"Time says nothing","Random without time",3,1.1185,0.0143,0.7243,0.6696,0.6159
+"Time says nothing","Random without time",4,1.1348,0.0146,0.7483,0.6763,0.6106
+"Time says nothing","Random without time",5,1.1432,0.0144,0.7687,0.6860,0.6054
+"Time says nothing","Random without time",6,1.1504,0.0144,0.7787,0.6856,0.5895
+"Nobody guesses","Adaptive with time (the app)",1,0.7401,0.0105,-0.0405,0.7311,0.6294
+"Nobody guesses","Adaptive with time (the app)",2,0.7463,0.0099,-0.0223,0.7890,0.6229
+"Nobody guesses","Adaptive with time (the app)",3,0.7385,0.0099,-0.0236,0.8163,0.5970
+"Nobody guesses","Adaptive with time (the app)",4,0.7508,0.0098,-0.0431,0.8193,0.5896
+"Nobody guesses","Adaptive with time (the app)",5,0.7543,0.0099,-0.0286,0.8148,0.6044
+"Nobody guesses","Adaptive with time (the app)",6,0.7516,0.0100,-0.0384,0.8180,0.5879
+"Nobody guesses","Adaptive without time",1,0.7754,0.0111,-0.0793,0.6920,0.6293
+"Nobody guesses","Adaptive without time",2,0.7639,0.0103,-0.0729,0.7555,0.6294
+"Nobody guesses","Adaptive without time",3,0.7561,0.0104,-0.0489,0.7827,0.6024
+"Nobody guesses","Adaptive without time",4,0.7668,0.0102,-0.0669,0.7851,0.5929
+"Nobody guesses","Adaptive without time",5,0.7616,0.0102,-0.0591,0.7832,0.6109
+"Nobody guesses","Adaptive without time",6,0.7607,0.0101,-0.0576,0.7880,0.5951
+"Nobody guesses","Random with time",1,0.7446,0.0104,-0.0172,0.7210,0.5054
+"Nobody guesses","Random with time",2,0.7338,0.0099,-0.0175,0.7907,0.4868
+"Nobody guesses","Random with time",3,0.7399,0.0100,-0.0221,0.8178,0.4875
+"Nobody guesses","Random with time",4,0.7548,0.0100,-0.0332,0.8211,0.4833
+"Nobody guesses","Random with time",5,0.7490,0.0099,-0.0365,0.8277,0.4757
+"Nobody guesses","Random with time",6,0.7548,0.0098,-0.0546,0.8322,0.4551
+"Nobody guesses","Random without time",1,0.7862,0.0111,-0.0143,0.6801,0.5054
+"Nobody guesses","Random without time",2,0.7625,0.0103,-0.0014,0.7571,0.4868
+"Nobody guesses","Random without time",3,0.7631,0.0104,0.0021,0.7868,0.4875
+"Nobody guesses","Random without time",4,0.7761,0.0104,-0.0010,0.7896,0.4833
+"Nobody guesses","Random without time",5,0.7678,0.0103,0.0018,0.7965,0.4757
+"Nobody guesses","Random without time",6,0.7687,0.0101,-0.0100,0.8013,0.4551
+"Students learn","Adaptive with time (the app)",1,0.8551,0.0119,0.3144,0.6618,0.7159
+"Students learn","Adaptive with time (the app)",2,0.8488,0.0111,0.3620,0.7396,0.7182
+"Students learn","Adaptive with time (the app)",3,0.8442,0.0111,0.3814,0.7700,0.7171
+"Students learn","Adaptive with time (the app)",4,0.8565,0.0113,0.3746,0.7696,0.7289
+"Students learn","Adaptive with time (the app)",5,0.8549,0.0111,0.3712,0.7754,0.7449
+"Students learn","Adaptive with time (the app)",6,0.8480,0.0109,0.3734,0.7850,0.7507
+"Students learn","Adaptive without time",1,0.9069,0.0132,0.2960,0.5893,0.7156
+"Students learn","Adaptive without time",2,0.8731,0.0120,0.3148,0.6812,0.7233
+"Students learn","Adaptive without time",3,0.8698,0.0120,0.3403,0.7125,0.7215
+"Students learn","Adaptive without time",4,0.8761,0.0122,0.3260,0.7183,0.7326
+"Students learn","Adaptive without time",5,0.8543,0.0115,0.2959,0.7353,0.7511
+"Students learn","Adaptive without time",6,0.8365,0.0113,0.2827,0.7498,0.7577
+"Students learn","Random with time",1,0.9017,0.0125,0.4030,0.6475,0.6302
+"Students learn","Random with time",2,0.9095,0.0117,0.4691,0.7240,0.6403
+"Students learn","Random with time",3,0.9039,0.0115,0.4782,0.7561,0.6660
+"Students learn","Random with time",4,0.9005,0.0112,0.4757,0.7630,0.6874
+"Students learn","Random with time",5,0.8877,0.0109,0.4663,0.7729,0.7050
+"Students learn","Random with time",6,0.8772,0.0109,0.4641,0.7819,0.7179
+"Students learn","Random without time",1,1.0074,0.0146,0.4651,0.5537,0.6302
+"Students learn","Random without time",2,1.0227,0.0138,0.5536,0.6371,0.6403
+"Students learn","Random without time",3,1.0039,0.0135,0.5562,0.6796,0.6660
+"Students learn","Random without time",4,0.9855,0.0129,0.5386,0.6920,0.6874
+"Students learn","Random without time",5,0.9545,0.0124,0.5070,0.7082,0.7050
+"Students learn","Random without time",6,0.9269,0.0122,0.4857,0.7229,0.7179
