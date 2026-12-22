@@ -125,6 +125,58 @@ namespace EduSystem.Web.Data.Migrations
                     b.ToTable("Courses");
                 });
 
+            modelBuilder.Entity("EduSystem.Core.Model.Exam", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Exams");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.ExamAnswer", b =>
+                {
+                    b.Property<int>("ExamId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("AnsweredAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SelectedIndex")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ExamId", "QuestionId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("ExamAnswers");
+                });
+
             modelBuilder.Entity("EduSystem.Core.Model.Lesson", b =>
                 {
                     b.Property<int>("Id")
@@ -444,6 +496,9 @@ namespace EduSystem.Web.Data.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsTeacher")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("INTEGER");
 
@@ -645,6 +700,40 @@ namespace EduSystem.Web.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Course");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.Exam", b =>
+                {
+                    b.HasOne("EduSystem.Core.Model.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduSystem.Web.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.ExamAnswer", b =>
+                {
+                    b.HasOne("EduSystem.Core.Model.Exam", null)
+                        .WithMany("Answers")
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduSystem.Core.Model.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
                 });
 
             modelBuilder.Entity("EduSystem.Core.Model.Lesson", b =>
@@ -880,6 +969,11 @@ namespace EduSystem.Web.Data.Migrations
             modelBuilder.Entity("EduSystem.Core.Model.Course", b =>
                 {
                     b.Navigation("Chapters");
+                });
+
+            modelBuilder.Entity("EduSystem.Core.Model.Exam", b =>
+                {
+                    b.Navigation("Answers");
                 });
 
             modelBuilder.Entity("EduSystem.Core.Model.TestSession", b =>

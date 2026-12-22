@@ -19,6 +19,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<LessonNote> LessonNotes => Set<LessonNote>();
     public DbSet<ReviewItem> ReviewItems => Set<ReviewItem>();
     public DbSet<ReviewAnswer> ReviewAnswers => Set<ReviewAnswer>();
+    public DbSet<Exam> Exams => Set<Exam>();
+    public DbSet<ExamAnswer> ExamAnswers => Set<ExamAnswer>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -73,5 +75,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             answer.HasIndex(a => new { a.UserId, a.AnsweredAt });
             answer.HasOne<ApplicationUser>().WithMany().HasForeignKey(a => a.UserId);
         });
+
+        builder.Entity<Exam>().HasOne<ApplicationUser>().WithMany().HasForeignKey(e => e.UserId);
+        builder.Entity<ExamAnswer>().HasKey(a => new { a.ExamId, a.QuestionId });
     }
 }
