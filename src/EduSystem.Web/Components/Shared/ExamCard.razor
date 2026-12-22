@@ -1,0 +1,70 @@
+@using System.Globalization
+@using EduSystem.Core.Exams
+@using EduSystem.Core.Model
+@using EduSystem.Web.Services
+@inject ExamService Exams
+@inject TimeProvider Time
+
+<section class="card row spread">
+    <div class="text">
+        <h3>Final exam</h3>
+        <p class="muted">@Description</p>
+    </div>
+    @switch (overview.Status)
+    {
+        case ExamStatus.Locked:
+            <strong>@overview.FinishedChapters of @overview.ChapterCount finished</strong>
+            break;
+        case ExamStatus.Ready:
+            <a class="button" href="@ExamUrl">Open the exam</a>
+            break;
+        case ExamStatus.InProgress:
+            <a class="button" href="@ExamUrl">Continue the exam</a>
+            break;
+        case ExamStatus.Failed:
+            <a class="button soft" href="@ExamUrl">See the result</a>
+            break;
+        case ExamStatus.Passed:
+            <div class="row">
+                <a class="button soft" href="@ExamUrl">See the result</a>
+                <a class="button" href="certificate/@overview.Latest!.Id">See my certificate</a>
+            </div>
+            break;
+    }
+</section>
+
+@code {
+    private ExamOverview overview = default!;
+
+    [Parameter, EditorRequired] public string CourseSlug { get; set; } = "";
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private string ExamUrl => $"learn/{CourseSlug}/exam";
+
+    private string Description => overview switch
+    {
+        { Status: ExamStatus.Locked } => "Finish all chapters to open the exam.",
+        { Status: ExamStatus.InProgress, Latest: { } exam } =>
+            $"Your exam is running. {MinutesLeft(exam)} left.",
+        { Status: ExamStatus.Failed, Latest: { } exam } =>
+            $"{ScoreText(ExamScore.Calculate(exam))}, not passed yet. You can try again tomorrow, {DateText(ExamRules.NextAttempt(exam.FinishedAt!.Value))}.",
+        { Status: ExamStatus.Passed, Latest: { } exam } => $"Passed with {ScoreText(ExamScore.Calculate(exam))}.",
+        _ => $"{ExamRules.QuestionCount} questions from all chapters in {ExamRules.Minutes} minutes."
+    };
+
+    protected override async Task OnInitializedAsync() =>
+        overview = await Exams.GetOverviewAsync(await Authentication.GetUserIdAsync(), CourseSlug);
+
+    private string MinutesLeft(Exam exam)
+    {
+        var left = ExamRules.Deadline(exam.StartedAt) - Time.GetUtcNow().UtcDateTime;
+        var minutes = (int)Math.Ceiling(left.TotalMinutes);
+        return minutes == 1 ? "1 minute" : $"{minutes} minutes";
+    }
+
+    private static string ScoreText(ExamScore score) => $"{score.Correct} of {score.Total} correct";
+
+    private static string DateText(DateOnly date) => date.ToString("d MMMM", CultureInfo.InvariantCulture);
+}
