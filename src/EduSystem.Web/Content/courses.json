@@ -9,7 +9,318 @@
       {
         "slug": "basics",
         "title": "Basics",
-        "summary": "Output, syntax, comments"
+        "summary": "Output, syntax, comments",
+        "lessons": [
+          {
+            "slug": "print-text",
+            "title": "Print text",
+            "source": "microsoft-console",
+            "quote": "Writes the specified string value, followed by the current line terminator, to the standard output stream.",
+            "points": [
+              "This is what Console.WriteLine does. The standard output stream is normally the console window.",
+              "Console.Write does the same without the line terminator, so the next text continues on the same line.",
+              "WriteLine with empty parentheses only ends the line."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "Console.WriteLine(\"Hello!\");",
+              "Console.Write(\"I am \");",
+              "Console.Write(\"learning \");",
+              "Console.WriteLine(\"C#.\");",
+              "Console.WriteLine(\"Bye!\");"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "",
+                "output": "Hello!",
+                "note": "Print Hello! and move to a new line."
+              },
+              {
+                "line": 2,
+                "variables": "",
+                "output": "Hello!\nI am ",
+                "note": "Write prints the text and stays on the same line."
+              },
+              {
+                "line": 3,
+                "variables": "",
+                "output": "Hello!\nI am learning ",
+                "note": "The next text continues right after it."
+              },
+              {
+                "line": 4,
+                "variables": "",
+                "output": "Hello!\nI am learning C#.",
+                "note": "Finish the sentence. WriteLine then ends the line."
+              },
+              {
+                "line": 5,
+                "variables": "",
+                "output": "Hello!\nI am learning C#.\nBye!",
+                "note": "Bye! is printed on its own line."
+              }
+            ]
+          },
+          {
+            "slug": "syntax",
+            "title": "Syntax",
+            "source": "microsoft-overview",
+            "quote": "Like C and C++, semicolons (;) define the end of statements. C# identifiers are case-sensitive.",
+            "points": [
+              "Case-sensitive means that Console and console are two different names.",
+              "Braces, { and }, group statements that belong together.",
+              "The semicolon ends a statement, not the end of the line. One line can hold more statements."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "Console.Write(\"one \");",
+              "Console.Write(\"two \");",
+              "{",
+              "    Console.Write(\"three \");",
+              "}",
+              "Console.Write(\"four \"); Console.Write(\"five\");"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "",
+                "output": "one ",
+                "note": "The program starts with the first statement."
+              },
+              {
+                "line": 2,
+                "variables": "",
+                "output": "one two ",
+                "note": "Statements run in order, from top to bottom."
+              },
+              {
+                "line": 4,
+                "variables": "",
+                "output": "one two three ",
+                "note": "The braces group statements. This one runs in its turn."
+              },
+              {
+                "line": 6,
+                "variables": "",
+                "output": "one two three four five",
+                "note": "This line holds two statements, each with its own semicolon."
+              }
+            ]
+          },
+          {
+            "slug": "comments",
+            "title": "Comments",
+            "source": "microsoft-comments",
+            "quote": "Single line comments start with // and end at the end of that line of code. Multiline comments start with /* and end with */.",
+            "points": [
+              "You add comments to explain your code. They are not run.",
+              "A single line comment can appear after code on the same line.",
+              "More code can follow a multiline comment, even on the same line."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "// Greet the user",
+              "Console.Write(\"Hi \");",
+              "Console.Write(\"Ema\"); // a name",
+              "/* The next line",
+              "   is switched off */",
+              "// Console.Write(\"!\");"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "",
+                "output": "",
+                "note": "A comment. The program skips it."
+              },
+              {
+                "line": 2,
+                "variables": "",
+                "output": "Hi ",
+                "note": "Print Hi."
+              },
+              {
+                "line": 3,
+                "variables": "",
+                "output": "Hi Ema",
+                "note": "Print Ema. The rest of the line is a comment."
+              },
+              {
+                "line": 4,
+                "variables": "",
+                "output": "Hi Ema",
+                "note": "This comment starts here and ends with */ on the next line."
+              },
+              {
+                "line": 6,
+                "variables": "",
+                "output": "Hi Ema",
+                "note": "This code is inside a comment, so it does not run."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "key": "csharp-basics-ends-statement",
+            "lesson": "syntax",
+            "text": "Which character ends a statement in C#?",
+            "options": [
+              "A colon :",
+              "A semicolon ;",
+              "A full stop .",
+              "A comma ,"
+            ],
+            "correctIndex": 1,
+            "explanation": "A semicolon defines the end of a statement.",
+            "difficulty": -1.8,
+            "expectedSeconds": 12
+          },
+          {
+            "key": "csharp-basics-comment-start",
+            "lesson": "comments",
+            "text": "How does a single line comment start?",
+            "options": [
+              "//",
+              "#",
+              "--",
+              "**"
+            ],
+            "correctIndex": 0,
+            "explanation": "A single line comment starts with // and ends at the end of the line.",
+            "difficulty": -1.5,
+            "expectedSeconds": 12
+          },
+          {
+            "key": "csharp-basics-write-twice",
+            "lesson": "print-text",
+            "text": "What does this code print?",
+            "code": "Console.Write(\"A\");\nConsole.Write(\"B\");",
+            "options": [
+              "A and B on two lines",
+              "Only A",
+              "AB on one line",
+              "Only B"
+            ],
+            "correctIndex": 2,
+            "explanation": "Write does not end the line, so B continues right after A.",
+            "difficulty": -1.0,
+            "expectedSeconds": 18
+          },
+          {
+            "key": "csharp-basics-writeline-write",
+            "lesson": "print-text",
+            "text": "How many lines of text does this code print?",
+            "code": "Console.WriteLine(\"A\");\nConsole.Write(\"B\");\nConsole.Write(\"C\");",
+            "options": [
+              "1",
+              "3",
+              "0",
+              "2"
+            ],
+            "correctIndex": 3,
+            "explanation": "WriteLine ends the first line after A. B and C share the second line.",
+            "difficulty": -0.5,
+            "expectedSeconds": 22
+          },
+          {
+            "key": "csharp-basics-commented-code",
+            "lesson": "comments",
+            "text": "What does this code print?",
+            "code": "Console.Write(\"A\");\n// Console.Write(\"B\");\nConsole.Write(\"C\");",
+            "options": [
+              "ABC",
+              "AC",
+              "A",
+              "C"
+            ],
+            "correctIndex": 1,
+            "explanation": "The second line is a comment, so it does not run.",
+            "difficulty": -0.2,
+            "expectedSeconds": 20
+          },
+          {
+            "key": "csharp-basics-two-on-line",
+            "lesson": "syntax",
+            "text": "What happens with this code?",
+            "code": "Console.Write(\"A\"); Console.Write(\"B\");",
+            "options": [
+              "It prints AB",
+              "It prints only A",
+              "It prints only B",
+              "It does not compile"
+            ],
+            "correctIndex": 0,
+            "explanation": "One line can hold two statements when each ends with a semicolon.",
+            "difficulty": 0.2,
+            "expectedSeconds": 22
+          },
+          {
+            "key": "csharp-basics-case",
+            "lesson": "syntax",
+            "text": "What happens with this code?",
+            "code": "console.WriteLine(\"Hi\");",
+            "options": [
+              "It prints Hi",
+              "It prints nothing",
+              "It does not compile",
+              "It prints hi"
+            ],
+            "correctIndex": 2,
+            "explanation": "C# is case-sensitive. The class is called Console, so the compiler does not know console.",
+            "difficulty": 0.5,
+            "expectedSeconds": 25
+          },
+          {
+            "key": "csharp-basics-inline-comment",
+            "lesson": "comments",
+            "text": "What does this code print?",
+            "code": "Console.Write(\"A\"); /* Console.Write(\"B\"); */ Console.Write(\"C\");",
+            "options": [
+              "A",
+              "ABC",
+              "C",
+              "AC"
+            ],
+            "correctIndex": 3,
+            "explanation": "The comment ends with */, so the code after it runs again.",
+            "difficulty": 0.9,
+            "expectedSeconds": 28
+          },
+          {
+            "key": "csharp-basics-slashes-in-text",
+            "lesson": "comments",
+            "text": "What does this code print?",
+            "code": "Console.Write(\"A // B\"); // C",
+            "options": [
+              "A",
+              "A // B",
+              "A // B // C",
+              "It does not compile"
+            ],
+            "correctIndex": 1,
+            "explanation": "Inside quotation marks, // is ordinary text. The comment starts after the semicolon.",
+            "difficulty": 1.3,
+            "expectedSeconds": 32
+          },
+          {
+            "key": "csharp-basics-empty-writeline",
+            "lesson": "print-text",
+            "text": "What does this code print?",
+            "code": "Console.Write(\"A\");\nConsole.WriteLine();\nConsole.Write(\"B\");",
+            "options": [
+              "A and B on two lines",
+              "AB on one line",
+              "A and B with an empty line between them",
+              "It does not compile"
+            ],
+            "correctIndex": 0,
+            "explanation": "A is still on the first line. WriteLine() only ends that line, so B starts the next one.",
+            "difficulty": 1.6,
+            "expectedSeconds": 35
+          }
+        ]
       },
       {
         "slug": "variables",

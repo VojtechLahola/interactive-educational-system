@@ -26,6 +26,45 @@
     "license": "CC BY 4.0"
   },
   {
+    "key": "microsoft-console",
+    "kind": "Content",
+    "name": "Microsoft Learn: Console class",
+    "usedFor": "Facts about printing text and reading input in the Basics and Variables chapters.",
+    "author": "MICROSOFT",
+    "title": "Console Class (System)",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.console",
+    "license": "CC BY 4.0"
+  },
+  {
+    "key": "microsoft-overview",
+    "kind": "Content",
+    "name": "Microsoft Learn: A tour of C#",
+    "usedFor": "Facts about statements and syntax in the Basics chapter.",
+    "author": "MICROSOFT",
+    "title": "Overview: A tour of C#",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/overview",
+    "license": "CC BY 4.0"
+  },
+  {
+    "key": "microsoft-comments",
+    "kind": "Content",
+    "name": "Microsoft Learn: Comments",
+    "usedFor": "Facts about comments in the Basics chapter.",
+    "author": "MICROSOFT",
+    "title": "Comments: // and /* */",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/comments",
+    "license": "CC BY 4.0"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
