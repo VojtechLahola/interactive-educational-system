@@ -1,0 +1,30 @@
+<main class="frame">
+    <div class="top">
+        <h1>@Title</h1>
+        <a class="close" href="@CloseUrl">Close</a>
+    </div>
+    @if (Total > 0)
+    {
+        <div class="progress" aria-hidden="true">
+            @for (var i = 0; i < Total; i++)
+            {
+                <span class="@BarClass(i)"></span>
+            }
+        </div>
+    }
+    @ChildContent
+</main>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string CloseUrl { get; set; } = "";
+    [Parameter] public int Total { get; set; }
+    [Parameter] public IReadOnlyList<bool> Answers { get; set; } = [];
+    [Parameter] public bool IsWaiting { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string BarClass(int index) =>
+        index < Answers.Count ? (Answers[index] ? "good" : "bad")
+        : index == Answers.Count && IsWaiting ? "current"
+        : "";
+}

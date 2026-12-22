@@ -93,7 +93,7 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
         await using var db = await dbFactory.CreateDbContextAsync();
         return await db.TestSessions
             .AsNoTracking()
-            .Include(s => s.Answers.OrderBy(a => a.Id)).ThenInclude(a => a.Question!.Lesson)
+            .Include(s => s.Answers.OrderBy(a => a.Id)).ThenInclude(a => a.Question!.Lesson!.Source)
             .SingleAsync(s => s.Id == sessionId && s.UserId == userId);
     }
 

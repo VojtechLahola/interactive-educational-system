@@ -1,0 +1,32 @@
+@using EduSystem.Core.Model
+
+<section class="result">
+    <h2>@Answers.Count(a => a.IsCorrect) of @Answers.Count correct</h2>
+    <div class="tiles">@Tiles</div>
+    <ul class="card flush">
+        @foreach (var (question, isCorrect) in Answers)
+        {
+            <li>
+                <span class="mark @(isCorrect ? "good" : "bad")" role="img" aria-label="@(isCorrect ? "Correct" : "Wrong")">@(isCorrect ? "✓" : "✕")</span>
+                <div>
+                    <strong>@question.Lesson!.Title: @question.Text</strong>
+                    <p class="muted">@(isCorrect ? "You answered" : "Correct answer"): @question.Options[question.CorrectIndex]</p>
+                </div>
+            </li>
+        }
+    </ul>
+    <div class="row">@Buttons</div>
+    <div class="small">
+        <p>Questions are based on:</p>
+        @foreach (var source in Answers.Select(a => a.Question.Lesson!.Source!).DistinctBy(s => s.Id))
+        {
+            <p><Citation Source="source" /></p>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<(Question Question, bool IsCorrect)> Answers { get; set; } = [];
+    [Parameter] public RenderFragment? Tiles { get; set; }
+    [Parameter] public RenderFragment? Buttons { get; set; }
+}

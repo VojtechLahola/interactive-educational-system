@@ -1,30 +1,17 @@
 @using EduSystem.Core.Adaptive
 @using EduSystem.Core.Model
 
-<section class="result">
-    <h2>@Session.Answers.Count(a => a.IsCorrect) of @Session.Answers.Count correct</h2>
-    <div class="tiles">
+<ResultSummary Answers="Session.Answers.ConvertAll(a => (a.Question!, a.IsCorrect))">
+    <Tiles>
         <StatTile Label="Your level now" Value="@($"{AdaptiveEngine.ToPercent(Session.LevelAfter)} of 100")" />
         <StatTile Label="Average answer time" Value="@($"{Session.Answers.Average(a => a.Seconds):0} s")" />
-    </div>
-    <ul class="card flush">
-        @foreach (var answer in Session.Answers)
-        {
-            <li>
-                <span class="mark @(answer.IsCorrect ? "good" : "bad")" role="img" aria-label="@(answer.IsCorrect ? "Correct" : "Wrong")">@(answer.IsCorrect ? "✓" : "✕")</span>
-                <div>
-                    <strong>@answer.Question!.Lesson!.Title: @answer.Question.Text</strong>
-                    <p class="muted">@(answer.IsCorrect ? "You answered" : "Correct answer"): @answer.Question.Options[answer.Question.CorrectIndex]</p>
-                </div>
-            </li>
-        }
-    </ul>
-    <div class="row">
+    </Tiles>
+    <Buttons>
         <a class="button" href="learn">Done</a>
         <button type="button" class="button soft" @onclick="OnRestart">Try again</button>
         <a class="button soft" href="statistics">See my statistics</a>
-    </div>
-</section>
+    </Buttons>
+</ResultSummary>
 
 @code {
     [Parameter, EditorRequired] public TestSession Session { get; set; } = default!;

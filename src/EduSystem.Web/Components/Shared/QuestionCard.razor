@@ -1,0 +1,79 @@
+@using EduSystem.Core.Model
+
+<section class="question">
+    <div>
+        <p class="count">@Count</p>
+        <h2 tabindex="-1" @ref="heading">@Question.Text</h2>
+    </div>
+    @if (Question.Code is not null)
+    {
+        <pre tabindex="0"><code>@Question.Code</code></pre>
+    }
+    <div class="options" role="group" aria-label="Answers">
+        @for (var i = 0; i < Question.Options.Count; i++)
+        {
+            var index = i;
+            <button type="button" class="option @OptionClass(index)" disabled="@(!RendererInfo.IsInteractive || IsAnswered)" @onclick="() => OnAnswer.InvokeAsync(index)">
+                <span class="mark" aria-hidden="true">@OptionMark(index)</span>
+                <span class="text">@Question.Options[index]</span>
+                <strong>@OptionLabel(index)</strong>
+            </button>
+        }
+    </div>
+    <div class="feedback" aria-live="polite">
+        @if (IsAnswered)
+        {
+            <div class="why">
+                <strong class="@(IsCorrect ? "good" : "bad")">@(IsCorrect ? "Correct" : "Wrong")</strong>
+                <p>@Question.Explanation <span class="muted">@Hint</span></p>
+            </div>
+            <button type="button" class="button" @onclick="OnNext">@NextText</button>
+        }
+    </div>
+</section>
+
+@code {
+    private int? shownId;
+    private bool shouldFocusHeading;
+    private ElementReference heading;
+
+    [Parameter, EditorRequired] public Question Question { get; set; } = default!;
+    [Parameter, EditorRequired] public string Count { get; set; } = "";
+    [Parameter] public int? SelectedIndex { get; set; }
+    [Parameter] public string Hint { get; set; } = "";
+    [Parameter] public string NextText { get; set; } = "Next question";
+    [Parameter] public EventCallback<int> OnAnswer { get; set; }
+    [Parameter] public EventCallback OnNext { get; set; }
+
+    private bool IsAnswered => SelectedIndex is not null;
+    private bool IsCorrect => SelectedIndex == Question.CorrectIndex;
+
+    protected override void OnParametersSet()
+    {
+        shouldFocusHeading |= shownId is not null && shownId != Question.Id;
+        shownId = Question.Id;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (shouldFocusHeading)
+        {
+            shouldFocusHeading = false;
+            await heading.FocusAsync();
+        }
+    }
+
+    private bool IsCorrectOption(int index) => IsAnswered && index == Question.CorrectIndex;
+    private bool IsWrongOption(int index) => !IsCorrect && index == SelectedIndex;
+
+    private string OptionClass(int index) =>
+        IsCorrectOption(index) ? "good" : IsWrongOption(index) ? "bad" : IsAnswered ? "faded" : "";
+
+    private string OptionMark(int index) =>
+        IsCorrectOption(index) ? "✓" : IsWrongOption(index) ? "✕" : ((char)('A' + index)).ToString();
+
+    private string OptionLabel(int index) =>
+        IsCorrectOption(index) ? (IsCorrect ? "Correct" : "Correct answer")
+        : IsWrongOption(index) ? "Wrong"
+        : "";
+}

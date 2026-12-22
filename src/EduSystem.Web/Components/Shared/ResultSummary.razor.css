@@ -55,3 +55,7 @@ li strong {
 .bad {
     background: var(--red);
 }
+
+.small p + p {
+    margin-top: 8px;
+}
