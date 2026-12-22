@@ -12,6 +12,7 @@ Bachelor's thesis project: *Interactive Educational System in C# with Knowledge 
 - Adaptive tests that follow your level, and practice that brings back the questions you got wrong
 - A code editor that runs JavaScript safely in the browser
 - Reading progress, private notes and search over all lessons (Ctrl+K)
+- Final exam for every course, with a certificate to print
 - Statistics, daily streak, activity calendar and achievements
 - Light and dark appearance
 
