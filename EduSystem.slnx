@@ -3,4 +3,7 @@
     <Project Path="src/EduSystem.Core/EduSystem.Core.csproj" />
     <Project Path="src/EduSystem.Web/EduSystem.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EduSystem.Tests/EduSystem.Tests.csproj" />
+  </Folder>
 </Solution>
