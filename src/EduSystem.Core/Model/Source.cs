@@ -7,7 +7,6 @@ public enum SourceKind
     Method
 }
 
-/// <summary>A cited source of lesson content, design inspiration or a method used in the app.</summary>
 public class Source
 {
     public int Id { get; set; }
@@ -15,7 +14,6 @@ public class Source
     public SourceKind Kind { get; set; }
     public required string Name { get; set; }
 
-    /// <summary>What the app took from the source.</summary>
     public required string UsedFor { get; set; }
     public required string Author { get; set; }
     public required string Title { get; set; }

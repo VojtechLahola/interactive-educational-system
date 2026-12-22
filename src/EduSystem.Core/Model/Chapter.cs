@@ -1,6 +1,5 @@
 namespace EduSystem.Core.Model;
 
-/// <summary>A group of lessons that ends with one test.</summary>
 public class Chapter
 {
     public int Id { get; set; }

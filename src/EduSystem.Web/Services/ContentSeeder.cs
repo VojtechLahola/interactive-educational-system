@@ -6,10 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EduSystem.Web.Services;
 
-/// <summary>
-/// Copies courses, lessons, questions and sources from the JSON files in the Content folder to the
-/// database. Existing rows are updated in place, so the content can change without losing results.
-/// </summary>
 public class ContentSeeder(ApplicationDbContext db)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)

@@ -3,16 +3,10 @@ using EduSystem.Core.Model;
 
 namespace EduSystem.Simulation;
 
-/// <summary>Average results of one method after a number of tests.</summary>
-/// <param name="Error">Typical distance between the estimated and the real level (root mean square error).</param>
-/// <param name="Margin">The error is within this distance with 95% confidence.</param>
-/// <param name="Bias">Average of estimated minus real level. Above 0 means that levels are too high.</param>
 public record Result(int Tests, double Error, double Margin, double Bias, double Correlation, double ShareCorrect);
 
-/// <summary>Sends students through one test in every chapter, with the same rules as the app.</summary>
 public class Simulator(IReadOnlyList<List<Question>> chapters, int questionsPerTest)
 {
-    /// <summary>Level estimates of all students after each test, together with the shares of correct answers.</summary>
     public record Run(double[][] Levels, double[] ShareCorrect);
 
     public List<SimulatedStudent> CreateStudents(Scenario scenario, int count, int seed)

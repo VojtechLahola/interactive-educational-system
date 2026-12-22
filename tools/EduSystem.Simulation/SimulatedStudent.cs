@@ -2,10 +2,6 @@ using EduSystem.Core.Model;
 
 namespace EduSystem.Simulation;
 
-/// <summary>
-/// A student with known real levels. The reaction to every question is decided in advance, so all
-/// methods are compared on the same students giving the same answers.
-/// </summary>
 public class SimulatedStudent
 {
     private readonly Dictionary<int, (bool IsCorrect, double Seconds)> reactions = [];
@@ -29,12 +25,10 @@ public class SimulatedStudent
         }
     }
 
-    /// <summary>The real level in each chapter.</summary>
     public double[] RealLevels { get; }
 
     public (bool IsCorrect, double Seconds) Answer(Question question) => reactions[question.Id];
 
-    /// <summary>A random number from the normal distribution with mean 0 and deviation 1 (Box-Muller).</summary>
     public static double NextNormal(Random random) =>
         Math.Sqrt(-2 * Math.Log(1 - random.NextDouble())) * Math.Cos(2 * Math.PI * random.NextDouble());
 }

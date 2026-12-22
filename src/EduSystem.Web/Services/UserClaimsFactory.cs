@@ -5,7 +5,6 @@ using Microsoft.Extensions.Options;
 
 namespace EduSystem.Web.Services;
 
-/// <summary>Adds the display name to the sign in cookie, so the header does not have to load it.</summary>
 public class UserClaimsFactory(UserManager<ApplicationUser> userManager, IOptions<IdentityOptions> options)
     : UserClaimsPrincipalFactory<ApplicationUser>(userManager, options)
 {

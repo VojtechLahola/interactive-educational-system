@@ -17,16 +17,13 @@ public class Lesson
 
     public List<string> CodeLines { get; set; } = [];
 
-    /// <summary>True when the example comes from the source, false when it was written for this app.</summary>
     public bool IsCodeFromSource { get; set; }
     public List<CodeStep> Steps { get; set; } = [];
     public int Order { get; set; }
 }
 
-/// <summary>One step of walking through a code example.</summary>
 public class CodeStep
 {
-    /// <summary>Line that runs in this step, counted from 1.</summary>
     public int Line { get; set; }
     public string Variables { get; set; } = "";
     public string Output { get; set; } = "";

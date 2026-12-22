@@ -5,12 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EduSystem.Web.Services;
 
-/// <summary>Runs chapter tests: picks questions, checks answers and keeps the user's level up to date.</summary>
 public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, TimeProvider time)
 {
     public const int QuestionsPerTest = 6;
 
-    /// <summary>Returns the user's unfinished test of the chapter, or starts a new one.</summary>
     public async Task<TestSession> StartAsync(string userId, int chapterId)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
@@ -39,7 +37,6 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
         return session;
     }
 
-    /// <summary>The next question for the user's level, or null when the test is finished.</summary>
     public async Task<Question?> GetNextQuestionAsync(string userId, int sessionId)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
@@ -86,7 +83,6 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
         return answer;
     }
 
-    /// <summary>The session with its answers and questions, in the order they were answered.</summary>
     public async Task<TestSession> GetResultAsync(string userId, int sessionId)
     {
         await using var db = await dbFactory.CreateDbContextAsync();

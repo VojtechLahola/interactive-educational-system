@@ -1,6 +1,5 @@
 @using System.Globalization
 
-@* Levels from the oldest test to the newest one, drawn as a line. *@
 <svg viewBox="0 0 @Width 326" role="img" aria-label="@Description">
     @foreach (var value in new[] { 0, 25, 50, 75, 100 })
     {
@@ -28,8 +27,6 @@
     private const int Width = 660;
 
     [Parameter, EditorRequired] public List<int> Levels { get; set; } = [];
-
-    /// <summary>Number of the first test shown, when older ones are left out.</summary>
     [Parameter] public int FirstNumber { get; set; } = 1;
 
     private string Description => $"Level after each test, from the oldest: {string.Join(", ", Levels)}.";

@@ -5,13 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EduSystem.Web.Services;
 
-/// <summary>Results of one user in one course.</summary>
-/// <param name="Level">Current level from 0 to 100.</param>
-/// <param name="Tests">Finished tests, the newest first.</param>
-/// <param name="Topics">Lessons with at least one answered question, the best first.</param>
 public record UserStatistics(int Level, List<TestSummary> Tests, List<TopicSummary> Topics)
 {
-    /// <summary>The topic to practise again, or null when nothing stands out.</summary>
     public TopicSummary? WeakestTopic => Topics.LastOrDefault(t => t.IsWeak);
 }
 
@@ -30,7 +25,6 @@ public record TopicSummary(string Title, string ChapterTitle, string ChapterSlug
 
 public class StatisticsService(IDbContextFactory<ApplicationDbContext> dbFactory)
 {
-    /// <summary>Only the newest answers count for a topic, so old mistakes fade away.</summary>
     private const int AnswersPerTopic = 10;
 
     public async Task<UserStatistics> GetAsync(string userId, string courseSlug)

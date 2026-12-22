@@ -6,11 +6,9 @@ namespace EduSystem.Web.Services;
 
 public enum ChapterStatus
 {
-    /// <summary>The chapter has no lessons yet.</summary>
     Planned,
     Open,
 
-    /// <summary>The first chapter the user has not finished.</summary>
     Current,
     Finished
 }
@@ -19,7 +17,6 @@ public record ChapterProgress(Chapter Chapter, ChapterStatus Status);
 
 public class CourseService(IDbContextFactory<ApplicationDbContext> dbFactory)
 {
-    /// <summary>Share of correct answers needed to finish a chapter.</summary>
     public const double PassingShare = 0.6;
 
     public async Task<List<Course>> GetCoursesAsync()
@@ -28,7 +25,6 @@ public class CourseService(IDbContextFactory<ApplicationDbContext> dbFactory)
         return await db.Courses.AsNoTracking().OrderBy(c => c.Order).ToListAsync();
     }
 
-    /// <summary>Chapters of a course with their lessons and the user's progress.</summary>
     public async Task<List<ChapterProgress>> GetChaptersAsync(string courseSlug, string userId)
     {
         await using var db = await dbFactory.CreateDbContextAsync();

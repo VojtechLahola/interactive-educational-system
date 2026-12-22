@@ -1,16 +1,8 @@
 namespace EduSystem.Simulation;
 
-/// <summary>Assumptions about how the simulated students behave.</summary>
-/// <param name="GuessChance">Chance that a student who does not know the answer guesses it.</param>
-/// <param name="DifficultyError">
-/// How far the real difficulty of a question is from the difficulty in the content files (standard deviation).
-/// </param>
-/// <param name="SpeedEffect">How much faster students answer questions that are easy for them, 0 is not at all.</param>
-/// <param name="Learning">How much the real level rises between two chapters.</param>
 public record Scenario(
     string Name, double GuessChance = 0.25, double DifficultyError = 0.5, double SpeedEffect = 0.3, double Learning = 0)
 {
-    /// <summary>Random spread of answer times.</summary>
     public const double TimeSpread = 0.4;
 
     public static readonly Scenario[] All =
@@ -23,7 +15,6 @@ public record Scenario(
     ];
 }
 
-/// <summary>One way of running the tests.</summary>
 public record Method(string Name, bool IsAdaptive, bool UsesTime)
 {
     public static readonly Method[] All =
