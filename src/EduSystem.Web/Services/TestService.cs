@@ -1,5 +1,6 @@
 using EduSystem.Core.Adaptive;
 using EduSystem.Core.Model;
+using EduSystem.Core.Practice;
 using EduSystem.Web.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -72,6 +73,10 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
         };
         session.Answers.Add(answer);
         session.LevelAfter = answer.LevelAfter;
+        if (!isCorrect)
+        {
+            await PlanReviewAsync(db, userId, question.Id, answer.AnsweredAt);
+        }
 
         if (await SelectNextAsync(db, session) is null)
         {
@@ -121,6 +126,19 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
             session.LevelAfter,
             questions.Where(q => !answered.Contains(q.Id)),
             previousTest?.ToHashSet());
+    }
+
+    private static async Task PlanReviewAsync(ApplicationDbContext db, string userId, int questionId, DateTime now)
+    {
+        var item = await db.ReviewItems.FindAsync(userId, questionId);
+        if (item is null)
+        {
+            item = new ReviewItem { UserId = userId, QuestionId = questionId };
+            db.ReviewItems.Add(item);
+        }
+
+        item.Box = LeitnerBoxes.FirstBox;
+        item.DueAt = LeitnerBoxes.DueAt(item.Box, now);
     }
 
     private static async Task SaveLevelAsync(ApplicationDbContext db, TestSession session)
