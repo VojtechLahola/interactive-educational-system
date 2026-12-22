@@ -17,14 +17,16 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
             .Where(s => s.UserId == userId && s.ChapterId == chapterId && s.FinishedAt == null)
             .OrderByDescending(s => s.Id)
             .FirstOrDefaultAsync();
-        if (unfinished is not null)
-        {
-            return unfinished;
-        }
-
         var courseId = await db.Chapters.Where(c => c.Id == chapterId).Select(c => c.CourseId).SingleAsync();
         var skill = await db.UserSkills.FindAsync(userId, courseId);
         var level = skill?.Level ?? 0;
+        if (unfinished is not null)
+        {
+            MoveStart(unfinished, level);
+            await db.SaveChangesAsync();
+            return unfinished;
+        }
+
         var session = new TestSession
         {
             UserId = userId,
@@ -152,6 +154,14 @@ public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, Time
             db.UserSkills.Add(skill);
         }
 
+        MoveStart(session, skill.Level);
         skill.Level = session.LevelAfter;
+    }
+
+    // Another chapter can change the level while this test waits, so only the difference counts.
+    private static void MoveStart(TestSession session, double level)
+    {
+        session.LevelAfter += level - session.LevelBefore;
+        session.LevelBefore = level;
     }
 }

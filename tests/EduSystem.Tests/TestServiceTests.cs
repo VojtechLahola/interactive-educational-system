@@ -15,8 +15,7 @@ public sealed class TestServiceTests : IAsyncLifetime
     {
         database = await TestDatabase.CreateAsync();
         service = new TestService(database, TimeProvider.System);
-        await using var db = database.CreateDbContext();
-        chapterId = await db.Chapters.Where(c => c.Course!.Slug == "csharp" && c.Slug == "loops").Select(c => c.Id).SingleAsync();
+        chapterId = await GetChapterIdAsync("loops");
     }
 
     public Task DisposeAsync()
@@ -86,6 +85,35 @@ public sealed class TestServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Unfinished_test_keeps_the_level_gained_in_another_chapter()
+    {
+        var waiting = await service.StartAsync(TestDatabase.UserId, chapterId);
+        await AnswerAsync(waiting, isCorrect: true);
+        var gained = (await service.GetResultAsync(TestDatabase.UserId, waiting.Id)).LevelAfter;
+
+        var other = await TakeTestAsync(isCorrect: true, await GetChapterIdAsync("basics"));
+        var resumed = await service.StartAsync(TestDatabase.UserId, chapterId);
+
+        Assert.Equal(waiting.Id, resumed.Id);
+        Assert.Equal(other.LevelAfter, resumed.LevelBefore, 5);
+        Assert.Equal(other.LevelAfter + gained, resumed.LevelAfter, 5);
+    }
+
+    [Fact]
+    public async Task Tests_open_at_the_same_time_both_change_the_level()
+    {
+        var first = await service.StartAsync(TestDatabase.UserId, chapterId);
+        var other = await TakeTestAsync(isCorrect: true, await GetChapterIdAsync("basics"));
+        while (await service.GetNextQuestionAsync(TestDatabase.UserId, first.Id) is not null)
+        {
+            await AnswerAsync(first, isCorrect: true);
+        }
+
+        await using var db = database.CreateDbContext();
+        Assert.True((await db.UserSkills.SingleAsync()).Level > other.LevelAfter);
+    }
+
+    [Fact]
     public async Task Same_question_cannot_be_answered_twice()
     {
         var session = await service.StartAsync(TestDatabase.UserId, chapterId);
@@ -117,9 +145,18 @@ public sealed class TestServiceTests : IAsyncLifetime
         Assert.Equal(expected, chapters.Single(c => c.Chapter.Id == chapterId).Status);
     }
 
-    private async Task<TestSession> TakeTestAsync(bool isCorrect)
+    private async Task<int> GetChapterIdAsync(string slug)
     {
-        var session = await service.StartAsync(TestDatabase.UserId, chapterId);
+        await using var db = database.CreateDbContext();
+        return await db.Chapters
+            .Where(c => c.Course!.Slug == "csharp" && c.Slug == slug)
+            .Select(c => c.Id)
+            .SingleAsync();
+    }
+
+    private async Task<TestSession> TakeTestAsync(bool isCorrect, int? otherChapterId = null)
+    {
+        var session = await service.StartAsync(TestDatabase.UserId, otherChapterId ?? chapterId);
         for (var i = 0; i < TestService.QuestionsPerTest; i++)
         {
             await AnswerAsync(session, isCorrect);
