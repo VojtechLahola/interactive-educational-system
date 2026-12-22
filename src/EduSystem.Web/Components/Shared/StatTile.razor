@@ -1,0 +1,9 @@
+<div class="card">
+    <p class="muted">@Label</p>
+    <p class="value">@Value</p>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+}

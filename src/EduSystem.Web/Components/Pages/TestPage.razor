@@ -1,0 +1,190 @@
+@page "/learn/{CourseSlug}/{ChapterSlug}/test"
+@layout FocusLayout
+@rendermode InteractiveServer
+@inject CourseService Courses
+@inject TestService Tests
+@inject NavigationManager Navigation
+@inject TimeProvider Time
+
+@if (chapter is not null)
+{
+    <PageTitle>@chapter.Title test</PageTitle>
+
+    <main class="test">
+        <div class="top">
+            <h1>@chapter.Title test</h1>
+            <a class="close" href="learn/@CourseSlug/@ChapterSlug/@chapter.Lessons[0].Slug">Close</a>
+        </div>
+        <div class="progress" aria-hidden="true">
+            @for (var i = 0; i < TestService.QuestionsPerTest; i++)
+            {
+                <span class="@BarClass(i)"></span>
+            }
+        </div>
+
+        @if (result is not null)
+        {
+            <TestResult Session="result" OnRestart="StartAsync" />
+        }
+        else if (question is not null)
+        {
+            <section class="question">
+                <div>
+                    <p class="count">Question @Number of @TestService.QuestionsPerTest</p>
+                    <h2 tabindex="-1" @ref="heading">@question.Text</h2>
+                </div>
+                @if (question.Code is not null)
+                {
+                    <pre tabindex="0"><code>@question.Code</code></pre>
+                }
+                <div class="options" role="group" aria-label="Answers">
+                    @for (var i = 0; i < question.Options.Count; i++)
+                    {
+                        var index = i;
+                        <button type="button" class="option @OptionClass(index)" disabled="@(!RendererInfo.IsInteractive || answer is not null)" @onclick="() => AnswerAsync(index)">
+                            <span class="mark" aria-hidden="true">@OptionMark(index)</span>
+                            <span class="text">@question.Options[index]</span>
+                            <strong>@OptionLabel(index)</strong>
+                        </button>
+                    }
+                </div>
+                <div class="feedback" aria-live="polite">
+                    @if (answer is not null)
+                    {
+                        <div class="why">
+                            <strong class="@(answer.IsCorrect ? "good" : "bad")">@(answer.IsCorrect ? "Correct" : "Wrong")</strong>
+                            <p>@question.Explanation <span class="muted">@hint</span></p>
+                        </div>
+                        <button type="button" class="button" @onclick="NextAsync">@(nextQuestion is null ? "See my result" : "Next question")</button>
+                    }
+                </div>
+            </section>
+        }
+
+        <p class="small">Questions are based on: <Citation Source="chapter.Lessons[0].Source!" /></p>
+    </main>
+}
+
+@code {
+    private string userId = "";
+    private Chapter? chapter;
+    private TestSession session = default!;
+    private TestSession? result;
+    private Question? question, nextQuestion;
+    private Answer? answer;
+    private List<bool> answers = [];
+    private int selectedIndex;
+    private string hint = "";
+    private long shownAt;
+    private bool isBusy, shouldFocusHeading;
+    private ElementReference heading;
+
+    [Parameter] public string CourseSlug { get; set; } = "";
+    [Parameter] public string ChapterSlug { get; set; } = "";
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private int Number => answers.Count + (answer is null ? 1 : 0);
+
+    protected override async Task OnInitializedAsync()
+    {
+        userId = await Authentication.GetUserIdAsync();
+        var found = await Courses.GetChapterAsync(CourseSlug, ChapterSlug);
+        if (found is null || found.Lessons.Count == 0)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        chapter = found;
+        await StartAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (shouldFocusHeading)
+        {
+            shouldFocusHeading = false;
+            await heading.FocusAsync();
+        }
+    }
+
+    private async Task StartAsync()
+    {
+        session = await Tests.StartAsync(userId, chapter!.Id);
+        var saved = await Tests.GetResultAsync(userId, session.Id);
+        answers = saved.Answers.ConvertAll(a => a.IsCorrect);
+        result = null;
+        Show(await Tests.GetNextQuestionAsync(userId, session.Id));
+    }
+
+    private void Show(Question? next)
+    {
+        question = next;
+        nextQuestion = null;
+        answer = null;
+        shownAt = Time.GetTimestamp();
+    }
+
+    private async Task AnswerAsync(int index)
+    {
+        // Ignores a second click that arrives while the first one is being saved.
+        if (isBusy || answer is not null)
+        {
+            return;
+        }
+
+        isBusy = true;
+        try
+        {
+            var duration = Time.GetElapsedTime(shownAt);
+            selectedIndex = index;
+            var saved = await Tests.SubmitAnswerAsync(userId, session.Id, question!.Id, index, duration);
+            nextQuestion = await Tests.GetNextQuestionAsync(userId, session.Id);
+            hint = nextQuestion?.Difficulty.CompareTo(question.Difficulty) switch
+            {
+                > 0 => "The next question is a bit harder.",
+                < 0 => "The next question is a bit easier.",
+                _ => ""
+            };
+            answers.Add(saved.IsCorrect);
+            answer = saved;
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task NextAsync()
+    {
+        if (nextQuestion is null)
+        {
+            result = await Tests.GetResultAsync(userId, session.Id);
+            return;
+        }
+
+        Show(nextQuestion);
+        shouldFocusHeading = true;
+    }
+
+    private string BarClass(int index) =>
+        index < answers.Count ? (answers[index] ? "good" : "bad")
+        : index == answers.Count && answer is null ? "current"
+        : "";
+
+    private bool IsCorrectOption(int index) => answer is not null && index == question!.CorrectIndex;
+    private bool IsWrongOption(int index) => answer is { IsCorrect: false } && index == selectedIndex;
+
+    private string OptionClass(int index) =>
+        IsCorrectOption(index) ? "good" : IsWrongOption(index) ? "bad" : answer is null ? "" : "faded";
+
+    private string OptionMark(int index) =>
+        IsCorrectOption(index) ? "✓" : IsWrongOption(index) ? "✕" : ((char)('A' + index)).ToString();
+
+    private string OptionLabel(int index) =>
+        IsCorrectOption(index) ? (answer!.IsCorrect ? "Correct" : "Correct answer")
+        : IsWrongOption(index) ? "Wrong"
+        : "";
+}
