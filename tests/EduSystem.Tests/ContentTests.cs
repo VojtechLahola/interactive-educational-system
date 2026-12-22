@@ -50,6 +50,7 @@ public class ContentTests
     [Theory]
     [InlineData("csharp")]
     [InlineData("python")]
+    [InlineData("javascript")]
     public async Task Every_chapter_of_an_available_course_has_enough_lessons_and_questions(string slug)
     {
         using var database = await TestDatabase.CreateAsync();
