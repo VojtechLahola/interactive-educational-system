@@ -883,6 +883,412 @@
           "expectedSeconds": 40
         }
       ]
+    },
+    {
+      "slug": "decisions",
+      "title": "Decisions",
+      "summary": "If and else, elif, conditions, match",
+      "lessons": [
+        {
+          "slug": "if-and-else",
+          "title": "If and else",
+          "source": "python-compound",
+          "quote": "If all expressions are false, the suite of the else clause, if present, is executed.",
+          "points": [
+            "A suite is a block of code. The one after if runs when the condition is true.",
+            "Each if and else line ends with a colon.",
+            "else is optional. Without it, nothing happens when the condition is false."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "age = 15",
+            "if age >= 18:",
+            "    print(\"adult\")",
+            "else:",
+            "    print(\"child\")",
+            "print(\"done\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "age = 15",
+              "output": "",
+              "note": "age starts at 15."
+            },
+            {
+              "line": 2,
+              "variables": "age = 15",
+              "output": "",
+              "note": "15 >= 18 is false, so the first block is skipped."
+            },
+            {
+              "line": 5,
+              "variables": "age = 15",
+              "output": "child",
+              "note": "The else block runs instead. Print child."
+            },
+            {
+              "line": 6,
+              "variables": "age = 15",
+              "output": "child\ndone",
+              "note": "This line is outside both blocks, so it always runs."
+            }
+          ]
+        },
+        {
+          "slug": "elif",
+          "title": "Elif",
+          "source": "python-compound",
+          "quote": "It selects exactly one of the suites by evaluating the expressions one by one until one is found to be true",
+          "points": [
+            "elif adds another condition. You can use as many as you need.",
+            "After the first true condition, the rest is not even checked. Order matters.",
+            "A final else handles every remaining case."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "score = 82",
+            "if score >= 90:",
+            "    print(\"A\")",
+            "elif score >= 80:",
+            "    print(\"B\")",
+            "elif score >= 70:",
+            "    print(\"C\")",
+            "else:",
+            "    print(\"F\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "score = 82",
+              "output": "",
+              "note": "score starts at 82."
+            },
+            {
+              "line": 2,
+              "variables": "score = 82",
+              "output": "",
+              "note": "82 >= 90 is false, so go to the next condition."
+            },
+            {
+              "line": 4,
+              "variables": "score = 82",
+              "output": "",
+              "note": "82 >= 80 is true, so this block runs."
+            },
+            {
+              "line": 5,
+              "variables": "score = 82",
+              "output": "B",
+              "note": "Print B. The rest is skipped, even though 82 >= 70 is also true."
+            }
+          ]
+        },
+        {
+          "slug": "conditions",
+          "title": "Conditions",
+          "source": "python-stdtypes",
+          "quote": "Any object can be tested for truth value, for use in an if or while condition or as operand of the Boolean operations below.",
+          "points": [
+            "Compare with ==, !=, <, <=, > and >=. You can also chain them: 0 < x < 10.",
+            "The Boolean operations are and, or and not. With and, both sides must be true. With or, one is enough.",
+            "Zero, None and empty text or lists count as false. Most other values count as true.",
+            "and and or skip the second side when the first one already decides."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "age = 20",
+            "name = \"\"",
+            "print(18 <= age < 65)",
+            "print(age > 30 or age == 20)",
+            "if not name:",
+            "    print(\"no name\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "age = 20",
+              "output": "",
+              "note": "age starts at 20."
+            },
+            {
+              "line": 2,
+              "variables": "age = 20\nname = \"\"",
+              "output": "",
+              "note": "name is an empty text."
+            },
+            {
+              "line": 3,
+              "variables": "age = 20\nname = \"\"",
+              "output": "True",
+              "note": "20 is at least 18 and less than 65."
+            },
+            {
+              "line": 4,
+              "variables": "age = 20\nname = \"\"",
+              "output": "True\nTrue",
+              "note": "The first part is false but the second one is true. One is enough for or."
+            },
+            {
+              "line": 5,
+              "variables": "age = 20\nname = \"\"",
+              "output": "True\nTrue",
+              "note": "Empty text counts as false, and not turns it into true."
+            },
+            {
+              "line": 6,
+              "variables": "age = 20\nname = \"\"",
+              "output": "True\nTrue\nno name",
+              "note": "So this block runs."
+            }
+          ]
+        },
+        {
+          "slug": "match",
+          "title": "Match",
+          "source": "python-controlflow",
+          "quote": "A match statement takes an expression and compares its value to successive patterns given as one or more case blocks.",
+          "points": [
+            "Only the first pattern that matches runs. You do not need a break.",
+            "Join several values in one case with |, which means or.",
+            "case _ matches everything, so put it last. If no case matches, nothing runs."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "day = \"Sun\"",
+            "match day:",
+            "    case \"Fri\":",
+            "        print(\"almost\")",
+            "    case \"Sat\" | \"Sun\":",
+            "        print(\"weekend\")",
+            "    case _:",
+            "        print(\"workday\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "day = \"Sun\"",
+              "output": "",
+              "note": "day is Sun."
+            },
+            {
+              "line": 2,
+              "variables": "day = \"Sun\"",
+              "output": "",
+              "note": "Compare day with the cases."
+            },
+            {
+              "line": 3,
+              "variables": "day = \"Sun\"",
+              "output": "",
+              "note": "Sun is not Fri, so try the next case."
+            },
+            {
+              "line": 5,
+              "variables": "day = \"Sun\"",
+              "output": "",
+              "note": "Sun is one of the two values, so this case matches."
+            },
+            {
+              "line": 6,
+              "variables": "day = \"Sun\"",
+              "output": "weekend",
+              "note": "Print weekend. The last case is not tried."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "python-decisions-colon",
+          "lesson": "if-and-else",
+          "text": "Which character ends the line with the if condition?",
+          "options": [
+            "A semicolon ;",
+            "A brace {",
+            "A comma ,",
+            "A colon :"
+          ],
+          "correctIndex": 3,
+          "explanation": "Every if, elif and else line ends with a colon.",
+          "difficulty": -1.8,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "python-decisions-else-runs",
+          "lesson": "if-and-else",
+          "text": "When does an else block run?",
+          "options": [
+            "When the condition is true",
+            "When the condition is false",
+            "Always, after the if block",
+            "Never on its own"
+          ],
+          "correctIndex": 1,
+          "explanation": "The else block holds the code for the case when the condition is false.",
+          "difficulty": -1.4,
+          "expectedSeconds": 15
+        },
+        {
+          "key": "python-decisions-not-greater",
+          "lesson": "if-and-else",
+          "text": "What does this code print?",
+          "code": "x = 5\nif x > 5:\n    print(\"A\")\nelse:\n    print(\"B\")",
+          "options": [
+            "B",
+            "A",
+            "A and B on two lines",
+            "Nothing"
+          ],
+          "correctIndex": 0,
+          "explanation": "5 > 5 is false, so the else block runs.",
+          "difficulty": -0.9,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "python-decisions-equal",
+          "lesson": "conditions",
+          "text": "Which condition is true when x is 3?",
+          "options": [
+            "x != 3",
+            "x > 3",
+            "x == 3",
+            "not x"
+          ],
+          "correctIndex": 2,
+          "explanation": "== compares two values. A single = would assign a value.",
+          "difficulty": -0.5,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "python-decisions-first-wins",
+          "lesson": "elif",
+          "text": "What does this code print?",
+          "code": "score = 95\nif score >= 70:\n    print(\"C\")\nelif score >= 90:\n    print(\"A\")\nelse:\n    print(\"F\")",
+          "options": [
+            "A",
+            "C",
+            "C and A on two lines",
+            "F"
+          ],
+          "correctIndex": 1,
+          "explanation": "The first true condition wins. 95 >= 70 is already true, so the rest is skipped.",
+          "difficulty": -0.1,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "python-decisions-default-case",
+          "lesson": "match",
+          "text": "What does this code print?",
+          "code": "n = 5\nmatch n:\n    case 1 | 2:\n        print(\"low\")\n    case _:\n        print(\"other\")",
+          "options": [
+            "low",
+            "low and other on two lines",
+            "Nothing",
+            "other"
+          ],
+          "correctIndex": 3,
+          "explanation": "5 is neither 1 nor 2, and case _ matches everything else.",
+          "difficulty": 0.2,
+          "expectedSeconds": 26
+        },
+        {
+          "key": "python-decisions-and-or",
+          "lesson": "conditions",
+          "text": "What does this code print?",
+          "code": "x = 7\nprint(x > 5 and x < 6)",
+          "options": [
+            "True",
+            "7",
+            "False",
+            "Nothing"
+          ],
+          "correctIndex": 2,
+          "explanation": "x > 5 is true but x < 6 is false. and needs both.",
+          "difficulty": 0.5,
+          "expectedSeconds": 26
+        },
+        {
+          "key": "python-decisions-no-case",
+          "lesson": "match",
+          "text": "What does this code print?",
+          "code": "color = \"red\"\nmatch color:\n    case \"green\":\n        print(\"go\")\n    case \"Red\":\n        print(\"stop\")\nprint(\"end\")",
+          "options": [
+            "end",
+            "stop and end on two lines",
+            "go and end on two lines",
+            "It stops with an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "\"red\" and \"Red\" are different texts, so no case matches and match prints nothing.",
+          "difficulty": 0.7,
+          "expectedSeconds": 36
+        },
+        {
+          "key": "python-decisions-two-ifs",
+          "lesson": "if-and-else",
+          "text": "What does this code print?",
+          "code": "x = 10\nif x > 5:\n    print(\"A\", end=\"\")\nif x > 8:\n    print(\"B\", end=\"\")\nelse:\n    print(\"C\", end=\"\")",
+          "options": [
+            "AB",
+            "A",
+            "B",
+            "AC"
+          ],
+          "correctIndex": 0,
+          "explanation": "These are two separate if statements. Both conditions are true, so both print.",
+          "difficulty": 0.9,
+          "expectedSeconds": 38
+        },
+        {
+          "key": "python-decisions-empty-text",
+          "lesson": "conditions",
+          "text": "What does this code print?",
+          "code": "name = \"\"\nif name:\n    print(\"A\")\nelse:\n    print(\"B\")",
+          "options": [
+            "A",
+            "Nothing",
+            "B",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "Empty text counts as false, so the else block runs.",
+          "difficulty": 1.2,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "python-decisions-chain",
+          "lesson": "conditions",
+          "text": "What does this code print?",
+          "code": "x = 10\nprint(0 < x < 10)",
+          "options": [
+            "True",
+            "10",
+            "It stops with an error",
+            "False"
+          ],
+          "correctIndex": 3,
+          "explanation": "The chain means 0 < x and x < 10. The second part is false, because 10 is not less than 10.",
+          "difficulty": 1.5,
+          "expectedSeconds": 34
+        },
+        {
+          "key": "python-decisions-or-value",
+          "lesson": "conditions",
+          "text": "What does this code print?",
+          "code": "day = \"Mon\"\nif day == \"Sat\" or \"Sun\":\n    print(\"weekend\")\nelse:\n    print(\"workday\")",
+          "options": [
+            "workday",
+            "weekend",
+            "Nothing",
+            "It stops with an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "or joins two conditions here: day == \"Sat\" and \"Sun\" alone. The text \"Sun\" is not empty, so it always counts as true.",
+          "difficulty": 1.8,
+          "expectedSeconds": 48
+        }
+      ]
     }
   ]
 }

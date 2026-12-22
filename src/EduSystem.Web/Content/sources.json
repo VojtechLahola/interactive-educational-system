@@ -273,6 +273,32 @@
     "license": "PSF License Version 2"
   },
   {
+    "key": "python-compound",
+    "kind": "Content",
+    "name": "Python documentation: Compound statements",
+    "usedFor": "Facts about if, elif, else and while in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "Compound statements",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/reference/compound_stmts.html",
+    "license": "PSF License Version 2"
+  },
+  {
+    "key": "python-controlflow",
+    "kind": "Content",
+    "name": "Python documentation: More control flow tools",
+    "usedFor": "Facts about match, for, range, break and functions in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "More Control Flow Tools",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+    "license": "PSF License Version 2"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
