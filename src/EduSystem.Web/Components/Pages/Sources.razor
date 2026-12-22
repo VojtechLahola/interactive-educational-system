@@ -1,0 +1,42 @@
+@page "/sources"
+@inject CourseService Courses
+
+<PageTitle>Sources and inspiration</PageTitle>
+
+<main class="page">
+    <div class="stack">
+        <h1>Sources and inspiration</h1>
+        <p class="lead">Where the lessons come from, and which websites inspired the design.</p>
+    </div>
+    @foreach (var (kind, title) in sections)
+    {
+        <section class="stack">
+            <h2>@title</h2>
+            <ul class="card flush">
+                @foreach (var source in sources.Where(s => s.Kind == kind))
+                {
+                    <li>
+                        <div>
+                            <h3>@source.Name</h3>
+                            <p>@source.UsedFor</p>
+                        </div>
+                        <p><Citation Source="source" /></p>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</main>
+
+@code {
+    private readonly (SourceKind, string)[] sections =
+    [
+        (SourceKind.Content, "Learning content"),
+        (SourceKind.Design, "Design inspiration"),
+        (SourceKind.Method, "Adaptive test")
+    ];
+
+    private List<Source> sources = [];
+
+    protected override async Task OnInitializedAsync() => sources = await Courses.GetSourcesAsync();
+}
