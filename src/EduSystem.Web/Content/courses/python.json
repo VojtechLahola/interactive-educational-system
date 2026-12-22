@@ -2341,6 +2341,545 @@
           "expectedSeconds": 42
         }
       ]
+    },
+    {
+      "slug": "classes",
+      "title": "Classes",
+      "summary": "Objects, methods, inheritance",
+      "lessons": [
+        {
+          "slug": "classes-and-objects",
+          "title": "Classes and objects",
+          "source": "python-classes",
+          "quote": "Class instantiation uses function notation.",
+          "points": [
+            "Write the class name with parentheses, such as Dog(). It creates a new object, an instance of the class.",
+            "Data in an object are called attributes. You read and change them with a dot.",
+            "You do not have to declare an attribute. It appears when you first assign a value to it.",
+            "Each object has its own data."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Dog:",
+            "    pass",
+            "",
+            "first = Dog()",
+            "second = Dog()",
+            "first.name = \"Rex\"",
+            "second.name = \"Bak\"",
+            "first.name = \"Max\"",
+            "print(first.name, second.name)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Define the class. pass means that it has nothing inside."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "",
+              "note": "Create an object."
+            },
+            {
+              "line": 5,
+              "variables": "",
+              "output": "",
+              "note": "Create another one."
+            },
+            {
+              "line": 6,
+              "variables": "first.name = \"Rex\"",
+              "output": "",
+              "note": "The first assignment creates the attribute name."
+            },
+            {
+              "line": 7,
+              "variables": "first.name = \"Rex\"\nsecond.name = \"Bak\"",
+              "output": "",
+              "note": "The second object gets its own name."
+            },
+            {
+              "line": 8,
+              "variables": "first.name = \"Max\"\nsecond.name = \"Bak\"",
+              "output": "",
+              "note": "Change the first object only."
+            },
+            {
+              "line": 9,
+              "variables": "first.name = \"Max\"\nsecond.name = \"Bak\"",
+              "output": "Max Bak",
+              "note": "The second object did not change."
+            }
+          ]
+        },
+        {
+          "slug": "init",
+          "title": "The __init__ method",
+          "source": "python-classes",
+          "quote": "When a class defines an __init__() method, class instantiation automatically invokes __init__() for the newly created class instance.",
+          "points": [
+            "Use it to give every new object its first values.",
+            "The values in the parentheses after the class name go to __init__.",
+            "The first parameter, self, is the new object. You do not pass it yourself."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Book:",
+            "    def __init__(self, title, pages):",
+            "        self.title = title",
+            "        self.pages = pages",
+            "",
+            "book = Book(\"Notes\", 120)",
+            "print(book.title, book.pages)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Define the class. No book exists yet."
+            },
+            {
+              "line": 6,
+              "variables": "",
+              "output": "",
+              "note": "Create a book. Python calls __init__ with the two values."
+            },
+            {
+              "line": 2,
+              "variables": "title = \"Notes\"\npages = 120",
+              "output": "",
+              "note": "The values go to the parameters after self."
+            },
+            {
+              "line": 3,
+              "variables": "self.title = \"Notes\"",
+              "output": "",
+              "note": "Save the title in the new object."
+            },
+            {
+              "line": 4,
+              "variables": "self.title = \"Notes\"\nself.pages = 120",
+              "output": "",
+              "note": "Save the number of pages."
+            },
+            {
+              "line": 7,
+              "variables": "book.title = \"Notes\"\nbook.pages = 120",
+              "output": "Notes 120",
+              "note": "The object is ready to use."
+            }
+          ]
+        },
+        {
+          "slug": "methods",
+          "title": "Methods",
+          "source": "python-classes",
+          "quote": "A method is a function that \"belongs to\" an object.",
+          "points": [
+            "You call a method with a dot after the object: counter.add().",
+            "The first parameter is the object before the dot. Its usual name is self.",
+            "Inside a method, you always write self. to reach the data or another method of the object."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Counter:",
+            "    def __init__(self):",
+            "        self.count = 0",
+            "    def add(self, amount):",
+            "        self.count = self.count + amount",
+            "",
+            "counter = Counter()",
+            "counter.add(5)",
+            "counter.add(2)",
+            "print(counter.count)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Define a class with two methods."
+            },
+            {
+              "line": 7,
+              "variables": "",
+              "output": "",
+              "note": "Create a counter."
+            },
+            {
+              "line": 3,
+              "variables": "self.count = 0",
+              "output": "",
+              "note": "__init__ sets count to 0."
+            },
+            {
+              "line": 8,
+              "variables": "counter.count = 0",
+              "output": "",
+              "note": "Call add. The counter becomes self and 5 becomes amount."
+            },
+            {
+              "line": 5,
+              "variables": "self.count = 5\namount = 5",
+              "output": "",
+              "note": "0 + 5 is 5."
+            },
+            {
+              "line": 9,
+              "variables": "counter.count = 5",
+              "output": "",
+              "note": "Call add again with 2."
+            },
+            {
+              "line": 5,
+              "variables": "self.count = 7\namount = 2",
+              "output": "",
+              "note": "5 + 2 is 7."
+            },
+            {
+              "line": 10,
+              "variables": "counter.count = 7",
+              "output": "7",
+              "note": "The object remembers its count."
+            }
+          ]
+        },
+        {
+          "slug": "class-variables",
+          "title": "Class variables",
+          "source": "python-classes",
+          "quote": "Generally speaking, instance variables are for data unique to each instance and class variables are for attributes and methods shared by all instances of the class",
+          "points": [
+            "A class variable is assigned directly in the class. An instance variable is assigned with self.",
+            "If an object has its own attribute with the same name, that one is used first.",
+            "Do not put a list in a class variable if each object needs its own. Create it in __init__."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Dog:",
+            "    legs = 4",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "rex = Dog(\"Rex\")",
+            "bella = Dog(\"Bella\")",
+            "rex.legs = 3",
+            "print(rex.name, rex.legs)",
+            "print(bella.name, bella.legs)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Define the class. legs is shared, name is not."
+            },
+            {
+              "line": 6,
+              "variables": "rex.name = \"Rex\"\nrex.legs = 4",
+              "output": "",
+              "note": "Rex has its own name and the shared legs."
+            },
+            {
+              "line": 7,
+              "variables": "bella.name = \"Bella\"\nbella.legs = 4",
+              "output": "",
+              "note": "Bella has another name and the same shared legs."
+            },
+            {
+              "line": 8,
+              "variables": "rex.legs = 3\nbella.legs = 4",
+              "output": "",
+              "note": "This gives Rex an attribute of its own. The class does not change."
+            },
+            {
+              "line": 9,
+              "variables": "rex.legs = 3\nbella.legs = 4",
+              "output": "Rex 3",
+              "note": "Rex's own value is used first."
+            },
+            {
+              "line": 10,
+              "variables": "rex.legs = 3\nbella.legs = 4",
+              "output": "Rex 3\nBella 4",
+              "note": "Bella has no value of its own, so the class gives 4."
+            }
+          ]
+        },
+        {
+          "slug": "inheritance",
+          "title": "Inheritance",
+          "source": "python-classes",
+          "quote": "Derived classes may override methods of their base classes.",
+          "points": [
+            "class Dog(Animal) means that Dog is derived from Animal. Animal is the base class.",
+            "If an attribute or method is not found in the class, Python looks in the base class.",
+            "To override a method, define it again in the derived class.",
+            "isinstance(dog, Animal) is True for an object of a derived class too."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "class Animal:",
+            "    def eat(self):",
+            "        print(\"eats\")",
+            "    def speak(self):",
+            "        print(\"...\")",
+            "",
+            "class Dog(Animal):",
+            "    def speak(self):",
+            "        print(\"woof\")",
+            "",
+            "dog = Dog()",
+            "dog.eat()",
+            "dog.speak()",
+            "print(isinstance(dog, Animal))"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Define the base class."
+            },
+            {
+              "line": 7,
+              "variables": "",
+              "output": "",
+              "note": "Dog is derived from Animal."
+            },
+            {
+              "line": 11,
+              "variables": "",
+              "output": "",
+              "note": "Create a dog."
+            },
+            {
+              "line": 12,
+              "variables": "",
+              "output": "",
+              "note": "Dog has no eat of its own, so Python looks in Animal."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "eats",
+              "note": "Run the inherited method."
+            },
+            {
+              "line": 13,
+              "variables": "",
+              "output": "eats",
+              "note": "Now call speak."
+            },
+            {
+              "line": 9,
+              "variables": "",
+              "output": "eats\nwoof",
+              "note": "Dog overrides speak, so its own version runs."
+            },
+            {
+              "line": 14,
+              "variables": "",
+              "output": "eats\nwoof\nTrue",
+              "note": "A dog is also an animal."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "python-classes-create",
+          "lesson": "classes-and-objects",
+          "text": "How do you create an object of the class Dog?",
+          "options": [
+            "new Dog()",
+            "Dog.new()",
+            "Dog()",
+            "class Dog"
+          ],
+          "correctIndex": 2,
+          "explanation": "Write the class name with parentheses, like a function call. Python has no new keyword.",
+          "difficulty": -1.7,
+          "expectedSeconds": 13
+        },
+        {
+          "key": "python-classes-init-name",
+          "lesson": "init",
+          "text": "Which method runs automatically when an object is created?",
+          "options": [
+            "__new_object__",
+            "start",
+            "self",
+            "__init__"
+          ],
+          "correctIndex": 3,
+          "explanation": "Python calls __init__ for every new object when the class defines it.",
+          "difficulty": -1.3,
+          "expectedSeconds": 15
+        },
+        {
+          "key": "python-classes-own-data",
+          "lesson": "classes-and-objects",
+          "text": "What does this code print?",
+          "code": "class Box:\n    pass\n\na = Box()\nb = Box()\na.size = 3\nb.size = 1\nprint(b.size)",
+          "options": [
+            "1",
+            "3",
+            "4",
+            "It stops with an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "a and b are two objects. Each one has its own size.",
+          "difficulty": -0.9,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "python-classes-self",
+          "lesson": "methods",
+          "text": "What does self mean inside a method?",
+          "options": [
+            "The class itself",
+            "The object that the method was called on",
+            "The file with the code",
+            "The value that the method returns"
+          ],
+          "correctIndex": 1,
+          "explanation": "The object before the dot is passed as the first argument, usually called self.",
+          "difficulty": -0.5,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "python-classes-derived",
+          "lesson": "inheritance",
+          "text": "What does class Dog(Animal) mean?",
+          "options": [
+            "Animal is derived from Dog",
+            "Dog is an object of Animal",
+            "Dog has a parameter called Animal",
+            "Dog is derived from Animal"
+          ],
+          "correctIndex": 3,
+          "explanation": "The class in the parentheses is the base class.",
+          "difficulty": -0.2,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "python-classes-init-runs",
+          "lesson": "init",
+          "text": "What does this code print?",
+          "code": "class Item:\n    def __init__(self):\n        print(\"X\", end=\"\")\n\na = Item()\nb = Item()",
+          "options": [
+            "X",
+            "Nothing",
+            "XX",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "__init__ runs once for each new object.",
+          "difficulty": 0.2,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "python-classes-inherited",
+          "lesson": "inheritance",
+          "text": "What does this code print?",
+          "code": "class Vehicle:\n    def start(self):\n        print(\"go\")\n\nclass Car(Vehicle):\n    pass\n\ncar = Car()\ncar.start()",
+          "options": [
+            "Nothing",
+            "go",
+            "It stops with an error",
+            "car"
+          ],
+          "correctIndex": 1,
+          "explanation": "Car has no start of its own, so Python finds it in Vehicle.",
+          "difficulty": 0.5,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "python-classes-missing-argument",
+          "lesson": "init",
+          "text": "What happens with this code?",
+          "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n\nbook = Book()\nprint(book.title)",
+          "options": [
+            "It stops with an error",
+            "It prints None",
+            "It prints title",
+            "It prints an empty line"
+          ],
+          "correctIndex": 0,
+          "explanation": "__init__ needs a title, and the call does not give one.",
+          "difficulty": 0.8,
+          "expectedSeconds": 32
+        },
+        {
+          "key": "python-classes-shared",
+          "lesson": "class-variables",
+          "text": "What does this code print?",
+          "code": "class Dog:\n    legs = 4\n\na = Dog()\nb = Dog()\na.legs = 3\nprint(b.legs)",
+          "options": [
+            "4",
+            "3",
+            "7",
+            "It stops with an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "a.legs = 3 creates an attribute only in a. b still uses the value from the class.",
+          "difficulty": 1.1,
+          "expectedSeconds": 34
+        },
+        {
+          "key": "python-classes-forgot-self",
+          "lesson": "methods",
+          "text": "What happens with this code?",
+          "code": "class Counter:\n    def __init__(self):\n        self.count = 0\n    def add(self):\n        count = self.count + 1\n\nc = Counter()\nc.add()\nprint(c.count)",
+          "options": [
+            "It prints 1",
+            "It prints 0",
+            "It prints None",
+            "It stops with an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "Without self, count is only a local variable of the method. The attribute does not change.",
+          "difficulty": 1.4,
+          "expectedSeconds": 42
+        },
+        {
+          "key": "python-classes-shared-list",
+          "lesson": "class-variables",
+          "text": "What does this code print?",
+          "code": "class Dog:\n    tricks = []\n    def learn(self, trick):\n        self.tricks.append(trick)\n\na = Dog()\nb = Dog()\na.learn(\"sit\")\nb.learn(\"roll\")\nprint(len(a.tricks))",
+          "options": [
+            "1",
+            "0",
+            "2",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "tricks is a class variable, so both dogs share one list. It holds both tricks.",
+          "difficulty": 1.6,
+          "expectedSeconds": 46
+        },
+        {
+          "key": "python-classes-overridden-call",
+          "lesson": "inheritance",
+          "text": "What does this code print?",
+          "code": "class Animal:\n    def show(self):\n        self.speak()\n    def speak(self):\n        print(\"A\")\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"C\")\n\ncat = Cat()\ncat.show()",
+          "options": [
+            "A",
+            "A and C on two lines",
+            "It stops with an error",
+            "C"
+          ],
+          "correctIndex": 3,
+          "explanation": "show is inherited, but self is a Cat. self.speak() therefore finds the version in Cat.",
+          "difficulty": 1.9,
+          "expectedSeconds": 48
+        }
+      ]
     }
   ]
 }

@@ -312,6 +312,19 @@
     "license": "PSF License Version 2"
   },
   {
+    "key": "python-classes",
+    "kind": "Content",
+    "name": "Python documentation: Classes",
+    "usedFor": "Facts about classes, objects and inheritance in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "Classes",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/tutorial/classes.html",
+    "license": "PSF License Version 2"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
