@@ -21,6 +21,8 @@
                     <p class="small muted">@(lesson.IsCodeFromSource ? "Code example from source [1]." : "Code example written for this app.")</p>
                 </section>
 
+                @if (CourseSlug == "javascript") { <CodeEditor Lines="lesson.CodeLines" /> }
+
                 <section class="stack">
                     <h2>Remember</h2>
                     <ul class="points">
