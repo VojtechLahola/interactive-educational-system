@@ -1789,6 +1789,506 @@
           "expectedSeconds": 60
         }
       ]
+    },
+    {
+      "slug": "functions",
+      "title": "Arrays and functions",
+      "summary": "Arrays, parameters, return values",
+      "lessons": [
+        {
+          "slug": "arrays",
+          "title": "Arrays",
+          "source": "mdn-array",
+          "quote": "JavaScript arrays are resizable and can contain a mix of different data types.",
+          "points": [
+            "An array keeps more values under one name. Write them between [ and ].",
+            "The first element has the index 0. The last one has the index length - 1.",
+            "push adds an element to the end, and length changes with it.",
+            "Reading an index that does not exist gives undefined."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const points = [5, 8];",
+            "console.log(points[0]);",
+            "points[1] = 10;",
+            "points.push(3);",
+            "console.log(points.length);",
+            "console.log(points[7]);"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "points = [5, 8]",
+              "output": "",
+              "note": "Create an array with two numbers."
+            },
+            {
+              "line": 2,
+              "variables": "points = [5, 8]",
+              "output": "5",
+              "note": "Index 0 is the first element."
+            },
+            {
+              "line": 3,
+              "variables": "points = [5, 10]",
+              "output": "5",
+              "note": "Replace the second element. const does not protect the content of the array."
+            },
+            {
+              "line": 4,
+              "variables": "points = [5, 10, 3]",
+              "output": "5",
+              "note": "Add 3 to the end."
+            },
+            {
+              "line": 5,
+              "variables": "points = [5, 10, 3]",
+              "output": "5\n3",
+              "note": "The array now has three elements."
+            },
+            {
+              "line": 6,
+              "variables": "points = [5, 10, 3]",
+              "output": "5\n3\nundefined",
+              "note": "Nothing is at index 7. This is not an error."
+            }
+          ]
+        },
+        {
+          "slug": "functions",
+          "title": "Functions",
+          "source": "mdn-functions",
+          "quote": "Defining a function does not execute it. The definition specifies what to do when the function is called.",
+          "points": [
+            "Write function, a name, parentheses for the parameters, and the body in { and }.",
+            "The name with parentheses calls the function and runs its body.",
+            "You can call a function above the place where it is declared.",
+            "A new value for a parameter stays inside the function. A change of an array element is visible outside too."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "greet();",
+            "console.log(\"How are you?\");",
+            "greet();",
+            "",
+            "function greet() {",
+            "  console.log(\"Hello!\");",
+            "}"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Call greet. The program jumps to the function."
+            },
+            {
+              "line": 6,
+              "variables": "",
+              "output": "Hello!",
+              "note": "Run the code inside the function, then go back."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "Hello!\nHow are you?",
+              "note": "Continue after the call."
+            },
+            {
+              "line": 3,
+              "variables": "",
+              "output": "Hello!\nHow are you?",
+              "note": "Call greet again."
+            },
+            {
+              "line": 6,
+              "variables": "",
+              "output": "Hello!\nHow are you?\nHello!",
+              "note": "The same code runs a second time."
+            }
+          ]
+        },
+        {
+          "slug": "parameters",
+          "title": "Parameters",
+          "source": "mdn-default-parameters",
+          "quote": "Default function parameters allow named parameters to be initialized with default values if no value or undefined is passed.",
+          "points": [
+            "The values in the call go to the parameters from left to right.",
+            "A parameter without a default value is undefined when you leave it out.",
+            "Write the default value after = in the function head."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "printPrice(5, 3);",
+            "printPrice(5);",
+            "",
+            "function printPrice(price, count = 1) {",
+            "  console.log(price * count);",
+            "}"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Call printPrice with the values 5 and 3."
+            },
+            {
+              "line": 4,
+              "variables": "price = 5\ncount = 3",
+              "output": "",
+              "note": "The first value goes to price, the second one to count."
+            },
+            {
+              "line": 5,
+              "variables": "price = 5\ncount = 3",
+              "output": "15",
+              "note": "Print 5 * 3."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "15",
+              "note": "Call the function again, now with one value."
+            },
+            {
+              "line": 4,
+              "variables": "price = 5\ncount = 1",
+              "output": "15",
+              "note": "count is missing in the call, so its default value 1 is used."
+            },
+            {
+              "line": 5,
+              "variables": "price = 5\ncount = 1",
+              "output": "15\n5",
+              "note": "Print 5 * 1."
+            }
+          ]
+        },
+        {
+          "slug": "return-values",
+          "title": "Return values",
+          "source": "mdn-return",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller.",
+          "points": [
+            "The call gets the returned value. You can store it or calculate with it.",
+            "Code after return in the function does not run.",
+            "return without a value gives undefined."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const result = double(4);",
+            "console.log(result);",
+            "console.log(double(result) + 1);",
+            "",
+            "function double(number) {",
+            "  return number * 2;",
+            "}"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Call double with 4."
+            },
+            {
+              "line": 6,
+              "variables": "number = 4",
+              "output": "",
+              "note": "4 * 2 is 8. Return it to the call."
+            },
+            {
+              "line": 1,
+              "variables": "result = 8",
+              "output": "",
+              "note": "Store the returned value in result."
+            },
+            {
+              "line": 2,
+              "variables": "result = 8",
+              "output": "8",
+              "note": "Print it."
+            },
+            {
+              "line": 3,
+              "variables": "result = 8",
+              "output": "8",
+              "note": "Call double again, now with 8."
+            },
+            {
+              "line": 6,
+              "variables": "number = 8",
+              "output": "8",
+              "note": "Return 16."
+            },
+            {
+              "line": 3,
+              "variables": "result = 8",
+              "output": "8\n17",
+              "note": "16 + 1 is 17."
+            }
+          ]
+        },
+        {
+          "slug": "arrow-functions",
+          "title": "Arrow functions",
+          "source": "mdn-arrow-functions",
+          "quote": "In an expression body, only a single expression is specified, which becomes the implicit return value.",
+          "points": [
+            "An arrow function is a short way to write a function: parameters, =>, and the body.",
+            "A body without braces returns its result by itself.",
+            "A body with braces needs return. Without it, the result is undefined.",
+            "Store the arrow function in a variable, so that you can call it by that name."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "const double = (n) => n * 2;",
+            "const add = (a, b) => {",
+            "  return a + b;",
+            "};",
+            "console.log(double(4));",
+            "console.log(add(2, 3));"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "double is a function",
+              "output": "",
+              "note": "Store a function in double. Its body does not run yet."
+            },
+            {
+              "line": 2,
+              "variables": "double is a function\nadd is a function",
+              "output": "",
+              "note": "Store another one with braces."
+            },
+            {
+              "line": 5,
+              "variables": "double is a function\nadd is a function",
+              "output": "",
+              "note": "Call double with 4."
+            },
+            {
+              "line": 1,
+              "variables": "n = 4",
+              "output": "",
+              "note": "4 * 2 is 8. It is returned without the word return."
+            },
+            {
+              "line": 5,
+              "variables": "double is a function\nadd is a function",
+              "output": "8",
+              "note": "Print the returned value."
+            },
+            {
+              "line": 3,
+              "variables": "a = 2\nb = 3",
+              "output": "8",
+              "note": "Line 6 calls add. This body has braces, so it needs return."
+            },
+            {
+              "line": 6,
+              "variables": "double is a function\nadd is a function",
+              "output": "8\n5",
+              "note": "Print the returned value."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "javascript-functions-first-index",
+          "lesson": "arrays",
+          "text": "What is the index of the first element of an array?",
+          "options": [
+            "1",
+            "0",
+            "-1",
+            "It depends on the array"
+          ],
+          "correctIndex": 1,
+          "explanation": "Indexes start at 0.",
+          "difficulty": -1.7,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "javascript-functions-run-function",
+          "lesson": "functions",
+          "text": "What must you do to run the code inside a function?",
+          "options": [
+            "Call it by its name",
+            "Declare it twice",
+            "Print its name",
+            "Nothing, it runs by itself"
+          ],
+          "correctIndex": 0,
+          "explanation": "Defining a function does not run it. A call such as greet() does.",
+          "difficulty": -1.4,
+          "expectedSeconds": 16
+        },
+        {
+          "key": "javascript-functions-read-element",
+          "lesson": "arrays",
+          "text": "What does this code print?",
+          "code": "const n = [4, 7, 9];\nconsole.log(n[2]);",
+          "options": [
+            "7",
+            "2",
+            "4",
+            "9"
+          ],
+          "correctIndex": 3,
+          "explanation": "Index 2 is the third element.",
+          "difficulty": -1,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "javascript-functions-calls",
+          "lesson": "functions",
+          "text": "How many times does this code print A?",
+          "code": "say();\nsay();\n\nfunction say() {\n  console.log(\"A\");\n}",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanation": "The function is called twice, so its code runs twice.",
+          "difficulty": -0.7,
+          "expectedSeconds": 22
+        },
+        {
+          "key": "javascript-functions-push",
+          "lesson": "arrays",
+          "text": "What does this code print?",
+          "code": "const n = [1, 2];\nn.push(5);\nconsole.log(n.length);",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "push adds one element to the end, so the array has three elements.",
+          "difficulty": -0.3,
+          "expectedSeconds": 24
+        },
+        {
+          "key": "javascript-functions-return",
+          "lesson": "return-values",
+          "text": "What does this code print?",
+          "code": "console.log(add(2, 3) * 2);\n\nfunction add(a, b) {\n  return a + b;\n}",
+          "options": [
+            "10",
+            "5",
+            "8",
+            "12"
+          ],
+          "correctIndex": 0,
+          "explanation": "add returns 5, and 5 * 2 is 10.",
+          "difficulty": 0,
+          "expectedSeconds": 25
+        },
+        {
+          "key": "javascript-functions-never-called",
+          "lesson": "functions",
+          "text": "What does this code print?",
+          "code": "console.log(\"A\");\n\nfunction say() {\n  console.log(\"B\");\n}",
+          "options": [
+            "A and B on two lines",
+            "Only B",
+            "It shows an error",
+            "Only A"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nothing calls say, so its code never runs.",
+          "difficulty": 0.3,
+          "expectedSeconds": 25
+        },
+        {
+          "key": "javascript-functions-missing-index",
+          "lesson": "arrays",
+          "text": "What does this code print?",
+          "code": "const n = [1, 2, 3];\nconsole.log(n[3]);",
+          "options": [
+            "3",
+            "0",
+            "undefined",
+            "It shows an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "The last index is 2. Reading an index that does not exist gives undefined, not an error.",
+          "difficulty": 0.6,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "javascript-functions-default-value",
+          "lesson": "parameters",
+          "text": "What does this code print?",
+          "code": "greet();\n\nfunction greet(name = \"you\") {\n  console.log(\"Hi \" + name);\n}",
+          "options": [
+            "Hi",
+            "Hi you",
+            "Hi undefined",
+            "It shows an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "The call leaves out name, so its default value is used.",
+          "difficulty": 0.8,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "javascript-functions-no-return",
+          "lesson": "return-values",
+          "text": "Which values does this code print?",
+          "code": "const result = show(5);\nconsole.log(result);\n\nfunction show(n) {\n  console.log(n);\n}",
+          "options": [
+            "5",
+            "5, 5",
+            "5, 0",
+            "5, undefined"
+          ],
+          "correctIndex": 3,
+          "explanation": "show prints 5, but it returns no value, so result is undefined.",
+          "difficulty": 1.1,
+          "expectedSeconds": 38
+        },
+        {
+          "key": "javascript-functions-arrow-braces",
+          "lesson": "arrow-functions",
+          "text": "What does this code print?",
+          "code": "const add = (a, b) => {\n  a + b;\n};\nconsole.log(add(1, 2));",
+          "options": [
+            "undefined",
+            "3",
+            "12",
+            "It shows an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "A body with braces needs return. Without it, the function returns undefined.",
+          "difficulty": 1.4,
+          "expectedSeconds": 38
+        },
+        {
+          "key": "javascript-functions-array-argument",
+          "lesson": "functions",
+          "text": "What does this code print?",
+          "code": "const n = [1, 2];\nlet x = 1;\nchange(n, x);\nconsole.log(n[0] + x);\n\nfunction change(items, count) {\n  items[0] = 9;\n  count = 9;\n}",
+          "options": [
+            "2",
+            "18",
+            "10",
+            "11"
+          ],
+          "correctIndex": 2,
+          "explanation": "The change inside the array is visible outside. The new value of count is not, so it is 9 + 1.",
+          "difficulty": 1.8,
+          "expectedSeconds": 55
+        }
+      ]
     }
   ]
 }
