@@ -34,3 +34,12 @@
     background: var(--plum);
     color: #fff;
 }
+
+.group ::deep .profile {
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.group ::deep .profile.active {
+    box-shadow: 0 0 0 3px var(--plum);
+}

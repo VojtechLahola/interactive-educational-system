@@ -1,0 +1,21 @@
+@* The user's initials in a circle. *@
+<span class="avatar @(IsLarge ? "large" : null)" aria-hidden="true">@Initials</span>
+
+@code {
+    [Parameter, EditorRequired] public string? Name { get; set; }
+    [Parameter] public bool IsLarge { get; set; }
+
+    private string Initials
+    {
+        get
+        {
+            var words = (Name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return words switch
+            {
+                [] => "?",
+                [var only] => only[..1].ToUpper(),
+                [var first, .., var last] => (first[..1] + last[..1]).ToUpper()
+            };
+        }
+    }
+}

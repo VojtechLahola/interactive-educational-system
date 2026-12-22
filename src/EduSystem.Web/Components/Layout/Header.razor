@@ -1,3 +1,5 @@
+@using EduSystem.Web.Services
+
 <header class="header">
     <nav class="group" aria-label="Main">
         <NavLink class="item" href="learn">Learn</NavLink>
@@ -5,9 +7,14 @@
         <NavLink class="item" href="sources">Sources</NavLink>
     </nav>
     <AuthorizeView>
-        <form class="group" action="logout" method="post">
-            <AntiforgeryToken />
-            <button class="item" type="submit">Sign out</button>
-        </form>
+        <div class="group">
+            <form action="logout" method="post">
+                <AntiforgeryToken />
+                <button class="item" type="submit">Sign out</button>
+            </form>
+            <NavLink class="profile" href="profile" aria-label="My profile">
+                <Avatar Name="@context.User.FindFirst(UserClaimsFactory.DisplayName)?.Value" />
+            </NavLink>
+        </div>
     </AuthorizeView>
 </header>

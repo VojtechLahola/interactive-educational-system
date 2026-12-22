@@ -1,0 +1,169 @@
+@page "/profile"
+@using System.ComponentModel.DataAnnotations
+@using EduSystem.Web.Data
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@inject SignInManager<ApplicationUser> SignInManager
+@inject CourseService Courses
+@inject StatisticsService StatisticsData
+@inject NavigationManager Navigation
+
+<PageTitle>My profile</PageTitle>
+
+<main class="page">
+    <div class="person">
+        <Avatar Name="@user.DisplayName" IsLarge="true" />
+        <div>
+            <h1>@user.DisplayName</h1>
+            <p class="muted">@user.Email</p>
+        </div>
+    </div>
+
+    <div class="tiles">
+        <StatTile Label="Current level" Value="@($"{statistics.Level} of 100")" />
+        <StatTile Label="Chapters finished" Value="@($"{finished} of {chapterCount}")" />
+        <StatTile Label="Tests taken" Value="@statistics.Tests.Count.ToString()" />
+    </div>
+
+    <div class="columns">
+        <section class="stack half">
+            <h2>Latest results</h2>
+            @if (statistics.Tests.Count > 0)
+            {
+                <ul class="card flush">
+                    @foreach (var test in statistics.Tests.Take(3))
+                    {
+                        <li><span>@test.ChapterTitle</span><strong>@test.Correct of @test.Total correct</strong></li>
+                    }
+                </ul>
+                <div><a class="button soft" href="statistics">See all statistics</a></div>
+            }
+            else
+            {
+                <p class="card">Your results will appear here after your first test.</p>
+            }
+        </section>
+
+        <section class="stack half">
+            <h2>Account</h2>
+            <EditForm class="card form details" Model="Details" OnValidSubmit="SaveDetailsAsync" FormName="details">
+                <DataAnnotationsValidator />
+                <div class="field">
+                    <label for="name">Name</label>
+                    <InputText id="name" autocomplete="name" @bind-Value="Details.Name" />
+                    <ValidationMessage For="() => Details.Name" />
+                </div>
+                <div class="row">
+                    <button class="button" type="submit">Save name</button>
+                    @if (Saved == "name")
+                    {
+                        <span class="form-success" role="status">Saved</span>
+                    }
+                </div>
+            </EditForm>
+
+            <EditForm class="card form password" Model="Password" OnValidSubmit="ChangePasswordAsync" FormName="password">
+                <DataAnnotationsValidator />
+                @if (passwordError is not null)
+                {
+                    <p class="form-error" role="alert">@passwordError</p>
+                }
+                <div class="field">
+                    <label for="current">Current password</label>
+                    <InputText id="current" type="password" autocomplete="current-password" @bind-Value="Password.Current" />
+                    <ValidationMessage For="() => Password.Current" />
+                </div>
+                <div class="field">
+                    <label for="new">New password</label>
+                    <InputText id="new" type="password" autocomplete="new-password" @bind-Value="Password.New" />
+                    <ValidationMessage For="() => Password.New" />
+                </div>
+                <div class="row">
+                    <button class="button" type="submit">Change password</button>
+                    @if (isPasswordChanged)
+                    {
+                        <span class="form-success" role="status">Password changed</span>
+                    }
+                </div>
+            </EditForm>
+        </section>
+    </div>
+</main>
+
+@code {
+    private ApplicationUser user = default!;
+    private UserStatistics statistics = default!;
+    private int finished, chapterCount;
+    private bool isPasswordChanged;
+    private string? passwordError;
+
+    [SupplyParameterFromForm(FormName = "details")]
+    private DetailsModel Details { get; set; } = default!;
+
+    [SupplyParameterFromForm(FormName = "password")]
+    private PasswordModel Password { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? Saved { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var userId = await Authentication.GetUserIdAsync();
+        user = await UserManager.FindByIdAsync(userId)
+            ?? throw new InvalidOperationException("The signed in user no longer exists.");
+        Details ??= new() { Name = user.DisplayName };
+        Password ??= new();
+
+        statistics = await StatisticsData.GetAsync(userId, "csharp");
+        var chapters = await Courses.GetChaptersAsync("csharp", userId);
+        finished = chapters.Count(c => c.Status == ChapterStatus.Finished);
+        chapterCount = chapters.Count;
+    }
+
+    private async Task SaveDetailsAsync()
+    {
+        user.DisplayName = Details.Name.Trim();
+        var result = await UserManager.UpdateAsync(user);
+        if (result.Succeeded)
+        {
+            // The header reads the name from the cookie, so it shows the new one after a reload.
+            await SignInManager.RefreshSignInAsync(user);
+            Navigation.NavigateTo("profile?saved=name");
+        }
+    }
+
+    private async Task ChangePasswordAsync()
+    {
+        var result = await UserManager.ChangePasswordAsync(user, Password.Current, Password.New);
+        if (result.Succeeded)
+        {
+            await SignInManager.RefreshSignInAsync(user);
+            isPasswordChanged = true;
+            return;
+        }
+
+        passwordError = result.Errors.Any(e => e.Code == "PasswordMismatch")
+            ? "The current password is not correct."
+            : string.Join(" ", result.Errors.Select(e => e.Description));
+    }
+
+    private sealed class DetailsModel
+    {
+        [Required(ErrorMessage = "Enter your name.")]
+        [StringLength(60, ErrorMessage = "The name can have at most 60 characters.")]
+        public string Name { get; set; } = "";
+    }
+
+    private sealed class PasswordModel
+    {
+        [Required(ErrorMessage = "Enter your current password.")]
+        public string Current { get; set; } = "";
+
+        [Required(ErrorMessage = "Enter a new password.")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "The password must have at least 8 characters.")]
+        public string New { get; set; } = "";
+    }
+}
