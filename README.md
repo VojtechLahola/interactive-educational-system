@@ -33,6 +33,24 @@ Run the automated tests with:
 dotnet test
 ```
 
+## Teachers
+
+A teacher sees how often each question is answered correctly and how well the algorithm estimates it.
+Nobody can become a teacher in the app itself. Create an account first, then run:
+
+```
+dotnet run --project src/EduSystem.Web -- make-teacher student@example.com
+```
+
+The user has to sign in again and then finds a Teacher link in the header. `remove-teacher` takes the
+role away again within a minute.
+
+The page shows only sums, and results stay hidden until three students have answered. The CSV export
+has one row for every test answer: a random student number, question key, course, chapter, difficulty,
+expected chance, correct (1 or 0), seconds and the day. The student numbers are new in each export, and
+there are no user ids, names or emails. In a small group a student could still be recognised by the day
+of a test, so do not publish the file without checking it.
+
 ## Structure
 
 | Folder | Contents |
