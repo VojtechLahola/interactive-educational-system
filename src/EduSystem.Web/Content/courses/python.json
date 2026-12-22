@@ -3,8 +3,8 @@
   "order": 2,
   "name": "Python",
   "shortName": "Py",
-  "description": "Planned as the second language, after C# is finished.",
-  "isAvailable": false,
+  "description": "A readable language for data, scripts and web apps.",
+  "isAvailable": true,
   "chapters": [
     {
       "slug": "basics",
