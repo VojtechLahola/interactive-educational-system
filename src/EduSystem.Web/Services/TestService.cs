@@ -1,0 +1,138 @@
+using EduSystem.Core.Adaptive;
+using EduSystem.Core.Model;
+using EduSystem.Web.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace EduSystem.Web.Services;
+
+/// <summary>Runs chapter tests: picks questions, checks answers and keeps the user's level up to date.</summary>
+public class TestService(IDbContextFactory<ApplicationDbContext> dbFactory, TimeProvider time)
+{
+    public const int QuestionsPerTest = 6;
+
+    /// <summary>Returns the user's unfinished test of the chapter, or starts a new one.</summary>
+    public async Task<TestSession> StartAsync(string userId, int chapterId)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var unfinished = await db.TestSessions
+            .Where(s => s.UserId == userId && s.ChapterId == chapterId && s.FinishedAt == null)
+            .OrderByDescending(s => s.Id)
+            .FirstOrDefaultAsync();
+        if (unfinished is not null)
+        {
+            return unfinished;
+        }
+
+        var courseId = await db.Chapters.Where(c => c.Id == chapterId).Select(c => c.CourseId).SingleAsync();
+        var skill = await db.UserSkills.FindAsync(userId, courseId);
+        var level = skill?.Level ?? 0;
+        var session = new TestSession
+        {
+            UserId = userId,
+            ChapterId = chapterId,
+            StartedAt = time.GetUtcNow().UtcDateTime,
+            LevelBefore = level,
+            LevelAfter = level
+        };
+        db.TestSessions.Add(session);
+        await db.SaveChangesAsync();
+        return session;
+    }
+
+    /// <summary>The next question for the user's level, or null when the test is finished.</summary>
+    public async Task<Question?> GetNextQuestionAsync(string userId, int sessionId)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        return await SelectNextAsync(db, await LoadSessionAsync(db, userId, sessionId));
+    }
+
+    public async Task<Answer> SubmitAnswerAsync(
+        string userId, int sessionId, int questionId, int selectedIndex, TimeSpan duration)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var session = await LoadSessionAsync(db, userId, sessionId);
+        var question = await SelectNextAsync(db, session);
+        if (question?.Id != questionId)
+        {
+            throw new InvalidOperationException("The answer does not belong to the current question.");
+        }
+
+        var isCorrect = selectedIndex == question.CorrectIndex;
+        var answer = new Answer
+        {
+            TestSessionId = session.Id,
+            QuestionId = question.Id,
+            SelectedIndex = selectedIndex,
+            IsCorrect = isCorrect,
+            Seconds = duration.TotalSeconds,
+            ExpectedChance = AdaptiveEngine.ExpectedChance(session.LevelAfter, question.Difficulty),
+            LevelAfter = AdaptiveEngine.UpdateLevel(session.LevelAfter, question, isCorrect, duration.TotalSeconds),
+            AnsweredAt = time.GetUtcNow().UtcDateTime
+        };
+        session.Answers.Add(answer);
+        session.LevelAfter = answer.LevelAfter;
+
+        if (await SelectNextAsync(db, session) is null)
+        {
+            session.FinishedAt = answer.AnsweredAt;
+            await SaveLevelAsync(db, session);
+        }
+
+        await db.SaveChangesAsync();
+        return answer;
+    }
+
+    /// <summary>The session with its answers and questions, in the order they were answered.</summary>
+    public async Task<TestSession> GetResultAsync(string userId, int sessionId)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        return await db.TestSessions
+            .AsNoTracking()
+            .Include(s => s.Answers.OrderBy(a => a.Id)).ThenInclude(a => a.Question!.Lesson)
+            .SingleAsync(s => s.Id == sessionId && s.UserId == userId);
+    }
+
+    private static Task<TestSession> LoadSessionAsync(ApplicationDbContext db, string userId, int sessionId) =>
+        db.TestSessions
+            .Include(s => s.Answers)
+            .Include(s => s.Chapter)
+            .SingleAsync(s => s.Id == sessionId && s.UserId == userId);
+
+    private static async Task<Question?> SelectNextAsync(ApplicationDbContext db, TestSession session)
+    {
+        if (session.Answers.Count >= QuestionsPerTest)
+        {
+            return null;
+        }
+
+        var answered = session.Answers.Select(a => a.QuestionId).ToHashSet();
+        var questions = await db.Questions
+            .AsNoTracking()
+            .Include(q => q.Lesson)
+            .Where(q => q.ChapterId == session.ChapterId)
+            .ToListAsync();
+        var previousTest = await db.TestSessions
+            .Where(s => s.UserId == session.UserId && s.ChapterId == session.ChapterId && s.Id < session.Id)
+            .OrderByDescending(s => s.Id)
+            .Select(s => s.Answers.Select(a => a.QuestionId).ToList())
+            .FirstOrDefaultAsync();
+
+        return AdaptiveEngine.SelectNext(
+            session.LevelAfter,
+            questions.Where(q => !answered.Contains(q.Id)),
+            previousTest?.ToHashSet());
+    }
+
+    private static async Task SaveLevelAsync(ApplicationDbContext db, TestSession session)
+    {
+        var courseId = session.Chapter!.CourseId;
+        var skill = await db.UserSkills.FindAsync(session.UserId, courseId);
+        if (skill is null)
+        {
+            skill = new UserSkill { UserId = session.UserId, CourseId = courseId };
+            db.UserSkills.Add(skill);
+        }
+
+        skill.Level = session.LevelAfter;
+    }
+}

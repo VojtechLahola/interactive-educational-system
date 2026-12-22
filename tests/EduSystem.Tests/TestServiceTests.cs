@@ -1,0 +1,125 @@
+using EduSystem.Core.Model;
+using EduSystem.Web.Services;
+using Microsoft.EntityFrameworkCore;
+
+namespace EduSystem.Tests;
+
+public sealed class TestServiceTests : IAsyncLifetime
+{
+    private TestDatabase database = null!;
+    private TestService service = null!;
+    private int chapterId;
+
+    public async Task InitializeAsync()
+    {
+        database = await TestDatabase.CreateAsync();
+        service = new TestService(database, TimeProvider.System);
+        await using var db = database.CreateDbContext();
+        chapterId = await db.Chapters.Where(c => c.Slug == "loops").Select(c => c.Id).SingleAsync();
+    }
+
+    public Task DisposeAsync()
+    {
+        database.Dispose();
+        return Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task Correct_answers_finish_the_test_and_save_a_higher_level()
+    {
+        var result = await TakeTestAsync(isCorrect: true);
+
+        Assert.Equal(TestService.QuestionsPerTest, result.Answers.Count);
+        Assert.Equal(result.Answers.Count, result.Answers.Select(a => a.QuestionId).Distinct().Count());
+        Assert.NotNull(result.FinishedAt);
+        Assert.True(result.LevelAfter > result.LevelBefore);
+
+        await using var db = database.CreateDbContext();
+        Assert.Equal(result.LevelAfter, (await db.UserSkills.SingleAsync()).Level);
+    }
+
+    [Fact]
+    public async Task Next_test_starts_from_the_saved_level()
+    {
+        var first = await TakeTestAsync(isCorrect: false);
+        var second = await service.StartAsync(TestDatabase.UserId, chapterId);
+
+        Assert.NotEqual(first.Id, second.Id);
+        Assert.Equal(first.LevelAfter, second.LevelBefore);
+    }
+
+    [Fact]
+    public async Task Question_gets_harder_after_a_correct_answer_and_easier_after_a_wrong_one()
+    {
+        var session = await service.StartAsync(TestDatabase.UserId, chapterId);
+        var first = await AnswerAsync(session, isCorrect: true);
+        var second = await AnswerAsync(session, isCorrect: false);
+        var third = await service.GetNextQuestionAsync(TestDatabase.UserId, session.Id);
+
+        Assert.True(second.Difficulty > first.Difficulty);
+        Assert.True(third!.Difficulty < second.Difficulty);
+    }
+
+    [Fact]
+    public async Task Unfinished_test_continues_where_it_stopped()
+    {
+        var session = await service.StartAsync(TestDatabase.UserId, chapterId);
+        await AnswerAsync(session, isCorrect: true);
+
+        var resumed = await service.StartAsync(TestDatabase.UserId, chapterId);
+
+        Assert.Equal(session.Id, resumed.Id);
+    }
+
+    [Fact]
+    public async Task Same_question_cannot_be_answered_twice()
+    {
+        var session = await service.StartAsync(TestDatabase.UserId, chapterId);
+        var question = await AnswerAsync(session, isCorrect: true);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.SubmitAnswerAsync(
+            TestDatabase.UserId, session.Id, question.Id, 0, TimeSpan.FromSeconds(5)));
+    }
+
+    [Fact]
+    public async Task User_cannot_open_the_test_of_someone_else()
+    {
+        var session = await service.StartAsync(TestDatabase.UserId, chapterId);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(
+            () => service.GetNextQuestionAsync("another-user", session.Id));
+    }
+
+    [Theory]
+    [InlineData(true, ChapterStatus.Finished)]
+    [InlineData(false, ChapterStatus.Open)]
+    public async Task Chapter_is_finished_only_after_a_passed_test(bool isCorrect, ChapterStatus expected)
+    {
+        await TakeTestAsync(isCorrect);
+
+        var chapters = await new CourseService(database).GetChaptersAsync("csharp", TestDatabase.UserId);
+
+        Assert.Equal(expected, chapters.Single(c => c.Chapter.Id == chapterId).Status);
+    }
+
+    private async Task<TestSession> TakeTestAsync(bool isCorrect)
+    {
+        var session = await service.StartAsync(TestDatabase.UserId, chapterId);
+        for (var i = 0; i < TestService.QuestionsPerTest; i++)
+        {
+            await AnswerAsync(session, isCorrect);
+        }
+
+        Assert.Null(await service.GetNextQuestionAsync(TestDatabase.UserId, session.Id));
+        return await service.GetResultAsync(TestDatabase.UserId, session.Id);
+    }
+
+    private async Task<Question> AnswerAsync(TestSession session, bool isCorrect)
+    {
+        var question = (await service.GetNextQuestionAsync(TestDatabase.UserId, session.Id))!;
+        var index = isCorrect ? question.CorrectIndex : (question.CorrectIndex + 1) % question.Options.Count;
+        await service.SubmitAnswerAsync(
+            TestDatabase.UserId, session.Id, question.Id, index, TimeSpan.FromSeconds(10));
+        return question;
+    }
+}
