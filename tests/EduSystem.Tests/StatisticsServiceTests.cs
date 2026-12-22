@@ -24,7 +24,7 @@ public class StatisticsServiceTests
         using var database = await TestDatabase.CreateAsync();
         var tests = new TestService(database, TimeProvider.System);
         await using var db = database.CreateDbContext();
-        var chapterId = await db.Chapters.Where(c => c.Slug == "loops").Select(c => c.Id).SingleAsync();
+        var chapterId = await db.Chapters.Where(c => c.Course!.Slug == "csharp" && c.Slug == "loops").Select(c => c.Id).SingleAsync();
 
         // The user knows everything except for loops.
         for (var test = 0; test < 2; test++)
