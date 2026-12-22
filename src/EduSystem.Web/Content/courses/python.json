@@ -1830,6 +1830,517 @@
           "expectedSeconds": 55
         }
       ]
+    },
+    {
+      "slug": "functions",
+      "title": "Lists and functions",
+      "summary": "Lists, parameters, return values",
+      "lessons": [
+        {
+          "slug": "lists",
+          "title": "Lists",
+          "source": "python-introduction",
+          "quote": "The most versatile is the list, which can be written as a list of comma-separated values (items) between square brackets.",
+          "points": [
+            "The first item has the index 0. The index -1 is the last item.",
+            "len gives the number of items.",
+            "You can replace an item, and append adds a new one at the end.",
+            "b = a does not copy a list. Both names then refer to the same list."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "points = [5, 8, 3]",
+            "print(points[0])",
+            "points[2] = 10",
+            "points.append(7)",
+            "print(points[-1])",
+            "print(len(points))"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "points = [5, 8, 3]",
+              "output": "",
+              "note": "Create a list with three numbers."
+            },
+            {
+              "line": 2,
+              "variables": "points = [5, 8, 3]",
+              "output": "5",
+              "note": "Index 0 is the first item."
+            },
+            {
+              "line": 3,
+              "variables": "points = [5, 8, 10]",
+              "output": "5",
+              "note": "Index 2 is the third item. Replace 3 with 10."
+            },
+            {
+              "line": 4,
+              "variables": "points = [5, 8, 10, 7]",
+              "output": "5",
+              "note": "Add 7 at the end."
+            },
+            {
+              "line": 5,
+              "variables": "points = [5, 8, 10, 7]",
+              "output": "5\n7",
+              "note": "Index -1 is the last item."
+            },
+            {
+              "line": 6,
+              "variables": "points = [5, 8, 10, 7]",
+              "output": "5\n7\n4",
+              "note": "The list now has four items."
+            }
+          ]
+        },
+        {
+          "slug": "list-methods",
+          "title": "List methods",
+          "source": "python-datastructures",
+          "quote": "Insert an item at a given position.",
+          "points": [
+            "This is what insert does. insert(0, x) puts x at the front.",
+            "remove(x) removes the first item equal to x. If there is none, you get an error.",
+            "pop() removes the last item and returns it. pop(0) does the same with the first one.",
+            "sort() orders the list itself and returns None, so do not write a = a.sort()."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "fruit = [\"plum\", \"fig\"]",
+            "fruit.insert(0, \"kiwi\")",
+            "fruit.sort()",
+            "last = fruit.pop()",
+            "fruit.remove(\"fig\")",
+            "print(last, fruit)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "fruit = [\"plum\", \"fig\"]",
+              "output": "",
+              "note": "Create a list with two texts."
+            },
+            {
+              "line": 2,
+              "variables": "fruit = [\"kiwi\", \"plum\", \"fig\"]",
+              "output": "",
+              "note": "Put kiwi at the front. The others move by one."
+            },
+            {
+              "line": 3,
+              "variables": "fruit = [\"fig\", \"kiwi\", \"plum\"]",
+              "output": "",
+              "note": "Sort the list from a to z."
+            },
+            {
+              "line": 4,
+              "variables": "fruit = [\"fig\", \"kiwi\"]\nlast = \"plum\"",
+              "output": "",
+              "note": "Take the last item out and store it in last."
+            },
+            {
+              "line": 5,
+              "variables": "fruit = [\"kiwi\"]\nlast = \"plum\"",
+              "output": "",
+              "note": "Remove the item equal to fig."
+            },
+            {
+              "line": 6,
+              "variables": "fruit = [\"kiwi\"]\nlast = \"plum\"",
+              "output": "plum ['kiwi']",
+              "note": "print shows a list with its brackets and quotes."
+            }
+          ]
+        },
+        {
+          "slug": "functions",
+          "title": "Functions",
+          "source": "python-controlflow",
+          "quote": "The keyword def introduces a function definition.",
+          "points": [
+            "After def comes the name and parentheses. The body starts on the next line and must be indented.",
+            "The body runs only when you call the function by its name with parentheses.",
+            "Variables created inside a function are local. They belong only to that call."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "def greet():",
+            "    print(\"Hello!\")",
+            "",
+            "greet()",
+            "print(\"How are you?\")",
+            "greet()"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Python remembers the function. Its body does not run yet."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "",
+              "note": "Call greet. The program jumps to the function."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "Hello!",
+              "note": "Run the body, then go back."
+            },
+            {
+              "line": 5,
+              "variables": "",
+              "output": "Hello!\nHow are you?",
+              "note": "Continue after the call."
+            },
+            {
+              "line": 6,
+              "variables": "",
+              "output": "Hello!\nHow are you?",
+              "note": "Call greet again."
+            },
+            {
+              "line": 2,
+              "variables": "",
+              "output": "Hello!\nHow are you?\nHello!",
+              "note": "The same code runs a second time."
+            }
+          ]
+        },
+        {
+          "slug": "parameters",
+          "title": "Parameters",
+          "source": "python-controlflow",
+          "quote": "This creates a function that can be called with fewer arguments than it is defined to allow.",
+          "points": [
+            "This is what a default value does, such as times=2. You can leave that argument out.",
+            "Arguments go to the parameters in order. You can also name them: show(times=3, text=\"a\").",
+            "Named arguments must come after the ones without a name.",
+            "The function gets a reference to the same object. If it changes a list, the caller sees the change."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "def show(text, times=2):",
+            "    print(text * times)",
+            "",
+            "show(\"ha\")",
+            "show(\"ho\", 3)",
+            "show(times=1, text=\"hi\")"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Define show. times has the default value 2."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "",
+              "note": "Call show with one argument."
+            },
+            {
+              "line": 2,
+              "variables": "text = \"ha\"\ntimes = 2",
+              "output": "haha",
+              "note": "times was left out, so it is 2. A text times 2 is repeated twice."
+            },
+            {
+              "line": 5,
+              "variables": "",
+              "output": "haha",
+              "note": "Call it with two arguments."
+            },
+            {
+              "line": 2,
+              "variables": "text = \"ho\"\ntimes = 3",
+              "output": "haha\nhohoho",
+              "note": "Now times is 3."
+            },
+            {
+              "line": 6,
+              "variables": "",
+              "output": "haha\nhohoho",
+              "note": "Named arguments can be in any order."
+            },
+            {
+              "line": 2,
+              "variables": "text = \"hi\"\ntimes = 1",
+              "output": "haha\nhohoho\nhi",
+              "note": "Each value goes to the parameter with that name."
+            }
+          ]
+        },
+        {
+          "slug": "return-values",
+          "title": "Return values",
+          "source": "python-controlflow",
+          "quote": "The return statement returns with a value from a function.",
+          "points": [
+            "The value goes back to the place of the call. You can store it or use it at once.",
+            "return ends the function, so the lines after it do not run.",
+            "A function without return gives back None."
+          ],
+          "isCodeFromSource": false,
+          "codeLines": [
+            "def double(number):",
+            "    return number * 2",
+            "",
+            "result = double(4)",
+            "print(result)",
+            "print(double(result) + 1)"
+          ],
+          "steps": [
+            {
+              "line": 1,
+              "variables": "",
+              "output": "",
+              "note": "Define double. Nothing is calculated yet."
+            },
+            {
+              "line": 4,
+              "variables": "",
+              "output": "",
+              "note": "Call double with 4."
+            },
+            {
+              "line": 2,
+              "variables": "number = 4",
+              "output": "",
+              "note": "4 * 2 is 8. Return it to the call."
+            },
+            {
+              "line": 4,
+              "variables": "result = 8",
+              "output": "",
+              "note": "Store the returned value in result."
+            },
+            {
+              "line": 5,
+              "variables": "result = 8",
+              "output": "8",
+              "note": "Print it."
+            },
+            {
+              "line": 6,
+              "variables": "result = 8",
+              "output": "8",
+              "note": "Call double again, now with 8."
+            },
+            {
+              "line": 2,
+              "variables": "number = 8",
+              "output": "8",
+              "note": "Return 16."
+            },
+            {
+              "line": 6,
+              "variables": "result = 8",
+              "output": "8\n17",
+              "note": "16 + 1 is 17."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "python-functions-def",
+          "lesson": "functions",
+          "text": "Which keyword starts a function definition?",
+          "options": [
+            "def",
+            "function",
+            "void",
+            "return"
+          ],
+          "correctIndex": 0,
+          "explanation": "def introduces a function definition.",
+          "difficulty": -1.8,
+          "expectedSeconds": 12
+        },
+        {
+          "key": "python-functions-first-index",
+          "lesson": "lists",
+          "text": "What does this code print?",
+          "code": "n = [4, 7, 9]\nprint(n[1])",
+          "options": [
+            "4",
+            "9",
+            "7",
+            "1"
+          ],
+          "correctIndex": 2,
+          "explanation": "Indexes start at 0, so index 1 is the second item.",
+          "difficulty": -1.4,
+          "expectedSeconds": 18
+        },
+        {
+          "key": "python-functions-two-calls",
+          "lesson": "functions",
+          "text": "What does this code print?",
+          "code": "def say():\n    print(\"A\", end=\"\")\n\nsay()\nsay()",
+          "options": [
+            "A",
+            "AA",
+            "Nothing",
+            "AAA"
+          ],
+          "correctIndex": 1,
+          "explanation": "The function is called twice, so its body runs twice.",
+          "difficulty": -1.1,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "python-functions-named",
+          "lesson": "parameters",
+          "text": "What does this code print?",
+          "code": "def show(a, b):\n    print(a, b)\n\nshow(b=1, a=2)",
+          "options": [
+            "1 2",
+            "b a",
+            "It stops with an error",
+            "2 1"
+          ],
+          "correctIndex": 3,
+          "explanation": "Named arguments go to the parameters with those names, so their order does not matter.",
+          "difficulty": -0.7,
+          "expectedSeconds": 26
+        },
+        {
+          "key": "python-functions-last-item",
+          "lesson": "lists",
+          "text": "What does this code print?",
+          "code": "n = [4, 7, 9]\nprint(n[-1])",
+          "options": [
+            "4",
+            "7",
+            "9",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "A negative index counts from the end, so -1 is the last item.",
+          "difficulty": -0.4,
+          "expectedSeconds": 20
+        },
+        {
+          "key": "python-functions-not-called",
+          "lesson": "functions",
+          "text": "What does this code print?",
+          "code": "print(\"A\", end=\"\")\n\ndef say():\n    print(\"B\", end=\"\")",
+          "options": [
+            "A",
+            "AB",
+            "BA",
+            "B"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nothing calls say, so its body never runs.",
+          "difficulty": 0.0,
+          "expectedSeconds": 24
+        },
+        {
+          "key": "python-functions-default",
+          "lesson": "parameters",
+          "text": "What does this code print?",
+          "code": "def repeat(text, times=2):\n    print(text * times)\n\nrepeat(\"A\")",
+          "options": [
+            "A",
+            "It stops with an error",
+            "A2",
+            "AA"
+          ],
+          "correctIndex": 3,
+          "explanation": "The call leaves out times, so its default value 2 is used.",
+          "difficulty": 0.3,
+          "expectedSeconds": 28
+        },
+        {
+          "key": "python-functions-pop",
+          "lesson": "list-methods",
+          "text": "What does this code print?",
+          "code": "a = [1, 2, 3]\nb = a.pop()\nprint(b, len(a))",
+          "options": [
+            "1 2",
+            "3 2",
+            "3 3",
+            "2 3"
+          ],
+          "correctIndex": 1,
+          "explanation": "pop removes the last item and returns it. Two items stay in the list.",
+          "difficulty": 0.6,
+          "expectedSeconds": 32
+        },
+        {
+          "key": "python-functions-after-return",
+          "lesson": "return-values",
+          "text": "What does this code print?",
+          "code": "def get():\n    return 1\n    print(2)\n\nprint(get())",
+          "options": [
+            "1 and 2 on two lines",
+            "1",
+            "2 and 1 on two lines",
+            "2"
+          ],
+          "correctIndex": 1,
+          "explanation": "return ends the function, so the line after it never runs.",
+          "difficulty": 0.9,
+          "expectedSeconds": 30
+        },
+        {
+          "key": "python-functions-same-list",
+          "lesson": "lists",
+          "text": "What does this code print?",
+          "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+          "options": [
+            "[1, 2]",
+            "[3]",
+            "It stops with an error",
+            "[1, 2, 3]"
+          ],
+          "correctIndex": 3,
+          "explanation": "b = a does not copy the list. Both names refer to the same list.",
+          "difficulty": 1.2,
+          "expectedSeconds": 34
+        },
+        {
+          "key": "python-functions-no-return",
+          "lesson": "return-values",
+          "text": "What does this code print?",
+          "code": "def add(a, b):\n    c = a + b\n\nprint(add(2, 3))",
+          "options": [
+            "None",
+            "5",
+            "0",
+            "Nothing at all"
+          ],
+          "correctIndex": 0,
+          "explanation": "The function has no return, so the call gives back None, and print shows it.",
+          "difficulty": 1.5,
+          "expectedSeconds": 36
+        },
+        {
+          "key": "python-functions-sort-none",
+          "lesson": "list-methods",
+          "text": "What does this code print?",
+          "code": "a = [3, 1, 2]\na = a.sort()\nprint(a)",
+          "options": [
+            "[1, 2, 3]",
+            "[3, 1, 2]",
+            "None",
+            "It stops with an error"
+          ],
+          "correctIndex": 2,
+          "explanation": "sort orders the list itself and returns None. The assignment then replaces the list with None.",
+          "difficulty": 1.9,
+          "expectedSeconds": 42
+        }
+      ]
     }
   ]
 }

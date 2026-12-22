@@ -299,6 +299,19 @@
     "license": "PSF License Version 2"
   },
   {
+    "key": "python-datastructures",
+    "kind": "Content",
+    "name": "Python documentation: Data structures",
+    "usedFor": "Facts about list methods in the Python course.",
+    "author": "PYTHON SOFTWARE FOUNDATION",
+    "title": "Data Structures",
+    "publication": "Python documentation",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "license": "PSF License Version 2"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",
