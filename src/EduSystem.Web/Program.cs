@@ -1,5 +1,6 @@
 using EduSystem.Web.Components;
 using EduSystem.Web.Data;
+using EduSystem.Web.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,7 @@ builder.Services.AddRazorComponents()
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContextFactory<ApplicationDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddScoped<ContentSeeder>();
 
 var app = builder.Build();
 
@@ -18,6 +20,9 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     await db.Database.MigrateAsync();
+
+    var contentFolder = Path.Combine(app.Environment.ContentRootPath, "Content");
+    await scope.ServiceProvider.GetRequiredService<ContentSeeder>().SeedAsync(contentFolder);
 }
 
 // Configure the HTTP request pipeline.

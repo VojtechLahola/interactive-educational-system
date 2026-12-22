@@ -1,0 +1,529 @@
+[
+  {
+    "slug": "csharp",
+    "name": "C#",
+    "shortName": "C#",
+    "description": "A modern language for web apps, games and desktop programs.",
+    "isAvailable": true,
+    "chapters": [
+      {
+        "slug": "basics",
+        "title": "Basics",
+        "summary": "Output, syntax, comments"
+      },
+      {
+        "slug": "variables",
+        "title": "Variables and types",
+        "summary": "Variables, data types, user input"
+      },
+      {
+        "slug": "decisions",
+        "title": "Decisions",
+        "summary": "If and else, else if, switch"
+      },
+      {
+        "slug": "loops",
+        "title": "Loops",
+        "summary": "For, foreach, while, do-while, break",
+        "lessons": [
+          {
+            "slug": "while-loop",
+            "title": "While loop",
+            "source": "microsoft-iteration",
+            "quote": "A while loop checks its Boolean condition before each iteration.",
+            "points": [
+              "If the condition is false at the start, the body never runs at all.",
+              "Something inside the loop has to change the condition. Otherwise the loop runs forever."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int n = 3;",
+              "while (n > 0)",
+              "{",
+              "    Console.Write(n);",
+              "    n--;",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "n = 3",
+                "output": "",
+                "note": "n starts at 3."
+              },
+              {
+                "line": 2,
+                "variables": "n = 3",
+                "output": "",
+                "note": "3 > 0 is true, so the body runs."
+              },
+              {
+                "line": 4,
+                "variables": "n = 3",
+                "output": "3",
+                "note": "Print n."
+              },
+              {
+                "line": 5,
+                "variables": "n = 2",
+                "output": "3",
+                "note": "n-- makes n one smaller."
+              },
+              {
+                "line": 2,
+                "variables": "n = 2",
+                "output": "3",
+                "note": "2 > 0 is true. Go again."
+              },
+              {
+                "line": 4,
+                "variables": "n = 2",
+                "output": "32",
+                "note": "Print n."
+              },
+              {
+                "line": 5,
+                "variables": "n = 1",
+                "output": "32",
+                "note": "n becomes 1."
+              },
+              {
+                "line": 2,
+                "variables": "n = 1",
+                "output": "32",
+                "note": "1 > 0 is true. Go again."
+              },
+              {
+                "line": 4,
+                "variables": "n = 1",
+                "output": "321",
+                "note": "Print n."
+              },
+              {
+                "line": 5,
+                "variables": "n = 0",
+                "output": "321",
+                "note": "n becomes 0."
+              },
+              {
+                "line": 2,
+                "variables": "n = 0",
+                "output": "321",
+                "note": "0 > 0 is false, so the loop ends."
+              }
+            ]
+          },
+          {
+            "slug": "do-while-loop",
+            "title": "Do-while loop",
+            "source": "microsoft-iteration",
+            "quote": "A do-while loop checks its condition after each iteration, so the body always runs at least once.",
+            "points": [
+              "Use it when the first pass has to happen before you can check anything, for example asking for input and then validating it.",
+              "A while loop with the same condition might not run at all."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int n = 0;",
+              "do",
+              "{",
+              "    Console.Write(n);",
+              "} while (n > 0);"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "n = 0",
+                "output": "",
+                "note": "n starts at 0."
+              },
+              {
+                "line": 4,
+                "variables": "n = 0",
+                "output": "0",
+                "note": "The body runs first, before any check."
+              },
+              {
+                "line": 5,
+                "variables": "n = 0",
+                "output": "0",
+                "note": "0 > 0 is false, so the loop ends after one pass."
+              }
+            ]
+          },
+          {
+            "slug": "for-loop",
+            "title": "For loop",
+            "source": "microsoft-iteration",
+            "quote": "A for loop statement contains three parts: an initializer that runs once before the loop, a condition that's checked before each iteration, and an iterator that runs after each iteration.",
+            "points": [
+              "Use a for loop when you need the position itself, not only the elements.",
+              "If you only read the elements of a collection, foreach is the clearer choice."
+            ],
+            "isCodeFromSource": true,
+            "codeLines": [
+              "for (int i = 0; i < 3; i++)",
+              "{",
+              "    Console.Write(i);",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "i = 0",
+                "output": "",
+                "note": "The initializer runs once. 0 < 3 is true, so the body runs."
+              },
+              {
+                "line": 3,
+                "variables": "i = 0",
+                "output": "0",
+                "note": "Print i."
+              },
+              {
+                "line": 1,
+                "variables": "i = 1",
+                "output": "0",
+                "note": "The iterator i++ runs. 1 < 3 is true."
+              },
+              {
+                "line": 3,
+                "variables": "i = 1",
+                "output": "01",
+                "note": "Print i."
+              },
+              {
+                "line": 1,
+                "variables": "i = 2",
+                "output": "01",
+                "note": "i++ runs again. 2 < 3 is true."
+              },
+              {
+                "line": 3,
+                "variables": "i = 2",
+                "output": "012",
+                "note": "Print i."
+              },
+              {
+                "line": 1,
+                "variables": "i = 3",
+                "output": "012",
+                "note": "i becomes 3. 3 < 3 is false, so the loop ends."
+              }
+            ]
+          },
+          {
+            "slug": "foreach-loop",
+            "title": "Foreach loop",
+            "source": "microsoft-iteration",
+            "quote": "The foreach statement runs its body once for each element in a collection, in order.",
+            "points": [
+              "You do not manage an index, which prevents typical off-by-one errors.",
+              "The iteration variable is read-only, so you cannot assign a new value to it inside the loop."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "string[] names = { \"Ada\", \"Alan\" };",
+              "foreach (string name in names)",
+              "{",
+              "    Console.Write(name + \" \");",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "names has 2 items",
+                "output": "",
+                "note": "The array holds two names."
+              },
+              {
+                "line": 2,
+                "variables": "name = \"Ada\"",
+                "output": "",
+                "note": "Take the first element."
+              },
+              {
+                "line": 4,
+                "variables": "name = \"Ada\"",
+                "output": "Ada",
+                "note": "Print it."
+              },
+              {
+                "line": 2,
+                "variables": "name = \"Alan\"",
+                "output": "Ada",
+                "note": "Take the next element."
+              },
+              {
+                "line": 4,
+                "variables": "name = \"Alan\"",
+                "output": "Ada Alan",
+                "note": "Print it."
+              },
+              {
+                "line": 2,
+                "variables": "no items left",
+                "output": "Ada Alan",
+                "note": "Nothing is left, so the loop ends."
+              }
+            ]
+          },
+          {
+            "slug": "break-and-continue",
+            "title": "Break and continue",
+            "source": "microsoft-iteration",
+            "quote": "The break statement exits the loop immediately, skipping any remaining iterations.",
+            "points": [
+              "The continue statement skips the rest of the current iteration and moves on to the next one.",
+              "In nested loops, both apply only to the loop that directly contains them, unless you use a label (C# 15 and later)."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "for (int i = 0; i < 5; i++)",
+              "{",
+              "    if (i == 1) continue;",
+              "    if (i == 3) break;",
+              "    Console.Write(i);",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "i = 0",
+                "output": "",
+                "note": "0 < 5 is true."
+              },
+              {
+                "line": 5,
+                "variables": "i = 0",
+                "output": "0",
+                "note": "Neither if matches 0, so print it."
+              },
+              {
+                "line": 1,
+                "variables": "i = 1",
+                "output": "0",
+                "note": "1 < 5 is true."
+              },
+              {
+                "line": 3,
+                "variables": "i = 1",
+                "output": "0",
+                "note": "i is 1, so continue skips the print."
+              },
+              {
+                "line": 1,
+                "variables": "i = 2",
+                "output": "0",
+                "note": "2 < 5 is true."
+              },
+              {
+                "line": 5,
+                "variables": "i = 2",
+                "output": "02",
+                "note": "Neither if matches 2, so print it."
+              },
+              {
+                "line": 1,
+                "variables": "i = 3",
+                "output": "02",
+                "note": "3 < 5 is true."
+              },
+              {
+                "line": 4,
+                "variables": "i = 3",
+                "output": "02",
+                "note": "i is 3, so break ends the loop."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "key": "csharp-loops-initializer",
+            "lesson": "for-loop",
+            "text": "How many times does the initializer of a for loop run?",
+            "options": [
+              "Before every iteration",
+              "Once, before the loop",
+              "After every iteration",
+              "Never"
+            ],
+            "correctIndex": 1,
+            "explanation": "The initializer runs once, before the loop starts.",
+            "difficulty": -1.8,
+            "expectedSeconds": 15
+          },
+          {
+            "key": "csharp-loops-for-output",
+            "lesson": "for-loop",
+            "text": "What does this code print?",
+            "code": "for (int i = 0; i < 3; i++)\n{\n    Console.Write(i);\n}",
+            "options": [
+              "123",
+              "0123",
+              "012",
+              "It never stops"
+            ],
+            "correctIndex": 2,
+            "explanation": "i takes the values 0, 1 and 2. When i is 3, the condition is false.",
+            "difficulty": -1.2,
+            "expectedSeconds": 20
+          },
+          {
+            "key": "csharp-loops-condition",
+            "lesson": "for-loop",
+            "text": "Which part of a for loop is checked before each iteration?",
+            "options": [
+              "The condition",
+              "The initializer",
+              "The iterator",
+              "The body"
+            ],
+            "correctIndex": 0,
+            "explanation": "The condition decides whether the next iteration runs.",
+            "difficulty": -0.9,
+            "expectedSeconds": 15
+          },
+          {
+            "key": "csharp-loops-at-least-once",
+            "lesson": "do-while-loop",
+            "text": "Which loop always runs its body at least once?",
+            "options": [
+              "for",
+              "foreach",
+              "while",
+              "do-while"
+            ],
+            "correctIndex": 3,
+            "explanation": "do-while checks its condition after the body, so the body always runs once.",
+            "difficulty": -0.5,
+            "expectedSeconds": 15
+          },
+          {
+            "key": "csharp-loops-zero-times",
+            "lesson": "while-loop",
+            "text": "How many times does the body run?",
+            "code": "int n = 0;\nwhile (n > 0)\n{\n    n--;\n}",
+            "options": [
+              "Once",
+              "Zero times",
+              "Twice",
+              "It never stops"
+            ],
+            "correctIndex": 1,
+            "explanation": "0 > 0 is false at the start, so the body never runs.",
+            "difficulty": -0.1,
+            "expectedSeconds": 25
+          },
+          {
+            "key": "csharp-loops-foreach-read-only",
+            "lesson": "foreach-loop",
+            "text": "What happens if you assign a new value to the iteration variable of a foreach loop?",
+            "code": "foreach (string name in names)\n{\n    name = \"Ada\";\n}",
+            "options": [
+              "The array changes",
+              "The loop restarts",
+              "The code does not compile",
+              "Nothing happens"
+            ],
+            "correctIndex": 2,
+            "explanation": "The iteration variable is read-only, so the compiler reports an error.",
+            "difficulty": 0.3,
+            "expectedSeconds": 25
+          },
+          {
+            "key": "csharp-loops-count-down",
+            "lesson": "for-loop",
+            "text": "What does this code print?",
+            "code": "for (int i = 10; i > 0; i -= 3)\n{\n    Console.Write(i + \" \");\n}",
+            "options": [
+              "10 7 4 1",
+              "10 7 4",
+              "7 4 1",
+              "10 7 4 1 -2"
+            ],
+            "correctIndex": 0,
+            "explanation": "i goes 10, 7, 4, 1. The next value is -2, which is not greater than 0.",
+            "difficulty": 0.7,
+            "expectedSeconds": 35
+          },
+          {
+            "key": "csharp-loops-continue-break",
+            "lesson": "break-and-continue",
+            "text": "What does this code print?",
+            "code": "for (int i = 0; i < 5; i++)\n{\n    if (i == 2) continue;\n    if (i == 4) break;\n    Console.Write(i);\n}",
+            "options": [
+              "0123",
+              "01",
+              "0134",
+              "013"
+            ],
+            "correctIndex": 3,
+            "explanation": "continue skips 2, and break ends the loop at 4.",
+            "difficulty": 1.1,
+            "expectedSeconds": 45
+          },
+          {
+            "key": "csharp-loops-nested-break",
+            "lesson": "break-and-continue",
+            "text": "What does this code print?",
+            "code": "for (int i = 0; i < 3; i++)\n{\n    for (int j = 0; j < 3; j++)\n    {\n        if (j == 1) break;\n        Console.Write(j);\n    }\n}",
+            "options": [
+              "0",
+              "000",
+              "012",
+              "010101"
+            ],
+            "correctIndex": 1,
+            "explanation": "break leaves only the inner loop, so each of the 3 outer passes prints one 0.",
+            "difficulty": 1.5,
+            "expectedSeconds": 50
+          },
+          {
+            "key": "csharp-loops-endless-continue",
+            "lesson": "break-and-continue",
+            "text": "What happens when this code runs?",
+            "code": "int i = 0;\nwhile (i < 5)\n{\n    if (i == 2) continue;\n    i++;\n}",
+            "options": [
+              "It ends when i is 5",
+              "It ends when i is 2",
+              "It never stops",
+              "It does not compile"
+            ],
+            "correctIndex": 2,
+            "explanation": "When i is 2, continue skips i++. i stays 2, so the condition is always true.",
+            "difficulty": 1.9,
+            "expectedSeconds": 60
+          }
+        ]
+      },
+      {
+        "slug": "methods",
+        "title": "Arrays and methods",
+        "summary": "Arrays, parameters, return values"
+      },
+      {
+        "slug": "classes",
+        "title": "Classes",
+        "summary": "Objects, properties, inheritance"
+      }
+    ]
+  },
+  {
+    "slug": "python",
+    "name": "Python",
+    "shortName": "Py",
+    "description": "Planned as the second language, after C# is finished.",
+    "isAvailable": false,
+    "chapters": []
+  },
+  {
+    "slug": "javascript",
+    "name": "JavaScript",
+    "shortName": "JS",
+    "description": "Planned after Python.",
+    "isAvailable": false,
+    "chapters": []
+  }
+]

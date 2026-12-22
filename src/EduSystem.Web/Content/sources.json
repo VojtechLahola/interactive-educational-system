@@ -1,0 +1,71 @@
+[
+  {
+    "key": "microsoft-iteration",
+    "kind": "Content",
+    "name": "Microsoft Learn: Iteration statements",
+    "usedFor": "Definitions, facts and the for loop example in the Loops chapter, and the facts behind its test questions.",
+    "author": "MICROSOFT",
+    "title": "Iteration statements in C#",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/statements/iteration",
+    "license": "CC BY 4.0"
+  },
+  {
+    "key": "w3schools",
+    "kind": "Design",
+    "name": "W3Schools",
+    "usedFor": "The idea of a lesson list on the left, Previous and Next buttons, and a test after the lessons. Its chapter order also guided ours. No text, code or graphics were copied.",
+    "author": "W3SCHOOLS",
+    "title": "C# Tutorial",
+    "publication": "W3Schools",
+    "accessedOn": "2026-12-22",
+    "url": "https://www.w3schools.com/cs/index.php"
+  },
+  {
+    "key": "codecademy",
+    "kind": "Design",
+    "name": "Codecademy",
+    "usedFor": "The idea of a course page with numbered modules that combine lessons and quizzes.",
+    "author": "CODECADEMY",
+    "title": "Learn C#",
+    "publication": "Codecademy",
+    "accessedOn": "2026-12-22",
+    "url": "https://www.codecademy.com/learn/learn-c-sharp/modules/learn-csharp-references"
+  },
+  {
+    "key": "apple-hig",
+    "kind": "Design",
+    "name": "Apple Human Interface Guidelines",
+    "usedFor": "The idea of capsule-shaped buttons and large, easy-to-hit controls. The colours and layout are our own.",
+    "author": "APPLE",
+    "title": "Buttons",
+    "publication": "Human Interface Guidelines",
+    "accessedOn": "2026-12-22",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+  },
+  {
+    "key": "exercism",
+    "kind": "Design",
+    "name": "Exercism",
+    "usedFor": "The idea of grouping practice by concept instead of one long list.",
+    "author": "EXERCISM",
+    "title": "C# Track",
+    "publication": "Exercism",
+    "accessedOn": "2026-12-22",
+    "url": "https://exercism.org/tracks/csharp"
+  },
+  {
+    "key": "elo",
+    "kind": "Method",
+    "name": "Elo rating in education",
+    "usedFor": "The level formula and the target of about 75% correct answers. The weighting by answer time is our own addition.",
+    "author": "PELÁNEK, Radek",
+    "title": "Applications of the Elo rating system in adaptive educational systems",
+    "publication": "Computers & Education",
+    "year": 2016,
+    "accessedOn": "2026-12-22",
+    "url": "https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf"
+  }
+]
