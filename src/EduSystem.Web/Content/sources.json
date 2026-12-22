@@ -1,5 +1,18 @@
 [
   {
+    "key": "microsoft-selection",
+    "kind": "Content",
+    "name": "Microsoft Learn: Selection statements",
+    "usedFor": "Definitions and facts in the Decisions chapter, and the facts behind its test questions.",
+    "author": "MICROSOFT",
+    "title": "Selection statements in C#",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/statements/selection",
+    "license": "CC BY 4.0"
+  },
+  {
     "key": "microsoft-iteration",
     "kind": "Content",
     "name": "Microsoft Learn: Iteration statements",

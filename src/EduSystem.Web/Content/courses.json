@@ -19,7 +19,325 @@
       {
         "slug": "decisions",
         "title": "Decisions",
-        "summary": "If and else, else if, switch"
+        "summary": "If and else, else if, switch",
+        "lessons": [
+          {
+            "slug": "if-and-else",
+            "title": "If and else",
+            "source": "microsoft-selection",
+            "quote": "An if statement runs its block only when its Boolean expression is true.",
+            "points": [
+              "An else block holds the code that runs when the condition is false.",
+              "Only the braces decide which statements belong to a branch. Indentation does not."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int age = 20;",
+              "if (age >= 18)",
+              "{",
+              "    Console.Write(\"adult\");",
+              "}",
+              "else",
+              "{",
+              "    Console.Write(\"child\");",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "age = 20",
+                "output": "",
+                "note": "age starts at 20."
+              },
+              {
+                "line": 2,
+                "variables": "age = 20",
+                "output": "",
+                "note": "20 >= 18 is true, so the first block runs."
+              },
+              {
+                "line": 4,
+                "variables": "age = 20",
+                "output": "adult",
+                "note": "Print adult."
+              },
+              {
+                "line": 6,
+                "variables": "age = 20",
+                "output": "adult",
+                "note": "The else block is skipped."
+              }
+            ]
+          },
+          {
+            "slug": "else-if",
+            "title": "Else if",
+            "source": "microsoft-selection",
+            "quote": "C# evaluates each condition in order and runs the first block whose condition is true, then skips the rest.",
+            "points": [
+              "Order matters, so put the most specific conditions first.",
+              "A final else handles every remaining case."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int score = 82;",
+              "if (score >= 90)",
+              "    Console.Write(\"A\");",
+              "else if (score >= 80)",
+              "    Console.Write(\"B\");",
+              "else",
+              "    Console.Write(\"C\");"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "score = 82",
+                "output": "",
+                "note": "score starts at 82."
+              },
+              {
+                "line": 2,
+                "variables": "score = 82",
+                "output": "",
+                "note": "82 >= 90 is false, so go to the next condition."
+              },
+              {
+                "line": 4,
+                "variables": "score = 82",
+                "output": "",
+                "note": "82 >= 80 is true, so this branch runs."
+              },
+              {
+                "line": 5,
+                "variables": "score = 82",
+                "output": "B",
+                "note": "Print B."
+              },
+              {
+                "line": 6,
+                "variables": "score = 82",
+                "output": "B",
+                "note": "The rest of the chain is skipped."
+              }
+            ]
+          },
+          {
+            "slug": "switch",
+            "title": "Switch",
+            "source": "microsoft-selection",
+            "quote": "When you compare a single value against many discrete cases, a switch statement reads more clearly than a long else if chain.",
+            "points": [
+              "Several case labels can share one body. The default section handles values that no case matches.",
+              "A section with code cannot continue into the next one. It has to end with break or another jump statement, such as return.",
+              "A case can also test a pattern, such as < 0. If it has a when clause, that condition must be true too."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "int day = 6;",
+              "switch (day)",
+              "{",
+              "    case 6:",
+              "    case 7:",
+              "        Console.Write(\"weekend\");",
+              "        break;",
+              "    default:",
+              "        Console.Write(\"workday\");",
+              "        break;",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "day = 6",
+                "output": "",
+                "note": "day starts at 6."
+              },
+              {
+                "line": 2,
+                "variables": "day = 6",
+                "output": "",
+                "note": "Compare day with the cases."
+              },
+              {
+                "line": 4,
+                "variables": "day = 6",
+                "output": "",
+                "note": "6 matches. Cases 6 and 7 share one body."
+              },
+              {
+                "line": 6,
+                "variables": "day = 6",
+                "output": "weekend",
+                "note": "Print weekend."
+              },
+              {
+                "line": 7,
+                "variables": "day = 6",
+                "output": "weekend",
+                "note": "break leaves the switch, so default does not run."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "key": "csharp-decisions-condition-type",
+            "lesson": "if-and-else",
+            "text": "What type of value must the condition of an if statement be?",
+            "options": [
+              "int",
+              "string",
+              "bool",
+              "Any type"
+            ],
+            "correctIndex": 2,
+            "explanation": "The condition is a Boolean expression, so it is either true or false.",
+            "difficulty": -1.8,
+            "expectedSeconds": 15
+          },
+          {
+            "key": "csharp-decisions-else-runs",
+            "lesson": "if-and-else",
+            "text": "When does an else block run?",
+            "options": [
+              "When the condition is false",
+              "When the condition is true",
+              "Always, after the if block",
+              "Never on its own"
+            ],
+            "correctIndex": 0,
+            "explanation": "The else block holds the code for the case when the condition is false.",
+            "difficulty": -1.3,
+            "expectedSeconds": 15
+          },
+          {
+            "key": "csharp-decisions-boundary",
+            "lesson": "if-and-else",
+            "text": "What does this code print?",
+            "code": "int x = 5;\nif (x > 5)\n    Console.Write(\"A\");\nelse\n    Console.Write(\"B\");",
+            "options": [
+              "A",
+              "B",
+              "AB",
+              "Nothing"
+            ],
+            "correctIndex": 1,
+            "explanation": "5 > 5 is false, so the else branch runs.",
+            "difficulty": -0.9,
+            "expectedSeconds": 20
+          },
+          {
+            "key": "csharp-decisions-default",
+            "lesson": "switch",
+            "text": "Which section of a switch handles values that no case matches?",
+            "options": [
+              "else",
+              "break",
+              "when",
+              "default"
+            ],
+            "correctIndex": 3,
+            "explanation": "The default section runs when no case matches.",
+            "difficulty": -0.5,
+            "expectedSeconds": 15
+          },
+          {
+            "key": "csharp-decisions-order",
+            "lesson": "else-if",
+            "text": "What does this code print?",
+            "code": "int score = 95;\nif (score >= 70)\n    Console.Write(\"C\");\nelse if (score >= 90)\n    Console.Write(\"A\");\nelse\n    Console.Write(\"F\");",
+            "options": [
+              "A",
+              "CA",
+              "C",
+              "F"
+            ],
+            "correctIndex": 2,
+            "explanation": "The first true condition wins. 95 >= 70 is already true, so the rest is skipped.",
+            "difficulty": -0.1,
+            "expectedSeconds": 30
+          },
+          {
+            "key": "csharp-decisions-braces",
+            "lesson": "if-and-else",
+            "text": "What does this code print?",
+            "code": "int x = 1;\nif (x > 3)\n    Console.Write(\"A\");\n    Console.Write(\"B\");",
+            "options": [
+              "B",
+              "AB",
+              "A",
+              "Nothing"
+            ],
+            "correctIndex": 0,
+            "explanation": "Without braces, only the first statement belongs to the if. The second one always runs.",
+            "difficulty": 0.4,
+            "expectedSeconds": 35
+          },
+          {
+            "key": "csharp-decisions-stacked",
+            "lesson": "switch",
+            "text": "What does this code print?",
+            "code": "int n = 1;\nswitch (n)\n{\n    case 1:\n    case 2:\n        Console.Write(\"low\");\n        break;\n    default:\n        Console.Write(\"high\");\n        break;\n}",
+            "options": [
+              "high",
+              "low",
+              "lowhigh",
+              "Nothing"
+            ],
+            "correctIndex": 1,
+            "explanation": "Cases 1 and 2 share one body, so 1 prints low.",
+            "difficulty": 0.7,
+            "expectedSeconds": 30
+          },
+          {
+            "key": "csharp-decisions-fall-through",
+            "lesson": "switch",
+            "text": "What happens with this code?",
+            "code": "int n = 1;\nswitch (n)\n{\n    case 1:\n        Console.Write(\"one\");\n    case 2:\n        Console.Write(\"two\");\n        break;\n}",
+            "options": [
+              "It prints one",
+              "It prints onetwo",
+              "It prints two",
+              "It does not compile"
+            ],
+            "correctIndex": 3,
+            "explanation": "A section with code must end with break or another jump statement, so the compiler reports an error.",
+            "difficulty": 1.1,
+            "expectedSeconds": 35
+          },
+          {
+            "key": "csharp-decisions-two-ifs",
+            "lesson": "if-and-else",
+            "text": "What does this code print?",
+            "code": "int x = 10;\nif (x > 5)\n    Console.Write(\"A\");\nif (x > 8)\n    Console.Write(\"B\");\nelse\n    Console.Write(\"C\");",
+            "options": [
+              "A",
+              "B",
+              "AB",
+              "AC"
+            ],
+            "correctIndex": 2,
+            "explanation": "These are two separate if statements. Both conditions are true, so both print.",
+            "difficulty": 1.4,
+            "expectedSeconds": 40
+          },
+          {
+            "key": "csharp-decisions-pattern-when",
+            "lesson": "switch",
+            "text": "What does this code print?",
+            "code": "int t = -5;\nswitch (t)\n{\n    case < 0 when t < -10:\n        Console.Write(\"A\");\n        break;\n    case < 0:\n        Console.Write(\"B\");\n        break;\n    default:\n        Console.Write(\"C\");\n        break;\n}",
+            "options": [
+              "B",
+              "A",
+              "C",
+              "AB"
+            ],
+            "correctIndex": 0,
+            "explanation": "-5 is less than 0, but the when condition -5 < -10 is false. The next case matches.",
+            "difficulty": 1.8,
+            "expectedSeconds": 50
+          }
+        ]
       },
       {
         "slug": "loops",
