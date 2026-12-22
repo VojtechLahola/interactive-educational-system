@@ -213,6 +213,73 @@ button {
     overflow: hidden;
 }
 
+.row.spread {
+    justify-content: space-between;
+}
+
+/* Marks and progress */
+
+.bar {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--ground);
+}
+
+.bar div {
+    height: 100%;
+    border-radius: 6px;
+    background: var(--chart);
+}
+
+.bar .weak {
+    background: var(--chart-weak);
+}
+
+.bar.thin {
+    height: 6px;
+    background: var(--track);
+}
+
+.check {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--on-fill);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.heat {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--heat-0);
+}
+
+.heat.level-1 {
+    background: var(--heat-1);
+}
+
+.heat.level-2 {
+    background: var(--heat-2);
+}
+
+.heat.level-3 {
+    background: var(--heat-3);
+}
+
+.heat.level-4 {
+    background: var(--heat-4);
+}
+
+.heat.today {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+
 /* Buttons */
 
 .button {
@@ -261,6 +328,47 @@ button {
     cursor: default;
 }
 
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+}
+
+.icon-button:hover {
+    background: var(--ground);
+}
+
+/* Dialog */
+
+.dialog {
+    width: min(640px, calc(100% - 32px));
+    max-height: min(640px, calc(100dvh - 32px));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    background: var(--surface);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.dialog::backdrop {
+    background: var(--backdrop);
+}
+
+@media (max-width: 520px) {
+    .dialog {
+        margin-top: 16px;
+    }
+}
+
 /* Forms */
 
 .form {
@@ -280,7 +388,7 @@ button {
     font-weight: 600;
 }
 
-.field input {
+.field input, .field textarea {
     width: 100%;
     min-height: 54px;
     padding: 0 18px;
@@ -289,6 +397,13 @@ button {
     background: var(--surface);
     color: var(--ink);
     font: inherit;
+}
+
+.field textarea {
+    display: block;
+    min-height: 120px;
+    padding: 14px 18px;
+    resize: vertical;
 }
 
 .field input.invalid {

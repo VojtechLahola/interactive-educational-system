@@ -33,22 +33,6 @@
     margin-bottom: 5px;
 }
 
-.bar {
-    height: 12px;
-    border-radius: 6px;
-    background: var(--ground);
-}
-
-.bar div {
-    height: 100%;
-    border-radius: 6px;
-    background: var(--chart);
-}
-
-.bar .weak {
-    background: var(--chart-weak);
-}
-
 .scroll {
     overflow-x: auto;
 }
