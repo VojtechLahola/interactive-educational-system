@@ -1,0 +1,21 @@
+@using EduSystem.Core.Activity
+@using EduSystem.Web.Services
+@inject ActivityService Activity
+
+@if (streak.Current > 0)
+{
+    <a class="streak" href="profile#activity">
+        <span class="dot @(streak.IsTodayDone ? "done" : null)" aria-hidden="true"></span>
+        <span>@streak.Current day streak<span class="visually-hidden">@(streak.IsTodayDone ? ", today is done" : ", answer a question today to keep it")</span></span>
+    </a>
+}
+
+@code {
+    private Streak streak = new(0, 0, false);
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync() =>
+        streak = (await Activity.GetAsync(await Authentication.GetUserIdAsync())).Streak;
+}
