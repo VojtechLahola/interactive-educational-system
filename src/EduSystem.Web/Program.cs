@@ -69,6 +69,12 @@ if (!app.Environment.IsDevelopment())
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
+app.Use((context, next) =>
+{
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "same-origin";
+    return next();
+});
 
 app.UseRouting();
 app.UseAuthentication();
@@ -86,6 +92,6 @@ app.MapPost("/logout", async (SignInManager<ApplicationUser> signInManager, IFor
 app.MapGet("/search", async (string? q, SearchService search) => TypedResults.Ok(await search.SearchAsync(q ?? "")))
     .RequireAuthorization();
 app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+    .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = "'none'");
 
 app.Run();
