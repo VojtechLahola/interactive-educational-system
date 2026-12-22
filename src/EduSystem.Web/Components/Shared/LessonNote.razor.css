@@ -1,0 +1,52 @@
+details {
+    scroll-margin-top: 16px;
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+
+details[open] summary::before {
+    transform: rotate(45deg);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 44em;
+    padding-top: 10px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+}

@@ -1,0 +1,91 @@
+@using EduSystem.Web.Services
+@using Note = EduSystem.Core.Model.LessonNote
+@rendermode InteractiveServer
+@inject NoteService Notes
+@inject ILogger<LessonNote> Logger
+
+<details class="card" id="note" open="@isOpen">
+    <summary>@(savedText is "" ? "Add a note" : "My note")</summary>
+    <div class="content">
+        <div class="field">
+            <label class="small muted" for="note-text">Only you can see this note</label>
+            <textarea id="note-text" rows="5" maxlength="@Note.MaxLength" readonly="@(!RendererInfo.IsInteractive)"
+                      @bind="text" @bind:event="oninput"></textarea>
+        </div>
+        @if (hasError)
+        {
+            <p class="form-error" role="alert">The note could not be saved. Try again.</p>
+        }
+        <div class="row">
+            <button class="button soft" type="button" @onclick="SaveAsync" disabled="@isSaving">Save note</button>
+            <span role="status">
+                @if (IsChanged)
+                {
+                    <span class="muted">Not saved yet</span>
+                }
+                else if (result is not null)
+                {
+                    <span class="form-success">@result</span>
+                }
+            </span>
+            @if (text.Length >= CounterStart)
+            {
+                <span class="small muted">@CharactersLeft</span>
+            }
+            <a class="all" href="notes">All my notes</a>
+        </div>
+    </div>
+</details>
+
+@code {
+    private const int CounterStart = 1800;
+
+    private string text = "", savedText = "", userId = "";
+    private string? result;
+    private bool isOpen, isSaving, hasError;
+
+    [Parameter, EditorRequired] public int LessonId { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private bool IsChanged => text.Trim() != savedText;
+
+    private string CharactersLeft => (Note.MaxLength - text.Length) switch
+    {
+        1 => "1 character left",
+        var left => $"{left} characters left"
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        userId = await Authentication.GetUserIdAsync();
+        text = savedText = await Notes.GetAsync(userId, LessonId);
+        isOpen = savedText is not "";
+    }
+
+    private async Task SaveAsync()
+    {
+        if (!IsChanged && savedText is "")
+        {
+            return;
+        }
+
+        isSaving = true;
+        hasError = false;
+        try
+        {
+            savedText = await Notes.SaveAsync(userId, LessonId, text);
+            result = savedText is "" ? "Note deleted" : "Saved";
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "The note for lesson {LessonId} could not be saved.", LessonId);
+            hasError = true;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+}
