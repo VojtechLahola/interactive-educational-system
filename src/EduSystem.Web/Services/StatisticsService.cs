@@ -58,7 +58,7 @@ public class StatisticsService(IDbContextFactory<ApplicationDbContext> dbFactory
             .Include(s => s.Chapter)
             .Include(s => s.Answers).ThenInclude(a => a.Question!.Lesson)
             .Where(s => s.UserId == userId && s.FinishedAt != null && s.Chapter!.Course!.Slug == courseSlug)
-            .OrderByDescending(s => s.Id)
+            .OrderByDescending(s => s.FinishedAt)
             .AsSplitQuery()
             .ToListAsync();
 

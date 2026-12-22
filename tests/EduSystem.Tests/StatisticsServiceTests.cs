@@ -52,6 +52,32 @@ public class StatisticsServiceTests
     }
 
     [Fact]
+    public async Task Newest_test_is_the_one_that_was_finished_last()
+    {
+        using var database = await TestDatabase.CreateAsync();
+        var tests = new TestService(database, TimeProvider.System);
+        await using var db = database.CreateDbContext();
+        var chapters = await db.Chapters.Where(c => c.Course!.Slug == "csharp").OrderBy(c => c.Order).ToListAsync();
+
+        var waiting = await tests.StartAsync(TestDatabase.UserId, chapters[0].Id);
+        await FinishAsync(await tests.StartAsync(TestDatabase.UserId, chapters[1].Id));
+        await FinishAsync(waiting);
+
+        var statistics = await new StatisticsService(database).GetAsync(TestDatabase.UserId, "csharp");
+        Assert.Equal([chapters[0].Title, chapters[1].Title], statistics.Tests.Select(t => t.ChapterTitle));
+        Assert.Equal(statistics.Level, statistics.Tests[0].LevelAfter);
+
+        async Task FinishAsync(TestSession session)
+        {
+            while (await tests.GetNextQuestionAsync(TestDatabase.UserId, session.Id) is { } question)
+            {
+                await tests.SubmitAnswerAsync(
+                    TestDatabase.UserId, session.Id, question.Id, question.CorrectIndex, TimeSpan.FromSeconds(5));
+            }
+        }
+    }
+
+    [Fact]
     public async Task Tested_courses_start_with_the_newest_result()
     {
         using var database = await TestDatabase.CreateAsync();
