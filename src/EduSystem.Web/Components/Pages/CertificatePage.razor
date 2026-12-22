@@ -1,0 +1,70 @@
+@page "/certificate/{ExamId:int}"
+@layout FocusLayout
+@using System.Globalization
+@inject ExamService Exams
+@inject NavigationManager Navigation
+
+@if (certificate is not null)
+{
+    <PageTitle>@certificate.Course.Name certificate</PageTitle>
+    <HeadContent>
+        <style>@@page { size: A4 landscape; margin: 0; }</style>
+    </HeadContent>
+
+    <main>
+        <div class="row spread tools">
+            <a class="button soft" href="learn?course=@certificate.Course.Slug">Back to the chapters</a>
+            <button type="button" class="button" onclick="window.print()">Print or save as PDF</button>
+        </div>
+        <article class="sheet">
+            <div class="panel">
+                <span class="icon" aria-hidden="true">@certificate.Course.ShortName</span>
+                <div>
+                    <p class="label">What the course covers</p>
+                    <ul>
+                        @foreach (var chapter in certificate.Chapters)
+                        {
+                            <li>@chapter</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="content">
+                <h1>Certificate of completion</h1>
+                <div>
+                    <p class="name @(certificate.StudentName.Length > 24 ? "long" : null)">@certificate.StudentName</p>
+                    <p class="reason">finished all chapters of the <strong>@certificate.Course.Name</strong> course and passed its final exam.</p>
+                </div>
+                <dl>
+                    <div>
+                        <dt>Final exam</dt>
+                        <dd>@certificate.Score.Correct of @certificate.Score.Total correct (@certificate.Score.Percent%)</dd>
+                    </div>
+                    <div>
+                        <dt>Date</dt>
+                        <dd>@certificate.PassedAt.ToString("d MMMM yyyy", CultureInfo.InvariantCulture)</dd>
+                    </div>
+                </dl>
+                <p class="note">This is a certificate of completion from a learning app. It is not an official diploma or qualification.</p>
+            </div>
+        </article>
+    </main>
+}
+
+@code {
+    private Certificate? certificate;
+
+    [Parameter] public int ExamId { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        certificate = await Exams.GetCertificateAsync(await Authentication.GetUserIdAsync(), ExamId);
+        if (certificate is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+}

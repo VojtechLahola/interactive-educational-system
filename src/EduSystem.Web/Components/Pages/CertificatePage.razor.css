@@ -1,0 +1,166 @@
+main {
+    max-width: 1123px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+}
+
+.tools {
+    margin-bottom: 24px;
+}
+
+.sheet {
+    color-scheme: light;
+    display: flex;
+    min-height: 794px;
+    border-radius: 28px;
+    background: var(--surface);
+    color: var(--ink);
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.panel {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 64px 44px;
+    background: var(--plum);
+    color: var(--on-fill);
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 124px;
+    height: 124px;
+    border-radius: 34px;
+    background: var(--mango);
+    color: var(--on-mango);
+    font: 600 44px var(--code);
+}
+
+.label {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    padding: 7px 0;
+    border-top: 1px solid var(--hero-tile);
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 64px 68px;
+}
+
+h1 {
+    color: var(--link);
+    font-size: 26px;
+    letter-spacing: 0;
+}
+
+.name {
+    padding-bottom: 20px;
+    border-bottom: 4px solid var(--mango);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.name.long {
+    font-size: 42px;
+}
+
+.reason {
+    max-width: 26em;
+    margin-top: 22px;
+    font-size: 22px;
+}
+
+dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 64px;
+    margin: 0;
+}
+
+dt {
+    color: var(--muted);
+}
+
+dd {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+@media screen and (max-width: 860px) {
+    .sheet {
+        flex-direction: column-reverse;
+        min-height: 0;
+    }
+
+    .panel {
+        flex-basis: auto;
+        padding: 32px 28px;
+    }
+
+    .icon {
+        width: 84px;
+        height: 84px;
+        border-radius: 24px;
+        font-size: 30px;
+    }
+
+    .content {
+        padding: 36px 28px;
+    }
+
+    .name {
+        font-size: 40px;
+    }
+
+    .name.long {
+        font-size: 30px;
+    }
+}
+
+@media print {
+    main {
+        max-width: none;
+        padding: 0;
+    }
+
+    .tools {
+        display: none;
+    }
+
+    .sheet {
+        width: 297mm;
+        height: 209.9mm;
+        min-height: 0;
+        border-radius: 0;
+    }
+}
