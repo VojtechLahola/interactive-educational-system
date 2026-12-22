@@ -91,6 +91,15 @@ pre code {
     color: var(--muted);
 }
 
+.option.picked {
+    border-color: var(--ring);
+}
+
+.option.picked .mark {
+    background: var(--plum);
+    color: var(--on-fill);
+}
+
 .option.good {
     border-color: var(--green);
     background: var(--green-soft);

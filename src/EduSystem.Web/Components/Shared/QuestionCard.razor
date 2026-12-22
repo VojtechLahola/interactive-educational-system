@@ -13,23 +13,26 @@
         @for (var i = 0; i < Question.Options.Count; i++)
         {
             var index = i;
-            <button type="button" class="option @OptionClass(index)" disabled="@(!RendererInfo.IsInteractive || IsAnswered)" @onclick="() => OnAnswer.InvokeAsync(index)">
+            <button type="button" class="option @OptionClass(index)" disabled="@(!RendererInfo.IsInteractive || IsAnswered)" aria-pressed="@PressedState(index)" @onclick="() => OnAnswer.InvokeAsync(index)">
                 <span class="mark" aria-hidden="true">@OptionMark(index)</span>
                 <span class="text">@Question.Options[index]</span>
                 <strong>@OptionLabel(index)</strong>
             </button>
         }
     </div>
-    <div class="feedback" aria-live="polite">
-        @if (IsAnswered)
-        {
-            <div class="why">
-                <strong class="@(IsCorrect ? "good" : "bad")">@(IsCorrect ? "Correct" : "Wrong")</strong>
-                <p>@Question.Explanation <span class="muted">@Hint</span></p>
-            </div>
-            <button type="button" class="button" @onclick="OnNext">@NextText</button>
-        }
-    </div>
+    @if (!IsExam)
+    {
+        <div class="feedback" aria-live="polite">
+            @if (IsAnswered)
+            {
+                <div class="why">
+                    <strong class="@(IsCorrect ? "good" : "bad")">@(IsCorrect ? "Correct" : "Wrong")</strong>
+                    <p>@Question.Explanation <span class="muted">@Hint</span></p>
+                </div>
+                <button type="button" class="button" @onclick="OnNext">@NextText</button>
+            }
+        </div>
+    }
 </section>
 
 @code {
@@ -45,8 +48,10 @@
     [Parameter] public bool FocusFirst { get; set; }
     [Parameter] public EventCallback<int> OnAnswer { get; set; }
     [Parameter] public EventCallback OnNext { get; set; }
+    // An exam shows only what was picked, and the answer can still be changed.
+    [Parameter] public bool IsExam { get; set; }
 
-    private bool IsAnswered => SelectedIndex is not null;
+    private bool IsAnswered => SelectedIndex is not null && !IsExam;
     private bool IsCorrect => SelectedIndex == Question.CorrectIndex;
 
     protected override void OnParametersSet()
@@ -65,10 +70,13 @@
     }
 
     private bool IsCorrectOption(int index) => IsAnswered && index == Question.CorrectIndex;
-    private bool IsWrongOption(int index) => !IsCorrect && index == SelectedIndex;
+    private bool IsWrongOption(int index) => IsAnswered && !IsCorrect && index == SelectedIndex;
+    private bool IsPicked(int index) => IsExam && index == SelectedIndex;
+
+    private string? PressedState(int index) => IsExam ? (IsPicked(index) ? "true" : "false") : null;
 
     private string OptionClass(int index) =>
-        IsCorrectOption(index) ? "good" : IsWrongOption(index) ? "bad" : IsAnswered ? "faded" : "";
+        IsCorrectOption(index) ? "good" : IsWrongOption(index) ? "bad" : IsAnswered ? "faded" : IsPicked(index) ? "picked" : "";
 
     private string OptionMark(int index) =>
         IsCorrectOption(index) ? "✓" : IsWrongOption(index) ? "✕" : ((char)('A' + index)).ToString();
@@ -76,5 +84,6 @@
     private string OptionLabel(int index) =>
         IsCorrectOption(index) ? (IsCorrect ? "Correct" : "Correct answer")
         : IsWrongOption(index) ? "Wrong"
+        : IsPicked(index) ? "Your answer"
         : "";
 }
