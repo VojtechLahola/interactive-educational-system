@@ -1,7 +1,7 @@
 .code {
     padding: 18px 0;
-    background: var(--ink);
-    color: #fbf3f9;
+    background: var(--code-ground);
+    color: var(--code-ink);
     font: 400 16px/1.7 var(--code);
     font-variant-ligatures: none;
     overflow-x: auto;
@@ -17,13 +17,17 @@
 }
 
 .line.active {
-    background: #6e3b68;
+    background: var(--code-active);
 }
 
 .number {
     min-width: 20px;
-    color: #cdb4c7;
+    color: var(--code-number);
     text-align: right;
+}
+
+.active .number {
+    color: var(--code-ink);
 }
 
 .state {

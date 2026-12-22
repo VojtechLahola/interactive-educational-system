@@ -37,7 +37,7 @@ a:hover {
 
 a[aria-current] {
     background: var(--mango-soft);
-    color: var(--plum);
+    color: var(--link);
 }
 
 .test {

@@ -32,7 +32,7 @@
 
 .group ::deep .item.active {
     background: var(--plum);
-    color: #fff;
+    color: var(--on-fill);
 }
 
 .group ::deep .profile {
@@ -41,5 +41,5 @@
 }
 
 .group ::deep .profile.active {
-    box-shadow: 0 0 0 3px var(--plum);
+    box-shadow: 0 0 0 3px var(--ring);
 }

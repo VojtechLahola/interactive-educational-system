@@ -6,7 +6,7 @@
     height: 44px;
     border-radius: 50%;
     background: var(--mango);
-    color: var(--ink);
+    color: var(--on-mango);
     font-weight: 700;
 }
 

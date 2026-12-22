@@ -6,8 +6,8 @@
     gap: 36px 48px;
     padding: 40px;
     border-radius: 40px;
-    background: var(--plum);
-    color: #fff;
+    background: var(--hero);
+    color: var(--on-fill);
 }
 
 .intro {
@@ -43,7 +43,7 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    color: #fff;
+    color: var(--on-fill);
     font-weight: 600;
     text-decoration: none;
 }
@@ -55,17 +55,17 @@
     width: 124px;
     height: 124px;
     border-radius: 34px;
-    background: var(--plum-tile);
+    background: var(--hero-tile);
     font: 600 44px var(--code);
 }
 
 .tile:hover .icon {
-    background: #85507f;
+    background: var(--hero-tile-hover);
 }
 
 .tile[aria-current] .icon {
     background: var(--mango);
-    color: var(--ink);
+    color: var(--on-mango);
 }
 
 .tile:focus-visible {
@@ -114,7 +114,7 @@
 
 .finished .number {
     background: var(--plum);
-    color: #fff;
+    color: var(--on-fill);
 }
 
 .current {
@@ -127,8 +127,8 @@
 
 .current .number {
     background: var(--surface);
-    color: var(--plum);
-    box-shadow: inset 0 0 0 2px var(--plum);
+    color: var(--link);
+    box-shadow: inset 0 0 0 2px var(--ring);
 }
 
 @media (max-width: 520px) {

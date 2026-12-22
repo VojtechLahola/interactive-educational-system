@@ -31,25 +31,52 @@
 }
 
 :root {
-    --ink: #2a1628;
-    --muted: #6b5567;
-    --ground: #f1e6ee;
-    --surface: #fffcfe;
-    --line: #eadde6;
-    --plum: #5b2a56;
-    --plum-dark: #3d1a39;
-    --plum-soft: #ead9e5;
-    --plum-tile: #764370;
+    color-scheme: light dark;
+    --ink: light-dark(#2a1628, #f8edf5);
+    --muted: light-dark(#6b5567, #c9b0c4);
+    --ground: light-dark(#f1e6ee, #1d101c);
+    --surface: light-dark(#fffcfe, #2d1b2b);
+    --line: light-dark(#eadde6, #452e42);
+    --field-line: light-dark(#937a8d, #92778c);
+    --link: light-dark(#5b2a56, #f0b8e6);
+    --link-hover: light-dark(#3d1a39, #ffd9f8);
+    --ring: light-dark(#5b2a56, #f0b8e6);
+    --focus: light-dark(#c4511a, #ffb454);
+
+    --plum: light-dark(#5b2a56, #8a4a82);
+    --plum-hover: light-dark(#3d1a39, #9d5894);
+    --plum-soft: light-dark(#ead9e5, #4a3046);
+    --plum-soft-hover: light-dark(#dfc8d9, #5b3e57);
+    --on-fill: #fff;
+    --hero: light-dark(#5b2a56, #4a2446);
+    --hero-tile: light-dark(#764370, #6d3f68);
+    --hero-tile-hover: light-dark(#85507f, #7d4b77);
     --mango: #ffb454;
-    --mango-soft: #ffe1bd;
-    --chart: #93398a;
-    --chart-weak: #c4511a;
-    --green: #1f7a45;
-    --green-ink: #17613a;
-    --green-soft: #d5f0dd;
-    --red: #b3261e;
-    --red-ink: #9c1f18;
-    --red-soft: #fbdcd8;
+    --mango-hover: #ffc67d;
+    --mango-soft: light-dark(#ffe1bd, #573628);
+    --on-mango: #2a1628;
+
+    --code-ground: light-dark(#2a1628, #412a3e);
+    --code-ink: #fbf3f9;
+    --code-active: light-dark(#6e3b68, #754370);
+    --code-number: #cdb4c7;
+
+    --track: light-dark(#dcc9d7, #4d364a);
+    --chart: light-dark(#93398a, #d480ca);
+    --chart-weak: light-dark(#c4511a, #f08d50);
+    --heat-0: light-dark(#f1e6ee, #402b3d);
+    --heat-1: light-dark(#dcb4d5, #6d4167);
+    --heat-2: light-dark(#bf78b5, #9a5891);
+    --heat-3: light-dark(#93398a, #cc7ec1);
+    --heat-4: light-dark(#5b2a56, #f6c4ed);
+
+    --green: light-dark(#1f7a45, #27814c);
+    --green-ink: light-dark(#17613a, #90dfad);
+    --green-soft: light-dark(#d5f0dd, #1d3d2b);
+    --red: light-dark(#b3261e, #cb4139);
+    --red-ink: light-dark(#9c1f18, #ffb4ab);
+    --red-soft: light-dark(#fbdcd8, #55262a);
+    --backdrop: light-dark(#1d101c66, #0c060cb3);
     --code: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 }
 
@@ -85,11 +112,11 @@ h2 {
 }
 
 a {
-    color: var(--plum);
+    color: var(--link);
 }
 
 a:hover {
-    color: var(--plum-dark);
+    color: var(--link-hover);
 }
 
 button {
@@ -98,7 +125,7 @@ button {
 }
 
 :focus-visible {
-    outline: 3px solid var(--chart-weak);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
 }
 
@@ -178,14 +205,14 @@ button {
     border: 0;
     border-radius: 999px;
     background: var(--plum);
-    color: #fff;
+    color: var(--on-fill);
     font-weight: 600;
     text-decoration: none;
 }
 
 .button:hover {
-    background: var(--plum-dark);
-    color: #fff;
+    background: var(--plum-hover);
+    color: var(--on-fill);
 }
 
 .button.soft {
@@ -194,16 +221,16 @@ button {
 }
 
 .button.soft:hover {
-    background: #dfc8d9;
+    background: var(--plum-soft-hover);
 }
 
 .button.mango {
     background: var(--mango);
-    color: var(--ink);
+    color: var(--on-mango);
 }
 
 .button.mango:hover {
-    background: #ffc67d;
+    background: var(--mango-hover);
 }
 
 .button:active {
@@ -238,7 +265,7 @@ button {
     width: 100%;
     min-height: 54px;
     padding: 0 18px;
-    border: 1px solid #937a8d;
+    border: 1px solid var(--field-line);
     border-radius: 16px;
     background: var(--surface);
     color: var(--ink);
