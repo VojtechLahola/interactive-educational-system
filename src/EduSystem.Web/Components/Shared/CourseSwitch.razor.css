@@ -1,0 +1,18 @@
+nav {
+    flex: 0 1 380px;
+    background: var(--surface);
+}
+
+a {
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+a:hover span {
+    color: var(--ink);
+}
+
+a[aria-current] span {
+    background: var(--plum);
+    color: var(--on-fill);
+}

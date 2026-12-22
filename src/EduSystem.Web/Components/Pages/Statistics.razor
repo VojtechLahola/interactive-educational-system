@@ -1,10 +1,17 @@
 @page "/statistics"
+@inject CourseService Courses
 @inject StatisticsService StatisticsData
 
 <PageTitle>My statistics</PageTitle>
 
 <main class="page">
-    <h1>My statistics</h1>
+    <div class="row spread">
+        <h1>My statistics</h1>
+        @if (testedCourses.Count > 1)
+        {
+            <CourseSwitch Courses="testedCourses.OrderBy(c => c.Order)" Selected="course" Page="statistics" />
+        }
+    </div>
     @if (statistics.Tests is [var latest, ..])
     {
         <div class="tiles">
@@ -31,7 +38,7 @@
                 }
                 @if (statistics.WeakestTopic is { } weakest)
                 {
-                    <div><a class="button soft" href="learn/csharp/@weakest.ChapterSlug/@weakest.LessonSlug">Read @weakest.Title again</a></div>
+                    <div><a class="button soft" href="learn/@course.Slug/@weakest.ChapterSlug/@weakest.LessonSlug">Read @weakest.Title again</a></div>
                 }
             </section>
         </div>
@@ -76,15 +83,25 @@
     private const int RecentTests = 10;
     private const int TestsInChart = 12;
 
+    private List<Course> testedCourses = [];
+    private Course course = default!;
     private UserStatistics statistics = default!;
     private List<int> levels = [];
+
+    [SupplyParameterFromQuery(Name = "course")]
+    private string? CourseSlug { get; set; }
 
     [CascadingParameter]
     private Task<AuthenticationState> Authentication { get; set; } = default!;
 
     protected override async Task OnInitializedAsync()
     {
-        statistics = await StatisticsData.GetAsync(await Authentication.GetUserIdAsync(), "csharp");
+        var userId = await Authentication.GetUserIdAsync();
+        testedCourses = await StatisticsData.GetTestedCoursesAsync(userId);
+        course = testedCourses.Find(c => c.Slug == CourseSlug)
+            ?? testedCourses.FirstOrDefault()
+            ?? (await Courses.GetCoursesAsync())[0];
+        statistics = await StatisticsData.GetAsync(userId, course.Slug);
         levels = statistics.Tests.Take(TestsInChart).Reverse().Select(t => t.LevelAfter).ToList();
     }
 }

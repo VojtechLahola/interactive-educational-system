@@ -1,0 +1,14 @@
+@using EduSystem.Core.Model
+
+<nav class="segmented" aria-label="Course">
+    @foreach (var course in Courses)
+    {
+        <a href="@Page?course=@course.Slug" aria-current="@(course == Selected ? "true" : null)"><span>@course.Name</span></a>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<Course> Courses { get; set; } = [];
+    [Parameter, EditorRequired] public Course Selected { get; set; } = default!;
+    [Parameter, EditorRequired] public string Page { get; set; } = "";
+}
