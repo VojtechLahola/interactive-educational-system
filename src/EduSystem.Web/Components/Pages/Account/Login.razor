@@ -51,9 +51,9 @@
         }
         else
         {
-            message = result.IsLockedOut
-                ? "Too many attempts. Wait a few minutes and try again."
-                : "The email or password is not correct.";
+            // One text for all cases, because only an existing account can be locked.
+            message = "The email or password is not correct, or there were too many attempts. "
+                + "Check them, or wait 5 minutes and try again.";
         }
     }
 
