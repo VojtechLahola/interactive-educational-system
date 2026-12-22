@@ -1,3 +1,5 @@
+@using System.Globalization
+
 <span class="avatar @(IsLarge ? "large" : null)" aria-hidden="true">@Initials</span>
 
 @code {
@@ -12,9 +14,12 @@
             return words switch
             {
                 [] => "?",
-                [var only] => only[..1].ToUpper(),
-                [var first, .., var last] => (first[..1] + last[..1]).ToUpper()
+                [var only] => FirstLetter(only),
+                [var first, .., var last] => FirstLetter(first) + FirstLetter(last)
             };
         }
     }
+
+    // An emoji takes two chars, so cutting after the first one would break it.
+    private static string FirstLetter(string word) => StringInfo.GetNextTextElement(word).ToUpper();
 }
