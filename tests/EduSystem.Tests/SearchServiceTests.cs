@@ -84,7 +84,7 @@ public class SearchServiceTests
         using var database = await TestDatabase.CreateAsync();
         await AddCourseAsync(database, isAvailable: true);
 
-        var groups = await new SearchService(database).SearchAsync("r");
+        var groups = await new SearchService(database).SearchAsync("ss");
 
         Assert.Equal(20, groups.Sum(g => g.Results.Count));
         Assert.Contains(groups[^1].Results, r => r.Title == "Zebra crossing");

@@ -83,7 +83,7 @@ public class ActivityServiceTests
     {
         using var database = await TestDatabase.CreateAsync();
         await using var db = database.CreateDbContext();
-        var lessonIds = await db.Lessons.Where(l => l.Chapter!.Slug == "basics").Select(l => l.Id).ToListAsync();
+        var lessonIds = await db.Lessons.Where(l => l.Chapter!.Slug == "basics" && l.Chapter.Course!.Slug == "csharp").Select(l => l.Id).ToListAsync();
 
         await ReadAsync(database, lessonIds.SkipLast(1));
         Assert.Equal(["First lesson"], await GetEarnedAsync(database));
@@ -166,7 +166,7 @@ public class ActivityServiceTests
     {
         await using var db = database.CreateDbContext();
         var questions = await db.Questions
-            .Where(q => q.Chapter!.Slug == "basics")
+            .Where(q => q.Chapter!.Slug == "basics" && q.Chapter.Course!.Slug == "csharp")
             .Take(correct + wrong)
             .ToListAsync();
         db.TestSessions.Add(new TestSession

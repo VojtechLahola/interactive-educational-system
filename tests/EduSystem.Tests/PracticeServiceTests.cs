@@ -184,7 +184,7 @@ public sealed class PracticeServiceTests : IAsyncLifetime
     private async Task<TestSession> StartTestAsync()
     {
         await using var db = database.CreateDbContext();
-        var chapterId = await db.Chapters.Where(c => c.Slug == "loops").Select(c => c.Id).SingleAsync();
+        var chapterId = await db.Chapters.Where(c => c.Slug == "loops" && c.Course!.Slug == "csharp").Select(c => c.Id).SingleAsync();
         return await tests.StartAsync(TestDatabase.UserId, chapterId);
     }
 
