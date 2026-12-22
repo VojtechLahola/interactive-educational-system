@@ -120,6 +120,12 @@
 
     private async Task NextAsync()
     {
+        // A double click must not skip the new question.
+        if (answer is null)
+        {
+            return;
+        }
+
         if (nextQuestion is null)
         {
             result = await Tests.GetResultAsync(userId, session.Id);
