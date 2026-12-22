@@ -4,4 +4,10 @@
         <NavLink class="item" href="statistics">Statistics</NavLink>
         <NavLink class="item" href="sources">Sources</NavLink>
     </nav>
+    <AuthorizeView>
+        <form class="group" action="logout" method="post">
+            <AntiforgeryToken />
+            <button class="item" type="submit">Sign out</button>
+        </form>
+    </AuthorizeView>
 </header>

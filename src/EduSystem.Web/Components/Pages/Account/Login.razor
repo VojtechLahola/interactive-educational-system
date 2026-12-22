@@ -1,0 +1,68 @@
+@page "/login"
+@inject SignInManager<ApplicationUser> SignInManager
+@inject NavigationManager Navigation
+
+<AuthForm Title="Learn programming" Subtext="Short lessons, and tests that adapt to you.">
+    <ChildContent>
+        <EditForm class="form" Model="Input" OnValidSubmit="SignInAsync" FormName="login">
+            <DataAnnotationsValidator />
+            @if (message is not null)
+            {
+                <p class="form-error" role="alert">@message</p>
+            }
+            <div class="field">
+                <label for="email">Email</label>
+                <InputText id="email" type="email" autocomplete="username" @bind-Value="Input.Email" />
+                <ValidationMessage For="() => Input.Email" />
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <InputText id="password" type="password" autocomplete="current-password" @bind-Value="Input.Password" />
+                <ValidationMessage For="() => Input.Password" />
+            </div>
+            <button class="button" type="submit">Sign in</button>
+        </EditForm>
+    </ChildContent>
+    <Links>
+        <a href="register">Create new account</a>
+        <a href="forgot-password">Forgot password?</a>
+    </Links>
+</AuthForm>
+
+@code {
+    private string? message;
+
+    [SupplyParameterFromForm]
+    private InputModel Input { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    protected override void OnInitialized() => Input ??= new();
+
+    private async Task SignInAsync()
+    {
+        var result = await SignInManager.PasswordSignInAsync(
+            Input.Email, Input.Password, isPersistent: true, lockoutOnFailure: true);
+
+        if (result.Succeeded)
+        {
+            Navigation.NavigateTo(Components.Account.ReturnUrl.Sanitize(ReturnUrl));
+        }
+        else
+        {
+            message = result.IsLockedOut
+                ? "Too many attempts. Wait a few minutes and try again."
+                : "The email or password is not correct.";
+        }
+    }
+
+    private sealed class InputModel
+    {
+        [Required(ErrorMessage = "Enter your email.")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Enter your password.")]
+        public string Password { get; set; } = "";
+    }
+}

@@ -1,0 +1,20 @@
+@* Title, subtext and the card shared by all sign in pages. *@
+<PageTitle>@Title</PageTitle>
+
+<div class="heading">
+    <h1>@Title</h1>
+    <p class="muted">@Subtext</p>
+</div>
+<div class="card">
+    @ChildContent
+</div>
+<div class="links">
+    @Links
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Subtext { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Links { get; set; }
+}

@@ -1,0 +1,30 @@
+.heading {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.heading p {
+    font-size: 18px;
+}
+
+.card {
+    padding: 28px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+}
+
+.links ::deep a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-weight: 600;
+    text-decoration: none;
+}

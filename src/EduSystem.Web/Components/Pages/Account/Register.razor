@@ -1,0 +1,83 @@
+@page "/register"
+@inject UserManager<ApplicationUser> UserManager
+@inject SignInManager<ApplicationUser> SignInManager
+@inject NavigationManager Navigation
+
+<AuthForm Title="Create an account" Subtext="It keeps your progress and test results.">
+    <ChildContent>
+        <EditForm class="form" Model="Input" OnValidSubmit="CreateAsync" FormName="register">
+            <DataAnnotationsValidator />
+            @foreach (var error in errors)
+            {
+                <p class="form-error" role="alert">@error</p>
+            }
+            <div class="field">
+                <label for="name">Name</label>
+                <InputText id="name" autocomplete="name" @bind-Value="Input.Name" />
+                <ValidationMessage For="() => Input.Name" />
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <InputText id="email" type="email" autocomplete="username" @bind-Value="Input.Email" />
+                <ValidationMessage For="() => Input.Email" />
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <InputText id="password" type="password" autocomplete="new-password" aria-describedby="password-help" @bind-Value="Input.Password" />
+                <span id="password-help" class="small muted">At least 8 characters.</span>
+                <ValidationMessage For="() => Input.Password" />
+            </div>
+            <button class="button" type="submit">Create account</button>
+        </EditForm>
+    </ChildContent>
+    <Links>
+        <a href="login">Back to sign in</a>
+    </Links>
+</AuthForm>
+
+@code {
+    private IReadOnlyList<string> errors = [];
+
+    [SupplyParameterFromForm]
+    private InputModel Input { get; set; } = default!;
+
+    protected override void OnInitialized() => Input ??= new();
+
+    private async Task CreateAsync()
+    {
+        var user = new ApplicationUser
+        {
+            UserName = Input.Email,
+            Email = Input.Email,
+            DisplayName = Input.Name.Trim()
+        };
+
+        var result = await UserManager.CreateAsync(user, Input.Password);
+        if (result.Succeeded)
+        {
+            await SignInManager.SignInAsync(user, isPersistent: true);
+            Navigation.NavigateTo("/");
+            return;
+        }
+
+        // The email is also the user name, so Identity reports a taken address twice.
+        errors = result.Errors.Any(e => e.Code is "DuplicateEmail" or "DuplicateUserName")
+            ? ["An account with this email already exists."]
+            : result.Errors.Select(e => e.Description).ToList();
+    }
+
+    private sealed class InputModel
+    {
+        [Required(ErrorMessage = "Enter your name.")]
+        [StringLength(60, ErrorMessage = "The name can have at most 60 characters.")]
+        public string Name { get; set; } = "";
+
+        [Required(ErrorMessage = "Enter your email.")]
+        [EmailAddress(ErrorMessage = "This is not a valid email address.")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Enter a password.")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "The password must have at least 8 characters.")]
+        public string Password { get; set; } = "";
+    }
+}
