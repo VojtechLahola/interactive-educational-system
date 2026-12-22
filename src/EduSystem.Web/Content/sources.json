@@ -156,6 +156,58 @@
     "license": "CC BY 4.0"
   },
   {
+    "key": "microsoft-classes",
+    "kind": "Content",
+    "name": "Microsoft Learn: C# classes",
+    "usedFor": "Facts about classes, objects and references in the Classes chapter.",
+    "author": "MICROSOFT",
+    "title": "C# classes",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+    "license": "CC BY 4.0"
+  },
+  {
+    "key": "microsoft-properties",
+    "kind": "Content",
+    "name": "Microsoft Learn: Properties",
+    "usedFor": "Facts about properties in the Classes chapter.",
+    "author": "MICROSOFT",
+    "title": "Properties",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties",
+    "license": "CC BY 4.0"
+  },
+  {
+    "key": "microsoft-constructors",
+    "kind": "Content",
+    "name": "Microsoft Learn: Constructors",
+    "usedFor": "Facts about constructors in the Classes chapter.",
+    "author": "MICROSOFT",
+    "title": "Constructors",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/constructors",
+    "license": "CC BY 4.0"
+  },
+  {
+    "key": "microsoft-inheritance",
+    "kind": "Content",
+    "name": "Microsoft Learn: Inheritance",
+    "usedFor": "Facts about inheritance in the Classes chapter.",
+    "author": "MICROSOFT",
+    "title": "Object-oriented programming: inheritance",
+    "publication": "Microsoft Learn",
+    "year": 2026,
+    "accessedOn": "2026-12-22",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance",
+    "license": "CC BY 4.0"
+  },
+  {
     "key": "w3schools",
     "kind": "Design",
     "name": "W3Schools",

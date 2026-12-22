@@ -2053,7 +2053,506 @@
       {
         "slug": "classes",
         "title": "Classes",
-        "summary": "Objects, properties, inheritance"
+        "summary": "Objects, properties, inheritance",
+        "lessons": [
+          {
+            "slug": "classes-and-objects",
+            "title": "Classes and objects",
+            "source": "microsoft-classes",
+            "quote": "A class defines a type that groups data and behavior.",
+            "points": [
+              "An object is one value of that type. new creates it.",
+              "Each object has its own data.",
+              "Fields store data and methods provide operations. Both are members of the class.",
+              "public lets other code use a member, private limits it to the class."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "var first = new Counter();",
+              "var second = new Counter();",
+              "first.Add();",
+              "first.Add();",
+              "Console.WriteLine(first.Count);",
+              "Console.WriteLine(second.Count);",
+              "",
+              "class Counter",
+              "{",
+              "    public int Count = 0;",
+              "",
+              "    public void Add()",
+              "    {",
+              "        Count++;",
+              "    }",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "first.Count = 0",
+                "output": "",
+                "note": "Create an object. Its Count starts at 0."
+              },
+              {
+                "line": 2,
+                "variables": "first.Count = 0\nsecond.Count = 0",
+                "output": "",
+                "note": "Create another one with its own Count."
+              },
+              {
+                "line": 3,
+                "variables": "first.Count = 1\nsecond.Count = 0",
+                "output": "",
+                "note": "Add changes only the first object."
+              },
+              {
+                "line": 4,
+                "variables": "first.Count = 2\nsecond.Count = 0",
+                "output": "",
+                "note": "Call it once more."
+              },
+              {
+                "line": 5,
+                "variables": "first.Count = 2\nsecond.Count = 0",
+                "output": "2",
+                "note": "Print the count of the first object."
+              },
+              {
+                "line": 6,
+                "variables": "first.Count = 2\nsecond.Count = 0",
+                "output": "2\n0",
+                "note": "The second object did not change."
+              }
+            ]
+          },
+          {
+            "slug": "properties",
+            "title": "Properties",
+            "source": "microsoft-properties",
+            "quote": "A property is a member that provides a flexible mechanism to read, write, or compute the value of a data field.",
+            "points": [
+              "get reads the value and set changes it.",
+              "With private set, only the class itself can change the value.",
+              "You can write a first value after the closing brace, such as = \"\"."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "var player = new Player();",
+              "player.Name = \"Ema\";",
+              "player.AddPoint();",
+              "Console.WriteLine($\"{player.Name}: {player.Points}\");",
+              "",
+              "class Player",
+              "{",
+              "    public string Name { get; set; } = \"\";",
+              "    public int Points { get; private set; }",
+              "",
+              "    public void AddPoint()",
+              "    {",
+              "        Points++;",
+              "    }",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "Name = \"\"\nPoints = 0",
+                "output": "",
+                "note": "Create a player. Both properties have their first values."
+              },
+              {
+                "line": 2,
+                "variables": "Name = \"Ema\"\nPoints = 0",
+                "output": "",
+                "note": "Name has a public set, so any code can change it."
+              },
+              {
+                "line": 3,
+                "variables": "Name = \"Ema\"\nPoints = 0",
+                "output": "",
+                "note": "Points can change only inside the class, so call a method."
+              },
+              {
+                "line": 13,
+                "variables": "Name = \"Ema\"\nPoints = 1",
+                "output": "",
+                "note": "The method adds one point."
+              },
+              {
+                "line": 4,
+                "variables": "Name = \"Ema\"\nPoints = 1",
+                "output": "Ema: 1",
+                "note": "Any code can read both properties."
+              }
+            ]
+          },
+          {
+            "slug": "constructors",
+            "title": "Constructors",
+            "source": "microsoft-constructors",
+            "quote": "A constructor is a method with the same name as its type.",
+            "points": [
+              "It is called when an object is created, and it has no return type.",
+              "With it, you can make sure that every new object is valid.",
+              "A class can have more constructors with different parameters."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "var book = new Book(\"Notes\", 120);",
+              "Console.WriteLine($\"{book.Title}, {book.Pages} pages\");",
+              "",
+              "class Book",
+              "{",
+              "    public string Title { get; }",
+              "    public int Pages { get; }",
+              "",
+              "    public Book(string title, int pages)",
+              "    {",
+              "        Title = title;",
+              "        Pages = pages;",
+              "    }",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "",
+                "output": "",
+                "note": "new calls the constructor with two arguments."
+              },
+              {
+                "line": 9,
+                "variables": "title = \"Notes\"\npages = 120",
+                "output": "",
+                "note": "The arguments go to the parameters."
+              },
+              {
+                "line": 11,
+                "variables": "Title = \"Notes\"",
+                "output": "",
+                "note": "Save the title in the new object."
+              },
+              {
+                "line": 12,
+                "variables": "Title = \"Notes\"\nPages = 120",
+                "output": "",
+                "note": "Save the number of pages."
+              },
+              {
+                "line": 2,
+                "variables": "Title = \"Notes\"\nPages = 120",
+                "output": "Notes, 120 pages",
+                "note": "The object is ready to use."
+              }
+            ]
+          },
+          {
+            "slug": "references",
+            "title": "References",
+            "source": "microsoft-classes",
+            "quote": "Classes are reference types: a variable holds a reference to an object rather than the object's data.",
+            "points": [
+              "Assignment copies the reference, not the object. Both variables then refer to the same object.",
+              "A change through one variable is visible through the other.",
+              "For an ordinary class, == checks whether both variables refer to the same object."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "var first = new Box();",
+              "var alias = first;",
+              "alias.Size = 5;",
+              "Console.WriteLine(first.Size);",
+              "Console.WriteLine(first == alias);",
+              "",
+              "class Box",
+              "{",
+              "    public int Size { get; set; }",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "first.Size = 0",
+                "output": "",
+                "note": "Create one object."
+              },
+              {
+                "line": 2,
+                "variables": "first.Size = 0\nalias.Size = 0",
+                "output": "",
+                "note": "Copy the reference. There is still only one object."
+              },
+              {
+                "line": 3,
+                "variables": "first.Size = 5\nalias.Size = 5",
+                "output": "",
+                "note": "Change the object through alias."
+              },
+              {
+                "line": 4,
+                "variables": "first.Size = 5\nalias.Size = 5",
+                "output": "5",
+                "note": "first refers to the same object, so it shows 5 too."
+              },
+              {
+                "line": 5,
+                "variables": "first.Size = 5\nalias.Size = 5",
+                "output": "5\nTrue",
+                "note": "Both variables refer to the same object."
+              }
+            ]
+          },
+          {
+            "slug": "inheritance",
+            "title": "Inheritance",
+            "source": "microsoft-inheritance",
+            "quote": "Inheritance enables you to create new classes that reuse, extend, and modify the behavior defined in other classes.",
+            "points": [
+              "class Dog : Animal means that Dog inherits from Animal. Animal is the base class.",
+              "The new class gets all members of the base class except its constructors and finalizers.",
+              "A method marked virtual can be replaced in the new class with override.",
+              "A class can have only one direct base class."
+            ],
+            "isCodeFromSource": false,
+            "codeLines": [
+              "var dog = new Dog();",
+              "dog.Eat();",
+              "dog.Speak();",
+              "",
+              "class Animal",
+              "{",
+              "    public void Eat() { Console.Write(\"eats \"); }",
+              "    public virtual void Speak() { Console.Write(\"...\"); }",
+              "}",
+              "",
+              "class Dog : Animal",
+              "{",
+              "    public override void Speak() { Console.Write(\"woof\"); }",
+              "}"
+            ],
+            "steps": [
+              {
+                "line": 1,
+                "variables": "",
+                "output": "",
+                "note": "Create a dog."
+              },
+              {
+                "line": 2,
+                "variables": "",
+                "output": "",
+                "note": "Dog has no Eat of its own, so look in Animal."
+              },
+              {
+                "line": 7,
+                "variables": "",
+                "output": "eats ",
+                "note": "Run the inherited method."
+              },
+              {
+                "line": 3,
+                "variables": "",
+                "output": "eats ",
+                "note": "Now call Speak."
+              },
+              {
+                "line": 13,
+                "variables": "",
+                "output": "eats woof",
+                "note": "Dog overrides Speak, so its own version runs."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "key": "csharp-classes-new",
+            "lesson": "classes-and-objects",
+            "text": "Which keyword creates an object of a class?",
+            "options": [
+              "class",
+              "new",
+              "void",
+              "return"
+            ],
+            "correctIndex": 1,
+            "explanation": "new creates an instance of the class.",
+            "difficulty": -1.7,
+            "expectedSeconds": 12
+          },
+          {
+            "key": "csharp-classes-constructor-name",
+            "lesson": "constructors",
+            "text": "What is the name of a constructor?",
+            "options": [
+              "Always Main",
+              "Always new",
+              "Any name you like",
+              "The same as the class"
+            ],
+            "correctIndex": 3,
+            "explanation": "A constructor has the same name as its type.",
+            "difficulty": -1.2,
+            "expectedSeconds": 15
+          },
+          {
+            "key": "csharp-classes-own-data",
+            "lesson": "classes-and-objects",
+            "text": "What does this code print?",
+            "code": "var a = new Box();\nvar b = new Box();\na.Size = 3;\nConsole.Write(b.Size);\n\nclass Box\n{\n    public int Size = 1;\n}",
+            "options": [
+              "1",
+              "3",
+              "0",
+              "4"
+            ],
+            "correctIndex": 0,
+            "explanation": "a and b are two objects. Changing a does not change b.",
+            "difficulty": -0.8,
+            "expectedSeconds": 28
+          },
+          {
+            "key": "csharp-classes-base-class",
+            "lesson": "inheritance",
+            "text": "What does class Dog : Animal mean?",
+            "options": [
+              "Animal inherits from Dog",
+              "Dog and Animal are the same class",
+              "Dog inherits from Animal",
+              "Dog is an object of Animal"
+            ],
+            "correctIndex": 2,
+            "explanation": "The class after the colon is the base class.",
+            "difficulty": -0.5,
+            "expectedSeconds": 16
+          },
+          {
+            "key": "csharp-classes-set",
+            "lesson": "properties",
+            "text": "Which part of a property changes its value?",
+            "options": [
+              "set",
+              "get",
+              "new",
+              "return"
+            ],
+            "correctIndex": 0,
+            "explanation": "set assigns a value and get reads it.",
+            "difficulty": -0.2,
+            "expectedSeconds": 18
+          },
+          {
+            "key": "csharp-classes-constructor-runs",
+            "lesson": "constructors",
+            "text": "What does this code print?",
+            "code": "var a = new Item();\nvar b = new Item();\n\nclass Item\n{\n    public Item()\n    {\n        Console.Write(\"X\");\n    }\n}",
+            "options": [
+              "X",
+              "Nothing",
+              "It does not compile",
+              "XX"
+            ],
+            "correctIndex": 3,
+            "explanation": "The constructor runs once for each new object.",
+            "difficulty": 0.2,
+            "expectedSeconds": 28
+          },
+          {
+            "key": "csharp-classes-inherited-method",
+            "lesson": "inheritance",
+            "text": "What does this code print?",
+            "code": "var car = new Car();\ncar.Start();\n\nclass Vehicle\n{\n    public void Start() { Console.Write(\"go\"); }\n}\n\nclass Car : Vehicle\n{\n}",
+            "options": [
+              "Nothing",
+              "go",
+              "It does not compile",
+              "car"
+            ],
+            "correctIndex": 1,
+            "explanation": "Car inherits Start from Vehicle.",
+            "difficulty": 0.5,
+            "expectedSeconds": 30
+          },
+          {
+            "key": "csharp-classes-same-object",
+            "lesson": "references",
+            "text": "What does this code print?",
+            "code": "var a = new Box();\nvar b = a;\nb.Size = 7;\nConsole.Write(a.Size);\n\nclass Box\n{\n    public int Size = 1;\n}",
+            "options": [
+              "1",
+              "0",
+              "7",
+              "17"
+            ],
+            "correctIndex": 2,
+            "explanation": "b = a copies the reference, so both variables refer to the same object.",
+            "difficulty": 0.8,
+            "expectedSeconds": 32
+          },
+          {
+            "key": "csharp-classes-private-set",
+            "lesson": "properties",
+            "text": "What happens with this code?",
+            "code": "var p = new Player();\np.Points = 5;\nConsole.Write(p.Points);\n\nclass Player\n{\n    public int Points { get; private set; }\n}",
+            "options": [
+              "It does not compile",
+              "It prints 5",
+              "It prints 0",
+              "It stops with an exception"
+            ],
+            "correctIndex": 0,
+            "explanation": "The set is private, so only code inside Player can change Points.",
+            "difficulty": 1.1,
+            "expectedSeconds": 32
+          },
+          {
+            "key": "csharp-classes-missing-argument",
+            "lesson": "constructors",
+            "text": "What happens with this code?",
+            "code": "var b = new Book();\nConsole.Write(b.Title);\n\nclass Book\n{\n    public string Title { get; }\n\n    public Book(string title)\n    {\n        Title = title;\n    }\n}",
+            "options": [
+              "It prints an empty text",
+              "It prints Title",
+              "It prints null",
+              "It does not compile"
+            ],
+            "correctIndex": 3,
+            "explanation": "The only constructor needs a title, so new Book() is an error.",
+            "difficulty": 1.4,
+            "expectedSeconds": 35
+          },
+          {
+            "key": "csharp-classes-equality",
+            "lesson": "references",
+            "text": "What does this code print?",
+            "code": "var a = new Box();\nvar b = new Box();\nConsole.Write(a == b);\n\nclass Box\n{\n    public int Size = 1;\n}",
+            "options": [
+              "True",
+              "False",
+              "1",
+              "It does not compile"
+            ],
+            "correctIndex": 1,
+            "explanation": "== compares the references. These are two different objects, even though their data is the same.",
+            "difficulty": 1.6,
+            "expectedSeconds": 38
+          },
+          {
+            "key": "csharp-classes-override",
+            "lesson": "inheritance",
+            "text": "What does this code print?",
+            "code": "Animal pet = new Cat();\npet.Speak();\n\nclass Animal\n{\n    public virtual void Speak() { Console.Write(\"A\"); }\n}\n\nclass Cat : Animal\n{\n    public override void Speak() { Console.Write(\"C\"); }\n}",
+            "options": [
+              "A",
+              "AC",
+              "C",
+              "It does not compile"
+            ],
+            "correctIndex": 2,
+            "explanation": "The object is a Cat, so the overriding version runs even through an Animal variable.",
+            "difficulty": 1.9,
+            "expectedSeconds": 45
+          }
+        ]
       }
     ]
   },
