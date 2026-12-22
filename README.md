@@ -6,4 +6,56 @@ step by step, and take tests that adapt to how well and how fast you answer.
 Bachelor's thesis project: *Interactive Educational System in C# with Knowledge Assessment*
 (Interaktivní edukační systém v C# s vyhodnocováním znalostí).
 
-Work in progress.
+## Run the app
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```
+dotnet run --project src/EduSystem.Web
+```
+
+Open http://localhost:5062 and create an account. The SQLite database `edusystem.db` is created
+on the first start. No mail server is set up, so the link for a forgotten password is written to
+the console.
+
+Run the automated tests with:
+
+```
+dotnet test
+```
+
+## Structure
+
+| Folder | Contents |
+| --- | --- |
+| `src/EduSystem.Core` | Data model and the adaptive engine, without any dependency on the web |
+| `src/EduSystem.Web` | Blazor pages, services, database and accounts |
+| `src/EduSystem.Web/Content` | Lessons, questions and sources as JSON, loaded into the database on start |
+| `tests/EduSystem.Tests` | Automated tests |
+
+Built with Blazor, ASP.NET Core Identity and Entity Framework Core.
+
+## How the adaptive test works
+
+Every user has a level and every question has a difficulty on the same scale.
+
+1. The expected chance of a correct answer is `1 / (1 + e^(difficulty - level))`.
+2. The app picks the unanswered question whose chance is closest to 75%. Questions from the
+   previous test are less likely to come up again.
+3. A correct answer raises the level by `(1 - chance) * w`, a wrong one lowers it by `chance`.
+4. The weight `w` is the expected time divided by the answer time, kept between 0.5 and 1.25,
+   so a quick correct answer counts more than a slow one.
+
+Steps 1 and 3 follow the Elo rating system as described by Pelánek (2016), where the 75% target
+also comes from. The time weight and the rule about repeated questions are our own. The app stores
+the expected chance with every answer, so the accuracy of the algorithm can be evaluated later.
+
+## Sources
+
+Lesson texts quote and paraphrase [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/)
+(CC BY 4.0). Every lesson shows its source, and the Sources page in the app lists all of them,
+including the design inspiration. The fonts are [Onest](https://github.com/simpals/onest) and
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License.
+
+PELÁNEK, Radek. Applications of the Elo rating system in adaptive educational systems.
+*Computers & Education*. 2016. DOI 10.1016/j.compedu.2016.03.017.
